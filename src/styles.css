@@ -847,3 +847,43 @@ button {
 .mode .flashcard.miss + .drill-feedback {
   color: var(--error);
 }
+
+.draw-prompt {
+  margin: 0;
+  color: var(--muted);
+}
+
+.draw-prompt strong {
+  font-size: 2rem;
+  color: var(--accent);
+  margin-left: 8px;
+}
+
+.draw-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+}
+
+.draw-canvas {
+  width: min(280px, calc(100vw - 32px));
+  aspect-ratio: 1;
+  border: 1px dashed var(--muted);
+  border-radius: 12px;
+  touch-action: none;
+  cursor: crosshair;
+  background: transparent;
+}
+
+.reveal {
+  width: min(280px, calc(100vw - 32px));
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: var(--faint);
+  animation: pop 160ms ease-out;
+}
