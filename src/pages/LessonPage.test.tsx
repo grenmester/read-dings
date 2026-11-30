@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { expect, test } from 'vitest'
 import { getLesson } from '../course/course'
 import { loadProgress } from '../lib/progress'
-import { renderAt } from '../test/render'
+import { readAll, renderAt } from '../test/render'
 
 test.each(['/learn/99', '/learn/abc', '/learn/0'])('%s redirects home', (path) => {
   renderAt(path)
@@ -14,10 +14,7 @@ test('lesson 1 can be completed end to end by keyboard and is saved', async () =
   renderAt('/learn/1')
   expect(screen.getByText('victory hand')).toBeInTheDocument()
   await userEvent.keyboard('{Enter}')
-  for (let i = 0; i < 5; i++) {
-    const text = screen.getByTestId('typing-area').dataset.text!
-    await userEvent.keyboard(text.toLowerCase())
-  }
+  await readAll()
   expect(screen.getByText('lesson complete')).toBeInTheDocument()
   expect(loadProgress().completed).toContain(1)
   expect(screen.getByRole('link', { name: /next lesson/ })).toHaveAttribute('href', '/learn/2')
@@ -64,19 +61,36 @@ test('lesson 2 still has a drill', async () => {
   expect(screen.getByLabelText('type the letter')).toBeInTheDocument()
 })
 
-test('read step uses anchors, then two easy, then two hard phrases', async () => {
+test('lesson 1 reads a single easy phrase', async () => {
   renderAt('/learn/1')
   await userEvent.keyboard('{Enter}')
-  const lesson = getLesson(1)!
-  const seen: string[] = []
-  for (let i = 0; i < 5; i++) {
-    const text = screen.getByTestId('typing-area').dataset.text!
-    seen.push(text)
-    await userEvent.keyboard(text.toLowerCase())
-  }
-  expect(seen[0]).toBe(lesson.anchorWords.join(' '))
-  expect(lesson.phrases.easy).toEqual(expect.arrayContaining(seen.slice(1, 3)))
-  expect(lesson.phrases.hard).toEqual(expect.arrayContaining(seen.slice(3, 5)))
+  const seen = await readAll()
+  expect(seen).toHaveLength(1)
+  expect(getLesson(1)!.phrases.easy).toContain(seen[0])
+})
+
+test('lesson 4 reads two phrases: O only, then with earlier glyphs', async () => {
+  renderAt('/learn/4')
+  await userEvent.click(screen.getByRole('button', { name: 'read' }))
+  const glyphsShown = () =>
+    new Set([...document.querySelectorAll('[data-testid="typing-area"] [data-letter]')].map((el) => el.getAttribute('data-letter')))
+  const first = screen.getByTestId('typing-area').dataset.text!
+  expect(getLesson(4)!.phrases.easy).toContain(first)
+  expect(glyphsShown()).toEqual(new Set(['O']))
+  await userEvent.keyboard(first.toLowerCase())
+  const second = screen.getByTestId('typing-area').dataset.text!
+  expect(getLesson(4)!.phrases.hard).toContain(second)
+  expect(glyphsShown()).toEqual(new Set([...second].filter((c) => 'AEIO'.includes(c))))
+  await userEvent.keyboard(second.toLowerCase())
+  expect(screen.getByText('lesson complete')).toBeInTheDocument()
+})
+
+test('review lesson 7 reads three hard phrases', async () => {
+  renderAt('/learn/7')
+  await userEvent.click(screen.getByRole('button', { name: 'read' }))
+  const seen = await readAll()
+  expect(seen).toHaveLength(3)
+  for (const p of seen) expect(getLesson(7)!.phrases.hard).toContain(p)
 })
 
 test('a wrong key in the read step is blocked', async () => {
@@ -100,10 +114,7 @@ test('done is disabled until reading is finished', async () => {
   renderAt('/learn/1')
   expect(screen.getByRole('button', { name: 'done' })).toBeDisabled()
   await userEvent.keyboard('{Enter}')
-  for (let i = 0; i < 5; i++) {
-    const text = screen.getByTestId('typing-area').dataset.text!
-    await userEvent.keyboard(text.toLowerCase())
-  }
+  await readAll()
   await userEvent.click(screen.getByRole('button', { name: 'meet' }))
   expect(screen.getByRole('button', { name: 'done' })).toBeEnabled()
 })
@@ -128,10 +139,7 @@ test('enter after clicking a step continues instead of re-clicking it', async ()
 test('enter on a focused step button goes to that step, not the page shortcut', async () => {
   renderAt('/learn/1')
   await userEvent.keyboard('{Enter}')
-  for (let i = 0; i < 5; i++) {
-    const text = screen.getByTestId('typing-area').dataset.text!
-    await userEvent.keyboard(text.toLowerCase())
-  }
+  await readAll()
   expect(screen.getByText('lesson complete')).toBeInTheDocument()
   screen.getByRole('button', { name: 'read' }).focus()
   await userEvent.keyboard('{Enter}')

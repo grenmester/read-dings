@@ -24,7 +24,7 @@ export default function DingsText({ segments, states, caret, hints, flash, class
   segments.forEach((seg, i) => {
     const classes = ['cell', states?.[i], caret === i && 'caret', flash === i && 'flash'].filter(Boolean).join(' ')
     const cell = (
-      <span key={i} className={classes}>
+      <span key={i} className={classes} data-letter={seg.kind === 'glyph' ? seg.letter : undefined}>
         {seg.kind === 'glyph' ? <Glyph letter={seg.letter} /> : seg.char === ' ' ? '\u00a0' : seg.char}
         {seg.kind === 'glyph' && hints?.[i] && <span className="hint">{seg.letter}</span>}
       </span>
