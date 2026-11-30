@@ -382,7 +382,20 @@ button {
   padding: 0;
 }
 
-.steps .current {
+.steps button {
+  color: var(--muted);
+}
+
+.steps button:hover:not(:disabled) {
+  color: var(--fg);
+}
+
+.steps button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.steps button.current {
   color: var(--accent);
 }
 

@@ -87,3 +87,40 @@ test('a wrong key in the read step is blocked', async () => {
   await userEvent.keyboard(wrong)
   expect(screen.getByLabelText('type the text')).toHaveValue('')
 })
+
+test('steps are clickable: jump back to drill from read', async () => {
+  renderAt('/learn/2')
+  await userEvent.click(screen.getByRole('button', { name: 'read' }))
+  expect(screen.getByTestId('typing-area')).toBeInTheDocument()
+  await userEvent.click(screen.getByRole('button', { name: 'drill' }))
+  expect(screen.getByLabelText('type the letter')).toBeInTheDocument()
+})
+
+test('done is disabled until reading is finished', async () => {
+  renderAt('/learn/1')
+  expect(screen.getByRole('button', { name: 'done' })).toBeDisabled()
+  await userEvent.keyboard('{Enter}')
+  for (let i = 0; i < 5; i++) {
+    const text = screen.getByTestId('typing-area').dataset.text!
+    await userEvent.keyboard(text.toLowerCase())
+  }
+  await userEvent.click(screen.getByRole('button', { name: 'meet' }))
+  expect(screen.getByRole('button', { name: 'done' })).toBeEnabled()
+})
+
+test('clicking drill while drilling starts a fresh drill', async () => {
+  renderAt('/learn/2')
+  await userEvent.keyboard('{Enter}')
+  const first = screen.getByText(/^\d+ \/ \d+$/).textContent
+  await userEvent.keyboard('e')
+  await userEvent.keyboard('a')
+  await userEvent.click(screen.getByRole('button', { name: 'drill' }))
+  expect(screen.getByText(/^\d+ \/ \d+$/).textContent).toBe(first)
+})
+
+test('enter after clicking a step continues instead of re-clicking it', async () => {
+  renderAt('/learn/2')
+  await userEvent.click(screen.getByRole('button', { name: 'meet' }))
+  await userEvent.keyboard('{Enter}')
+  expect(screen.getByLabelText('type the letter')).toBeInTheDocument()
+})

@@ -23,13 +23,22 @@ function LessonFlow({ lesson }: { lesson: Lesson }) {
   const navigate = useNavigate()
   const [step, setStep] = useState<Step>('meet')
   const [tally, setTally] = useState<GlyphTally>({})
+  const [readDone, setReadDone] = useState(false)
+  // Bumped on every visit to a step so clicking it again starts it fresh.
+  const [run, setRun] = useState(0)
   const steps = hasDrill(lesson) ? STEPS : STEPS.filter((s) => s !== 'drill')
+
+  const goTo = (next: Step) => {
+    setRun((r) => r + 1)
+    setStep(next)
+  }
 
   useKey('Escape', () => navigate('/'))
 
   const finishWith = (next: Step) => (more: GlyphTally) => {
     setTally((t) => mergeTallies(t, more))
-    setStep(next)
+    if (next === 'done') setReadDone(true)
+    goTo(next)
   }
 
   return (
@@ -40,15 +49,27 @@ function LessonFlow({ lesson }: { lesson: Lesson }) {
         </span>
         <ol className="steps" aria-label="steps">
           {steps.map((s) => (
-            <li key={s} className={s === step ? 'current' : undefined} aria-current={s === step ? 'step' : undefined}>
-              {s}
+            <li key={s}>
+              <button
+                type="button"
+                className={s === step ? 'current' : undefined}
+                aria-current={s === step ? 'step' : undefined}
+                disabled={s === 'done' && !readDone}
+                onClick={(e) => {
+                  // Drop focus so a later Enter means "continue", not "click this step again".
+                  e.currentTarget.blur()
+                  goTo(s)
+                }}
+              >
+                {s}
+              </button>
             </li>
           ))}
         </ol>
       </header>
-      {step === 'meet' && <MeetStep lesson={lesson} onDone={() => setStep(steps[1])} />}
-      {step === 'drill' && <DrillStep lesson={lesson} onDone={finishWith('read')} />}
-      {step === 'read' && <ReadStep lesson={lesson} onDone={finishWith('done')} />}
+      {step === 'meet' && <MeetStep key={run} lesson={lesson} onDone={() => goTo(steps[1])} />}
+      {step === 'drill' && <DrillStep key={run} lesson={lesson} onDone={finishWith('read')} />}
+      {step === 'read' && <ReadStep key={run} lesson={lesson} onDone={finishWith('done')} />}
       {step === 'done' && <DoneStep lesson={lesson} tally={tally} />}
     </div>
   )
