@@ -48,6 +48,13 @@ Every mode is open from the start. Non-lesson modes point beginners to the lesso
 - [x] Practice uses only words containing the lesson's letters
 - [x] Easy phrases (context helps) then hard phrases (must know the glyph)
 
+### Phase 1 feedback round 2
+
+- [x] Drills go from easy to hard: fixed warm-up, new glyphs first, older glyphs later
+- [x] Clickable lesson steps (jump back to drill, re-run a step)
+- [x] Toggleable lesson sidebar on lesson and practice pages
+- [x] Hint letter disappears once the glyph is typed correctly
+
 ### Phase 2: practice modes
 
 - [ ] Flashcards
@@ -89,6 +96,7 @@ Course content (lesson order, memory tricks, anchor words, phrases) lives in
 
 - Design: [`docs/superpowers/specs/2026-11-30-read-dings-design.md`](docs/superpowers/specs/2026-11-30-read-dings-design.md)
 - Feedback round 1: [`docs/superpowers/specs/2026-11-30-lesson-feedback-design.md`](docs/superpowers/specs/2026-11-30-lesson-feedback-design.md)
+- Feedback round 2: [`docs/superpowers/specs/2026-11-30-lesson-feedback-2-design.md`](docs/superpowers/specs/2026-11-30-lesson-feedback-2-design.md)
 - Phase 1 plan: [`docs/superpowers/plans/2026-11-30-read-dings-phase-1.md`](docs/superpowers/plans/2026-11-30-read-dings-phase-1.md)
 - Contributor notes: [`CLAUDE.md`](CLAUDE.md)
 
