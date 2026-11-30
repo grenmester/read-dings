@@ -41,6 +41,13 @@ Every mode is open from the start. Non-lesson modes point beginners to the lesso
 - [x] Third-party notices
 - [ ] Deploy to Vercel
 
+### Phase 1 feedback round 1
+
+- [x] Skip the drill when it would only show one glyph (lesson 1)
+- [x] Lessons block wrong keys while reading; hint letter after two misses
+- [x] Practice uses only words containing the lesson's letters
+- [x] Easy phrases (context helps) then hard phrases (must know the glyph)
+
 ### Phase 2: practice modes
 
 - [ ] Flashcards
@@ -81,6 +88,7 @@ Course content (lesson order, memory tricks, anchor words, phrases) lives in
 ## Docs
 
 - Design: [`docs/superpowers/specs/2026-11-30-read-dings-design.md`](docs/superpowers/specs/2026-11-30-read-dings-design.md)
+- Feedback round 1: [`docs/superpowers/specs/2026-11-30-lesson-feedback-design.md`](docs/superpowers/specs/2026-11-30-lesson-feedback-design.md)
 - Phase 1 plan: [`docs/superpowers/plans/2026-11-30-read-dings-phase-1.md`](docs/superpowers/plans/2026-11-30-read-dings-phase-1.md)
 - Contributor notes: [`CLAUDE.md`](CLAUDE.md)
 

@@ -173,6 +173,9 @@ course must be defined in a single data file that is easy to edit.
 
 ### Lesson flow
 
+> Updated by `2026-11-30-lesson-feedback-design.md`: one-glyph lessons skip the drill,
+> the read step blocks wrong keys, and phrases go from easy to hard.
+
 1. **Meet.** Each new glyph is shown large, with its letter, name and memory trick.
    In family lessons, the related glyph learned earlier is shown alongside for contrast
    (e.g. E ☜ next to F ☞ G ☝ H ☟). The lesson's anchor words are shown at the bottom as

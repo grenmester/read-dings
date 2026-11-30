@@ -1,7 +1,7 @@
 # Lesson feedback round 1: design
 
 Date: 2026-11-30
-Status: draft for approval
+Status: approved
 Builds on: `2026-11-30-read-dings-design.md` (Phase 1)
 
 ## Why
