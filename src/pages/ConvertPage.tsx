@@ -27,14 +27,19 @@ export default function ConvertPage() {
   const empty = lines.length === 0
 
   const download = async () => {
-    const blob = await renderPng(lines, themeColors())
-    const url = URL.createObjectURL(blob)
-    const a = document.createElement('a')
-    a.href = url
-    a.download = 'dings.png'
-    a.click()
-    URL.revokeObjectURL(url)
-    setStatus('downloaded')
+    try {
+      const blob = await renderPng(lines, themeColors())
+      const url = URL.createObjectURL(blob)
+      const a = document.createElement('a')
+      a.href = url
+      a.download = 'dings.png'
+      a.click()
+      // Some browsers cancel the download if the URL is revoked in the same tick.
+      setTimeout(() => URL.revokeObjectURL(url), 1000)
+      setStatus('downloaded')
+    } catch {
+      setStatus("couldn't make the image; try a shorter message")
+    }
   }
 
   const copy = async () => {

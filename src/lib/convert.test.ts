@@ -21,3 +21,13 @@ test('blank input gives no lines', () => {
 test('digits, punctuation and other characters pass through', () => {
   expect(layoutLines('meet @ 9pm! café', 24)).toEqual(['MEET @ 9PM! CAFÉ'])
 })
+
+test('wrapping counts characters, never splitting an emoji', () => {
+  const a23 = 'a'.repeat(23)
+  expect(layoutLines(a23 + '😀', 24)).toEqual([a23.toUpperCase() + '😀'])
+  expect(layoutLines('a'.repeat(24) + '😀', 24)).toEqual(['A'.repeat(24), '😀'])
+})
+
+test('runs of blank lines collapse to one', () => {
+  expect(layoutLines('a\n\n\n\nb', 24)).toEqual(['A', '', 'B'])
+})

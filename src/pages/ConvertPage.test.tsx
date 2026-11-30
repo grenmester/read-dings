@@ -60,3 +60,11 @@ test('buttons are disabled until there is a message', () => {
   renderAt('/convert')
   expect(screen.getByRole('button', { name: /download png/i })).toBeDisabled()
 })
+
+test('a failed render says so instead of failing silently', async () => {
+  vi.mocked(renderPng).mockRejectedValueOnce(new Error('too big'))
+  renderAt('/convert')
+  await userEvent.type(screen.getByLabelText('your message'), 'hi')
+  await userEvent.click(screen.getByRole('button', { name: /download png/i }))
+  expect(await screen.findByText(/couldn't make the image/)).toBeInTheDocument()
+})
