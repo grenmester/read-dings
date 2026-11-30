@@ -1,4 +1,4 @@
-import { BrowserRouter, Route, Routes } from 'react-router'
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router'
 import Layout from './components/Layout'
 import GlyphSheet from './pages/GlyphSheet'
 import Home from './pages/Home'
@@ -13,6 +13,7 @@ export function AppRoutes() {
         <Route path="/learn/:id" element={<LessonPage />} />
         <Route path="/learn/:id/practice" element={<PracticePage />} />
         {import.meta.env.DEV && <Route path="/dev/glyphs" element={<GlyphSheet />} />}
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>
   )
