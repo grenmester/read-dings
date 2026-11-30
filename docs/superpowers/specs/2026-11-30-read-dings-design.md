@@ -183,7 +183,8 @@ course must be defined in a single data file that is easy to edit.
    and show only a recap grid of their target set.
 2. **Drill.** A glyph appears; type its letter (case-insensitive). The pool is the
    target set, plus glyphs from earlier lessons mixed in at a lower rate. Instant
-   right/wrong feedback; on a miss, show the answer briefly and re-queue the glyph.
+   right/wrong feedback; on a miss, show the answer, stay on the glyph until the
+   right letter is typed, and re-queue the glyph.
    About 15–20 prompts.
 3. **Read.** Phrases from the lesson's hand-written phrase bank, chosen at random
    (about 5 per run), always starting with one anchor-word line. Target letters are

@@ -60,6 +60,7 @@ Every mode is open from the start. Non-lesson modes point beginners to the lesso
 - [x] Reading and practice bring in earlier glyphs, easy to hard
 - [x] Reading length grows with the glyphs in play (1 phrase for lesson 1, 6 for lesson 17)
 - [x] Drill ends with a score; the done step is a recap
+- [x] A drill miss stays on the glyph until the right letter is typed
 - [x] Review lessons' meet grid is centered
 
 ### Phase 2: practice modes

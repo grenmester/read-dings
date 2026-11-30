@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ChangeEvent } from 'react'
+import { useRef, useState, type ChangeEvent } from 'react'
 import { drillPlan } from '../../course/course'
 import type { Lesson } from '../../course/types'
 import Glyph from '../../glyphs/Glyph'
@@ -12,35 +12,23 @@ interface Props {
   onAgain: (tally: GlyphTally) => void
 }
 
-const MISS_MS = 900
-
 export default function DrillStep({ lesson, onDone, onAgain }: Props) {
   const [drill, setDrill] = useState(() => createDrill(drillPlan(lesson), lesson.id, Math.random))
-  const [showMiss, setShowMiss] = useState(false)
   const [focused, setFocused] = useState(false)
   const input = useRef<HTMLInputElement>(null)
   const done = isDrillDone(drill)
 
-  useEffect(() => {
-    if (!showMiss) return
-    const t = setTimeout(() => setShowMiss(false), MISS_MS)
-    return () => clearTimeout(t)
-  }, [showMiss])
-
-  const finished = done && !showMiss
   useKey('Enter', () => {
-    if (finished) onDone(drill.tally)
+    if (done) onDone(drill.tally)
   })
 
   const onChange = (e: ChangeEvent<HTMLInputElement>) => {
     const key = e.target.value.slice(-1)
-    if (!key || showMiss || done) return
-    const next = answerDrill(drill, key)
-    setDrill(next)
-    if (next.lastMiss) setShowMiss(true)
+    if (!key || done) return
+    setDrill(answerDrill(drill, key))
   }
 
-  if (finished) {
+  if (done) {
     const counts = Object.values(drill.tally)
     const right = counts.reduce((n, c) => n + c.right, 0)
     const total = counts.reduce((n, c) => n + c.right + c.wrong, 0)
@@ -61,16 +49,17 @@ export default function DrillStep({ lesson, onDone, onAgain }: Props) {
     )
   }
 
-  const shown = showMiss ? drill.lastMiss : drill.queue[drill.index]
+  const shown = drill.queue[drill.index]
+  const missed = drill.lastMiss !== null
 
   return (
     <section className="drill" onClick={() => input.current?.focus()}>
       <p className="step-intro">type the letter for each glyph</p>
-      <div className={showMiss ? 'drill-glyph miss' : 'drill-glyph'} key={drill.index} data-letter={shown ?? undefined}>
+      <div className={missed ? 'drill-glyph miss' : 'drill-glyph'} key={drill.index} data-letter={shown ?? undefined}>
         {shown && <Glyph letter={shown} size={128} />}
       </div>
       <p className="drill-feedback" aria-live="polite">
-        {showMiss && drill.lastMiss ? `it's ${drill.lastMiss}` : ' '}
+        {missed ? `it's ${drill.lastMiss}, type it to continue` : ' '}
       </p>
       <input
         ref={input}

@@ -30,6 +30,18 @@ test('a wrong drill answer shows the correct letter', async () => {
   expect(screen.getByText(/it's [AE]/)).toBeInTheDocument()
 })
 
+test('a wrong drill answer stays on the glyph until the right letter is typed', async () => {
+  renderAt('/learn/2')
+  await userEvent.keyboard('{Enter}')
+  const letter = document.querySelector('.drill-glyph')!.getAttribute('data-letter')!
+  await userEvent.keyboard('zq')
+  expect(screen.getByText(/^1 \/ 17$/)).toBeInTheDocument()
+  expect(document.querySelector('.drill-glyph')!.getAttribute('data-letter')).toBe(letter)
+  await userEvent.keyboard(letter.toLowerCase())
+  expect(screen.getByText(/^2 \/ 17$/)).toBeInTheDocument()
+  expect(screen.queryByText(/it's [AE]/)).not.toBeInTheDocument()
+})
+
 test('family lessons show the look-alike glyph learned earlier', () => {
   renderAt('/learn/9')
   expect(screen.getByText(/you know this one/)).toBeInTheDocument()
@@ -157,9 +169,6 @@ async function finishDrill(wrongFirst = false) {
     if (wrongFirst && first) {
       await userEvent.keyboard('?')
       first = false
-      await screen.findByText(/ right · |^\d+ \/ \d+$/, {}, { timeout: 2000 })
-      await new Promise((r) => setTimeout(r, 950))
-      continue
     }
     await userEvent.keyboard(letter.toLowerCase())
   }

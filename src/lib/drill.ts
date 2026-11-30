@@ -6,6 +6,7 @@ export interface DrillState {
   queue: Letter[]
   index: number
   tally: GlyphTally
+  /** Set while the current prompt has been missed and still needs the right letter. */
   lastMiss: Letter | null
   /** Prompts added by re-queueing misses so far. */
   requeued: number
@@ -115,21 +116,31 @@ function withHole(queue: Letter[], i: number): Letter[] {
   return copy
 }
 
+/**
+ * A right answer moves on to the next glyph. A wrong one stays on the same glyph until the
+ * right letter is typed; the prompt is tallied as wrong once and its glyph is re-queued.
+ */
 export function answerDrill(state: DrillState, input: string): DrillState {
   const letter = state.queue[state.index]
   const right = input.toUpperCase() === letter
-  const prev = state.tally[letter] ?? { right: 0, wrong: 0 }
-  const tally = {
-    ...state.tally,
-    [letter]: right ? { ...prev, right: prev.right + 1 } : { ...prev, wrong: prev.wrong + 1 },
+  const missed = state.lastMiss !== null
+  if (right) {
+    const tally = missed ? state.tally : bump(state.tally, letter, 'right')
+    return { ...state, index: state.index + 1, tally, lastMiss: null }
   }
+  if (missed) return state
   const queue = [...state.queue]
   let requeued = state.requeued
-  if (!right && requeued < MAX_REQUEUES) {
+  if (requeued < MAX_REQUEUES) {
     queue.splice(Math.min(state.index + 1 + REQUEUE_GAP, queue.length), 0, letter)
     requeued++
   }
-  return { queue, index: state.index + 1, tally, lastMiss: right ? null : letter, requeued }
+  return { ...state, queue, tally: bump(state.tally, letter, 'wrong'), lastMiss: letter, requeued }
+}
+
+function bump(tally: GlyphTally, letter: Letter, key: 'right' | 'wrong'): GlyphTally {
+  const prev = tally[letter] ?? { right: 0, wrong: 0 }
+  return { ...tally, [letter]: { ...prev, [key]: prev[key] + 1 } }
 }
 
 export function isDrillDone(state: DrillState): boolean {

@@ -90,14 +90,35 @@ test('a miss is re-queued and tallied; answers are case-insensitive', () => {
   expect(d.tally[first]).toEqual({ right: 0, wrong: 1 })
   expect(d.queue.length).toBe(len + 1)
   expect(d.lastMiss).toBe(first)
+  d = answerDrill(d, first.toLowerCase())
   const next = d.queue[d.index]
   d = answerDrill(d, next.toLowerCase())
   expect(d.lastMiss).toBeNull()
   expect(d.tally[next]?.right).toBe(1)
 })
 
+test('a miss stays on the glyph until the right letter is typed', () => {
+  let d = createDrill(plan(8), 8, seededRng(3))
+  const first = d.queue[0]
+  d = answerDrill(d, '?')
+  expect(d.index).toBe(0)
+  const stuck = d
+  d = answerDrill(d, '!')
+  expect(d).toBe(stuck)
+  d = answerDrill(d, first)
+  expect(d.index).toBe(1)
+  expect(d.lastMiss).toBeNull()
+  expect(d.tally[first]).toEqual({ right: 0, wrong: 1 })
+})
+
 test('re-queues are capped at 8 extra prompts', () => {
   let d = createDrill(plan(8), 8, seededRng(4))
-  while (!isDrillDone(d)) d = answerDrill(d, '?')
-  expect(d.queue.length).toBeLessThanOrEqual(16 + 8)
+  while (!isDrillDone(d)) {
+    d = answerDrill(d, '?')
+    d = answerDrill(d, d.queue[d.index])
+  }
+  expect(d.queue.length).toBe(16 + 8)
+  const counts = Object.values(d.tally)
+  expect(counts.reduce((n, c) => n + c.right, 0)).toBe(0)
+  expect(counts.reduce((n, c) => n + c.wrong, 0)).toBe(24)
 })
