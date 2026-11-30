@@ -12,6 +12,8 @@ the checklist in `README.md`. Keep both current when scope changes.
 
 ## Stack
 
+- **pnpm** is the package manager (`pnpm install`, `pnpm dev`, `pnpm test`, `pnpm build`,
+  `pnpm lint`). Don't use npm or add a `package-lock.json`.
 - React + TypeScript + Vite; static SPA on Vercel (no backend)
 - React Router for routing; `localStorage` for progress (always wrapped in try/catch;
   the site must work without it)

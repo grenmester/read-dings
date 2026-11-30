@@ -1,0 +1,2 @@
+minimumReleaseAgeExclude:
+  - '@tabler/icons@3.54.0'
