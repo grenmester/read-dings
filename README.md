@@ -16,10 +16,10 @@ site looks the same on every device.
 |---|---|---|
 | **Learn** (guided lessons) | Beginners | Learn glyphs a few at a time: meet them, drill them, then read real phrases where earlier glyphs gradually join in. |
 | **Lesson practice** | Beginners | A typing test per lesson with endless random words, so you can't memorize the text. |
-| **Flashcards** | Intermediate | See a glyph, type the letter. Fast recognition across the whole set. |
+| **Flashcards** | Intermediate | See a glyph, type the letter. Misses come back soon; use your learned glyphs or all A–Z. |
 | **Draw** | Intermediate | See a letter, draw the glyph, press Reveal and judge yourself. Builds recall from memory. |
-| **Type** | Intermediate and up | A typing test on dings text. Builds reading speed until it's at a glance. |
-| **Convert** | Everyone | Turn a message into a dings image (PNG) to send to friends. |
+| **Type** | Intermediate and up | A typing test on dings text (10/25/50 words, optional reveal-as-you-type). Builds reading speed until it's at a glance. |
+| **Convert** | Everyone | Turn a message into a dings image: download a PNG or copy it straight into a chat. |
 
 Every mode is open from the start. Non-lesson modes point beginners to the lessons.
 
@@ -64,11 +64,11 @@ Every mode is open from the start. Non-lesson modes point beginners to the lesso
 
 ### Phase 2: practice modes
 
-- [ ] Flashcards
-- [ ] Draw + Reveal (canvas, self-graded)
-- [ ] Free typing test (setting: reveal English while typing)
-- [ ] Converter: copy image / download PNG
-- [ ] Beginner note on non-lesson modes
+- [x] Flashcards
+- [x] Draw + Reveal (canvas, self-graded)
+- [x] Free typing test (setting: reveal English while typing)
+- [x] Converter: copy image / download PNG
+- [x] Beginner note on non-lesson modes
 
 ### Phase 3: lowercase and depth
 
@@ -105,6 +105,7 @@ Course content (lesson order, memory tricks, anchor words, phrases) lives in
 - Feedback round 1: [`docs/superpowers/specs/2026-11-30-lesson-feedback-design.md`](docs/superpowers/specs/2026-11-30-lesson-feedback-design.md)
 - Feedback round 2: [`docs/superpowers/specs/2026-11-30-lesson-feedback-2-design.md`](docs/superpowers/specs/2026-11-30-lesson-feedback-2-design.md)
 - Feedback round 3: [`docs/superpowers/specs/2026-11-30-lesson-feedback-3-design.md`](docs/superpowers/specs/2026-11-30-lesson-feedback-3-design.md)
+- Phase 2 modes: [`docs/superpowers/specs/2026-11-30-phase-2-modes-design.md`](docs/superpowers/specs/2026-11-30-phase-2-modes-design.md)
 - Phase 1 plan: [`docs/superpowers/plans/2026-11-30-read-dings-phase-1.md`](docs/superpowers/plans/2026-11-30-read-dings-phase-1.md)
 - Contributor notes: [`CLAUDE.md`](CLAUDE.md)
 
