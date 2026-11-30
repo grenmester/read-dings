@@ -1,5 +1,5 @@
 import type { Letter } from '../glyphs/glyphs'
-import { shuffle, type Rng } from './rng'
+import { seededRng, type Rng } from './rng'
 import type { GlyphTally } from './typing'
 
 export interface DrillState {
@@ -11,44 +11,105 @@ export interface DrillState {
   requeued: number
 }
 
-const PRIOR_SHARE = 0.25
+const WARMUP = 6
+const TARGETS_FIRST = 3
+const MAX_PRIOR_SHARE = 0.6
+const CONTRAST_WEIGHT = 3
 const REQUEUE_GAP = 3
 const MAX_REQUEUES = 8
 
-/**
- * Builds a drill of about `length` prompts: mostly targets, plus some prior letters for review.
- * Every target appears at least twice when there's room (big review lessons get once each).
- */
-export function createDrill(targets: Letter[], prior: Letter[], rng: Rng, length = 16): DrillState {
-  const size = Math.max(length, targets.length)
-  const priorCount = prior.length ? Math.round(size * PRIOR_SHARE) : 0
-  const targetCount = size - priorCount
-  const order = shuffle(targets, rng)
-  const picks: Letter[] = []
-  for (let i = 0; i < targetCount; i++) picks.push(order[i % order.length])
-  for (let i = 0; i < priorCount; i++) picks.push(prior[Math.floor(rng() * prior.length)])
-  return { queue: spreadOut(picks, rng), index: 0, tally: {}, lastMiss: null, requeued: 0 }
+export interface DrillPlan {
+  /** New glyphs (for review lessons: all targets, most recently learned first). */
+  targets: Letter[]
+  /** Earlier glyphs, most recently learned first. Empty for review lessons. */
+  prior: Letter[]
+  /** Look-alikes worth extra practice. */
+  contrast: Letter[]
+  review: boolean
 }
 
 /**
- * Orders the picks so no letter appears twice in a row where possible: always take one of the
- * most-remaining letters that differs from the last one (ties broken at random).
+ * Builds a drill that goes from easy to hard: it opens with the newest glyphs, then mixes
+ * in earlier ones more and more, moving from recently learned glyphs to the oldest.
+ * The first few prompts come from `seed`, so they're the same every visit; the rest use `rng`.
  */
-function spreadOut(picks: Letter[], rng: Rng): Letter[] {
-  const left = new Map<Letter, number>()
-  for (const l of picks) left.set(l, (left.get(l) ?? 0) + 1)
-  const out: Letter[] = []
-  while (out.length < picks.length) {
-    const last = out[out.length - 1]
-    const open = [...left].filter(([l, n]) => n > 0 && l !== last)
-    const pool = open.length ? open : [...left].filter(([, n]) => n > 0)
-    const most = Math.max(...pool.map(([, n]) => n))
-    const best = pool.filter(([, n]) => n === most).map(([l]) => l)
-    const letter = best[Math.floor(rng() * best.length)]
-    left.set(letter, left.get(letter)! - 1)
-    out.push(letter)
+export function createDrill(plan: DrillPlan, seed: number, rng: Rng, length = 16): DrillState {
+  const size = Math.max(length, plan.targets.length)
+  const warmup = seededRng(seed)
+  const queue: Letter[] = []
+  for (let k = 0; k < size; k++) {
+    const r = k < WARMUP ? warmup : rng
+    const f = size > 1 ? k / (size - 1) : 0
+    let letter = pickAt(plan, k, f, r)
+    for (let tries = 0; tries < 20 && isTriple(queue, letter); tries++) letter = pickAt(plan, k, f, r)
+    if (isTriple(queue, letter)) {
+      // Too few new glyphs to avoid a run of three: fall back to an earlier glyph.
+      const priorOk = plan.prior.filter((l) => !isTriple(queue, l))
+      const anyOk = [...plan.targets, ...plan.prior].filter((l) => !isTriple(queue, l))
+      if (priorOk.length) letter = pickByRecency(priorOk, f, plan.contrast, r)
+      else if (anyOk.length) letter = anyOk[0]
+    }
+    queue.push(letter)
   }
-  return out
+  ensureCoverage(queue, plan.targets, size)
+  return { queue, index: 0, tally: {}, lastMiss: null, requeued: 0 }
+}
+
+/** Opening prompts that are always new glyphs (two for a single glyph, so it never triples). */
+function targetsFirst(plan: DrillPlan): number {
+  return Math.min(TARGETS_FIRST, 2 * plan.targets.length)
+}
+
+function pickAt(plan: DrillPlan, k: number, f: number, rng: Rng): Letter {
+  if (plan.review) return pickByRecency(plan.targets, f, [], rng)
+  const usePrior = plan.prior.length > 0 && k >= targetsFirst(plan) && rng() < MAX_PRIOR_SHARE * f
+  if (usePrior) return pickByRecency(plan.prior, f, plan.contrast, rng)
+  return plan.targets[Math.floor(rng() * plan.targets.length)]
+}
+
+/** Picks from a newest-first list, centred on newer letters early (f near 0) and older ones late. */
+function pickByRecency(pool: Letter[], f: number, boosted: Letter[], rng: Rng): Letter {
+  const center = f * (pool.length - 1)
+  const spread = Math.max(1, pool.length / 2)
+  const weights = pool.map(
+    (l, i) => Math.max(0.15, 1 - Math.abs(i - center) / spread) * (boosted.includes(l) ? CONTRAST_WEIGHT : 1),
+  )
+  let r = rng() * weights.reduce((a, b) => a + b, 0)
+  for (let i = 0; i < pool.length; i++) {
+    r -= weights[i]
+    if (r < 0) return pool[i]
+  }
+  return pool[pool.length - 1]
+}
+
+function isTriple(queue: Letter[], letter: Letter, at = queue.length): boolean {
+  return (
+    (queue[at - 1] === letter && queue[at - 2] === letter) ||
+    (queue[at - 1] === letter && queue[at + 1] === letter) ||
+    (queue[at + 1] === letter && queue[at + 2] === letter)
+  )
+}
+
+/** Makes sure each target shows up enough by replacing the most over-represented letters. */
+function ensureCoverage(queue: Letter[], targets: Letter[], size: number) {
+  const need = Math.min(2, Math.floor(size / targets.length))
+  const count = (l: Letter) => queue.filter((q) => q === l).length
+  for (const target of targets) {
+    while (count(target) < need) {
+      const spot = queue
+        .map((l, i) => ({ i, surplus: count(l) - (targets.includes(l) ? need : 0) }))
+        .filter(({ i, surplus }) => surplus > 0 && i >= TARGETS_FIRST && !isTriple(withHole(queue, i), target, i))
+        .sort((a, b) => b.surplus - a.surplus)[0]
+      if (!spot) break
+      queue[spot.i] = target
+    }
+  }
+}
+
+function withHole(queue: Letter[], i: number): Letter[] {
+  const copy = [...queue]
+  copy[i] = undefined as unknown as Letter
+  return copy
 }
 
 export function answerDrill(state: DrillState, input: string): DrillState {

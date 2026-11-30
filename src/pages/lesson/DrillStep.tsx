@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ChangeEvent } from 'react'
-import { priorLetters } from '../../course/course'
+import { drillPlan } from '../../course/course'
 import type { Lesson } from '../../course/types'
 import Glyph from '../../glyphs/Glyph'
 import { answerDrill, createDrill, isDrillDone } from '../../lib/drill'
@@ -13,7 +13,7 @@ interface Props {
 const MISS_MS = 900
 
 export default function DrillStep({ lesson, onDone }: Props) {
-  const [drill, setDrill] = useState(() => createDrill(lesson.targets, priorLetters(lesson.id), Math.random))
+  const [drill, setDrill] = useState(() => createDrill(drillPlan(lesson), lesson.id, Math.random))
   const [showMiss, setShowMiss] = useState(false)
   const [focused, setFocused] = useState(false)
   const input = useRef<HTMLInputElement>(null)

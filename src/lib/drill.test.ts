@@ -1,31 +1,87 @@
-import { expect, test } from 'vitest'
+import { describe, expect, test } from 'vitest'
+import { COURSE, drillPlan, getLesson, hasDrill } from '../course/course'
+import type { Letter } from '../glyphs/glyphs'
 import { answerDrill, createDrill, isDrillDone } from './drill'
 import { seededRng } from './rng'
 
-test('single-target drill with no prior letters still works', () => {
-  const d = createDrill(['A'], [], seededRng(1))
-  expect(d.queue).toHaveLength(16)
-  expect(new Set(d.queue)).toEqual(new Set(['A']))
+const plan = (id: number) => drillPlan(getLesson(id)!)
+const SEEDS = [...Array(20)].map((_, i) => i + 1)
+
+test('the warm-up is the same every visit; the rest varies', () => {
+  const a = createDrill(plan(2), 2, seededRng(1)).queue
+  const b = createDrill(plan(2), 2, seededRng(99)).queue
+  expect(a.slice(0, 6)).toEqual(b.slice(0, 6))
+  expect(a).not.toEqual(b)
 })
 
-test('every target appears at least twice; no immediate repeats', () => {
-  const d = createDrill(['B', 'C', 'D'], ['A', 'E'], seededRng(2))
-  for (const t of ['B', 'C', 'D'] as const) expect(d.queue.filter((l) => l === t).length).toBeGreaterThanOrEqual(2)
-  d.queue.slice(1).forEach((l, i) => expect(l).not.toBe(d.queue[i]))
+test.each([
+  [2, 2],
+  [9, 3],
+  [15, 3],
+])('lesson %i starts with %i new glyphs', (id, opening) => {
+  const targets = new Set<Letter>(getLesson(id)!.targets)
+  for (const seed of SEEDS) {
+    for (const l of createDrill(plan(id), id, seededRng(seed)).queue.slice(0, opening)) expect(targets.has(l)).toBe(true)
+  }
 })
 
-test('prior letters are mixed in at a lower rate', () => {
-  const d = createDrill(['B', 'C', 'D'], ['A', 'E', 'I'], seededRng(5))
-  const prior = d.queue.filter((l) => 'AEI'.includes(l)).length
-  expect(prior).toBeGreaterThan(0)
-  expect(prior).toBeLessThan(d.queue.length / 2)
+test('earlier glyphs show up more toward the end (lesson 2)', () => {
+  let first = 0
+  let second = 0
+  for (const seed of SEEDS) {
+    const q = createDrill(plan(2), 2, seededRng(seed)).queue
+    const half = q.length / 2
+    first += q.slice(0, half).filter((l) => l === 'A').length
+    second += q.slice(half).filter((l) => l === 'A').length
+  }
+  expect(second).toBeGreaterThan(first)
+})
+
+test('older glyphs come later than recent ones (lesson 15)', () => {
+  const p = plan(15)
+  const age = (l: Letter) => p.prior.indexOf(l)
+  const firstAges: number[] = []
+  const secondAges: number[] = []
+  for (const seed of SEEDS) {
+    const q = createDrill(p, 15, seededRng(seed)).queue
+    q.forEach((l, i) => {
+      if (age(l) < 0) return
+      ;(i < q.length / 2 ? firstAges : secondAges).push(age(l))
+    })
+  }
+  const mean = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / Math.max(xs.length, 1)
+  expect(mean(secondAges)).toBeGreaterThan(mean(firstAges))
+})
+
+describe.each(COURSE.filter(hasDrill).map((l) => l.id))('lesson %i drill', (id) => {
+  test('never shows a glyph three times in a row', () => {
+    for (const seed of SEEDS.slice(0, 10)) {
+      const q = createDrill(plan(id), id, seededRng(seed)).queue
+      q.slice(2).forEach((l, i) => expect(l === q[i] && l === q[i + 1]).toBe(false))
+    }
+  })
+})
+
+test('every target appears at least twice when there is room', () => {
+  for (const id of [8, 15]) {
+    for (const seed of SEEDS) {
+      const q = createDrill(plan(id), id, seededRng(seed)).queue
+      for (const t of getLesson(id)!.targets) expect(q.filter((l) => l === t).length).toBeGreaterThanOrEqual(2)
+    }
+  }
+})
+
+test('lesson 17 drills every letter once', () => {
+  const q = createDrill(plan(17), 17, seededRng(3)).queue
+  expect(q).toHaveLength(26)
+  expect(new Set(q).size).toBe(26)
 })
 
 test('a miss is re-queued and tallied; answers are case-insensitive', () => {
-  let d = createDrill(['B', 'C'], [], seededRng(3))
+  let d = createDrill(plan(8), 8, seededRng(3))
   const first = d.queue[0]
   const len = d.queue.length
-  d = answerDrill(d, 'z')
+  d = answerDrill(d, '?')
   expect(d.tally[first]).toEqual({ right: 0, wrong: 1 })
   expect(d.queue.length).toBe(len + 1)
   expect(d.lastMiss).toBe(first)
@@ -36,7 +92,7 @@ test('a miss is re-queued and tallied; answers are case-insensitive', () => {
 })
 
 test('re-queues are capped at 8 extra prompts', () => {
-  let d = createDrill(['B', 'C'], [], seededRng(4))
+  let d = createDrill(plan(8), 8, seededRng(4))
   while (!isDrillDone(d)) d = answerDrill(d, '?')
   expect(d.queue.length).toBeLessThanOrEqual(16 + 8)
 })

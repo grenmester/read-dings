@@ -1,4 +1,5 @@
 import { LETTERS, type Letter } from '../glyphs/glyphs'
+import type { DrillPlan } from '../lib/drill'
 import type { Lesson } from './types'
 
 const range = (from: Letter, to: Letter): Letter[] => LETTERS.slice(LETTERS.indexOf(from), LETTERS.indexOf(to) + 1)
@@ -273,4 +274,30 @@ export function lessonFromParam(param: string | undefined): Lesson | undefined {
 /** A drill only helps when there's more than one glyph to tell apart. */
 export function hasDrill(lesson: Lesson): boolean {
   return lesson.targets.length > 1 || priorLetters(lesson.id).length > 0
+}
+
+/** The first non-review lesson that teaches each letter. */
+function introducedIn(letter: Letter): number {
+  return COURSE.find((l) => !l.review && l.targets.includes(letter))?.id ?? 0
+}
+
+const newestFirst = (a: Letter, b: Letter) => introducedIn(b) - introducedIn(a) || a.localeCompare(b)
+
+/** Letters learned before this lesson (excluding its own targets), most recently learned first. */
+export function priorByRecency(id: number): Letter[] {
+  return priorLetters(id).sort(newestFirst)
+}
+
+/** Review lessons drill their targets newest-learned first; other lessons keep their order. */
+export function targetsByRecency(lesson: Lesson): Letter[] {
+  return lesson.review ? [...lesson.targets].sort(newestFirst) : lesson.targets
+}
+
+export function drillPlan(lesson: Lesson): DrillPlan {
+  return {
+    targets: targetsByRecency(lesson),
+    prior: lesson.review ? [] : priorByRecency(lesson.id),
+    contrast: lesson.contrast,
+    review: lesson.review,
+  }
 }
