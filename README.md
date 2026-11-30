@@ -14,7 +14,7 @@ site looks the same on every device.
 
 | Mode | For | Purpose |
 |---|---|---|
-| **Learn** (guided lessons) | Beginners | Learn glyphs a few at a time. Each lesson swaps only its target letters into glyphs in real phrases, then drills them. |
+| **Learn** (guided lessons) | Beginners | Learn glyphs a few at a time: meet them, drill them, then read real phrases where earlier glyphs gradually join in. |
 | **Lesson practice** | Beginners | A typing test per lesson with endless random words, so you can't memorize the text. |
 | **Flashcards** | Intermediate | See a glyph, type the letter. Fast recognition across the whole set. |
 | **Draw** | Intermediate | See a letter, draw the glyph, press Reveal and judge yourself. Builds recall from memory. |
@@ -54,6 +54,13 @@ Every mode is open from the start. Non-lesson modes point beginners to the lesso
 - [x] Clickable lesson steps (jump back to drill, re-run a step)
 - [x] Toggleable lesson sidebar on lesson and practice pages
 - [x] Hint letter disappears once the glyph is typed correctly
+
+### Phase 1 feedback round 3
+
+- [x] Reading and practice bring in earlier glyphs, easy to hard
+- [x] Reading length grows with the glyphs in play (1 phrase for lesson 1, 6 for lesson 17)
+- [x] Drill ends with a score; the done step is a recap
+- [x] Review lessons' meet grid is centered
 
 ### Phase 2: practice modes
 
@@ -97,6 +104,7 @@ Course content (lesson order, memory tricks, anchor words, phrases) lives in
 - Design: [`docs/superpowers/specs/2026-11-30-read-dings-design.md`](docs/superpowers/specs/2026-11-30-read-dings-design.md)
 - Feedback round 1: [`docs/superpowers/specs/2026-11-30-lesson-feedback-design.md`](docs/superpowers/specs/2026-11-30-lesson-feedback-design.md)
 - Feedback round 2: [`docs/superpowers/specs/2026-11-30-lesson-feedback-2-design.md`](docs/superpowers/specs/2026-11-30-lesson-feedback-2-design.md)
+- Feedback round 3: [`docs/superpowers/specs/2026-11-30-lesson-feedback-3-design.md`](docs/superpowers/specs/2026-11-30-lesson-feedback-3-design.md)
 - Phase 1 plan: [`docs/superpowers/plans/2026-11-30-read-dings-phase-1.md`](docs/superpowers/plans/2026-11-30-read-dings-phase-1.md)
 - Contributor notes: [`CLAUDE.md`](CLAUDE.md)
 
