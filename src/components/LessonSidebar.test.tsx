@@ -66,3 +66,20 @@ test('tapping outside the panel closes it', async () => {
   await userEvent.click(screen.getByTestId('sidebar-backdrop'))
   expect(screen.queryByRole('navigation', { name: 'all lessons' })).not.toBeInTheDocument()
 })
+
+test('on narrow screens, picking a lesson closes the sidebar for good', async () => {
+  localStorage.setItem('read-dings:sidebar', 'true')
+  renderAt('/learn/3')
+  const nav = screen.getByRole('navigation', { name: 'all lessons' })
+  await userEvent.click(within(nav).getByRole('link', { name: /^lesson 1:/ }))
+  expect(screen.getByText('lesson 1 · A')).toBeInTheDocument()
+  expect(screen.queryByRole('navigation', { name: 'all lessons' })).not.toBeInTheDocument()
+})
+
+test('enter on the focused lessons toggle opens the sidebar without advancing the lesson', async () => {
+  renderAt('/learn/2')
+  screen.getByRole('button', { name: 'lessons' }).focus()
+  await userEvent.keyboard('{Enter}')
+  expect(screen.getByRole('navigation', { name: 'all lessons' })).toBeInTheDocument()
+  expect(screen.getByText('meet the new glyph')).toBeInTheDocument()
+})

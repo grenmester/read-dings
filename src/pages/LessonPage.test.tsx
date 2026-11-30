@@ -124,3 +124,17 @@ test('enter after clicking a step continues instead of re-clicking it', async ()
   await userEvent.keyboard('{Enter}')
   expect(screen.getByLabelText('type the letter')).toBeInTheDocument()
 })
+
+test('enter on a focused step button goes to that step, not the page shortcut', async () => {
+  renderAt('/learn/1')
+  await userEvent.keyboard('{Enter}')
+  for (let i = 0; i < 5; i++) {
+    const text = screen.getByTestId('typing-area').dataset.text!
+    await userEvent.keyboard(text.toLowerCase())
+  }
+  expect(screen.getByText('lesson complete')).toBeInTheDocument()
+  screen.getByRole('button', { name: 'read' }).focus()
+  await userEvent.keyboard('{Enter}')
+  expect(screen.getByTestId('typing-area')).toBeInTheDocument()
+  expect(screen.getByText('lesson 1 · A')).toBeInTheDocument()
+})

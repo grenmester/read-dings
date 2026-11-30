@@ -60,8 +60,8 @@ function LessonFlow({ lesson }: { lesson: Lesson }) {
                 aria-current={s === step ? 'step' : undefined}
                 disabled={s === 'done' && !readDone}
                 onClick={(e) => {
-                  // Drop focus so a later Enter means "continue", not "click this step again".
-                  e.currentTarget.blur()
+                  // After a mouse click, drop focus so a later Enter means "continue".
+                  if (e.detail > 0) e.currentTarget.blur()
                   goTo(s)
                 }}
               >

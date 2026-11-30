@@ -29,7 +29,8 @@ export default function LessonSidebar({ currentId }: { currentId: number }) {
         aria-label="lessons"
         aria-expanded={open}
         onClick={(e) => {
-          e.currentTarget.blur()
+          // After a mouse click, drop focus so a later Enter means "continue".
+          if (e.detail > 0) e.currentTarget.blur()
           set(!open)
         }}
       >
@@ -52,7 +53,8 @@ export default function LessonSidebar({ currentId }: { currentId: number }) {
                       aria-current={lesson.id === currentId ? 'page' : undefined}
                       aria-label={`lesson ${lesson.id}: ${lesson.title}${done.has(lesson.id) ? ' (done)' : ''}`}
                       onClick={() => {
-                        if (!isWide()) setOpen(false)
+                        // On narrow screens the panel covers the page, so close it (and remember that).
+                        if (!isWide()) set(false)
                       }}
                     >
                       <span className="lesson-num">{done.has(lesson.id) ? '✓' : lesson.id}</span>

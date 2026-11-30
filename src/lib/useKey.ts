@@ -8,6 +8,8 @@ export function useKey(key: string, handler: (e: KeyboardEvent) => void) {
   })
   useEffect(() => {
     const listener = (e: KeyboardEvent) => {
+      // Enter on a focused button or link should activate it, not the page shortcut.
+      if (e.key === 'Enter' && e.target instanceof Element && e.target.closest('button, a')) return
       if (e.key === key) ref.current(e)
     }
     window.addEventListener('keydown', listener)
