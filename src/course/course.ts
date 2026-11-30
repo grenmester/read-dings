@@ -269,3 +269,8 @@ export function priorLetters(id: number): Letter[] {
 export function lessonFromParam(param: string | undefined): Lesson | undefined {
   return param && /^\d+$/.test(param) ? getLesson(Number(param)) : undefined
 }
+
+/** A drill only helps when there's more than one glyph to tell apart. */
+export function hasDrill(lesson: Lesson): boolean {
+  return lesson.targets.length > 1 || priorLetters(lesson.id).length > 0
+}

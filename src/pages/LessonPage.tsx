@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Navigate, useNavigate, useParams } from 'react-router'
-import { lessonFromParam } from '../course/course'
+import { hasDrill, lessonFromParam } from '../course/course'
 import type { Lesson } from '../course/types'
 import { mergeTallies, type GlyphTally } from '../lib/typing'
 import { useKey } from '../lib/useKey'
@@ -23,6 +23,7 @@ function LessonFlow({ lesson }: { lesson: Lesson }) {
   const navigate = useNavigate()
   const [step, setStep] = useState<Step>('meet')
   const [tally, setTally] = useState<GlyphTally>({})
+  const steps = hasDrill(lesson) ? STEPS : STEPS.filter((s) => s !== 'drill')
 
   useKey('Escape', () => navigate('/'))
 
@@ -38,14 +39,14 @@ function LessonFlow({ lesson }: { lesson: Lesson }) {
           lesson {lesson.id} · {lesson.title}
         </span>
         <ol className="steps" aria-label="steps">
-          {STEPS.map((s) => (
+          {steps.map((s) => (
             <li key={s} className={s === step ? 'current' : undefined} aria-current={s === step ? 'step' : undefined}>
               {s}
             </li>
           ))}
         </ol>
       </header>
-      {step === 'meet' && <MeetStep lesson={lesson} onDone={() => setStep('drill')} />}
+      {step === 'meet' && <MeetStep lesson={lesson} onDone={() => setStep(steps[1])} />}
       {step === 'drill' && <DrillStep lesson={lesson} onDone={finishWith('read')} />}
       {step === 'read' && <ReadStep lesson={lesson} onDone={finishWith('done')} />}
       {step === 'done' && <DoneStep lesson={lesson} tally={tally} />}
