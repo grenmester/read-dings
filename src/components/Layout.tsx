@@ -1,6 +1,14 @@
 import { useEffect, useState } from 'react'
-import { Link, Outlet } from 'react-router'
+import { Link, NavLink, Outlet } from 'react-router'
 import { applyTheme, loadTheme, saveTheme, type Theme } from '../lib/theme'
+
+const NAV = [
+  ['/', 'learn'],
+  ['/flashcards', 'flashcards'],
+  ['/draw', 'draw'],
+  ['/type', 'type'],
+  ['/convert', 'convert'],
+] as const
 
 const NOTICES_URL = 'https://github.com/grenmester/read-dings/blob/main/THIRD_PARTY_NOTICES.md'
 
@@ -20,7 +28,11 @@ export default function Layout() {
       <header className="site-header">
         <Link to="/" className="brand">read-dings</Link>
         <nav className="site-nav">
-          <Link to="/">learn</Link>
+          {NAV.map(([to, label]) => (
+            <NavLink key={to} to={to} end>
+              {label}
+            </NavLink>
+          ))}
         </nav>
         <button type="button" className="theme-toggle" aria-label="toggle theme" onClick={toggle}>
           ◐
