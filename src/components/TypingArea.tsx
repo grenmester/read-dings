@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ChangeEvent, type KeyboardEvent } from 'react'
 import type { Letter } from '../glyphs/glyphs'
-import { toSegments } from '../lib/dings'
+import { toSegments, type Segment } from '../lib/dings'
 import { charStates } from '../lib/typing'
 import DingsText from './DingsText'
 
@@ -12,6 +12,8 @@ interface Props {
   onFirstKey?: () => void
   /** Block wrong keys: the learner must type each character correctly to move on. */
   strict?: boolean
+  /** Pre-built segments for `text`, when glyphs vary along it; defaults to `targets` everywhere. */
+  segments?: Segment[]
   autoFocus?: boolean
 }
 
@@ -27,7 +29,7 @@ const same = (a: string, b: string) => a.toUpperCase() === b.toUpperCase()
  * typings.gg-style typing: the text itself shows progress. A visually hidden input holds what's
  * typed, so the on-screen keyboard opens on phones. Remount (via `key`) to start a new text.
  */
-export default function TypingArea({ text, targets, onComplete, onFirstKey, strict, autoFocus }: Props) {
+export default function TypingArea({ text, targets, onComplete, onFirstKey, strict, segments: given, autoFocus }: Props) {
   const [typed, setTyped] = useState('')
   const [misses, setMisses] = useState<number[]>(() => Array(text.length).fill(0))
   const [flash, setFlash] = useState<number | undefined>()
@@ -84,7 +86,7 @@ export default function TypingArea({ text, targets, onComplete, onFirstKey, stri
     if (e.key === 'Enter' && typed && !strict) finish(typed, [])
   }
 
-  const segments = toSegments(text, targets)
+  const segments = given ?? toSegments(text, targets)
   // The hint only helps until the glyph is answered, so the learner can't lean on it afterwards.
   const hints = strict
     ? segments.map((seg, i) => seg.kind === 'glyph' && i >= typed.length && misses[i] >= HINT_AFTER)

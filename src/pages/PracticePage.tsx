@@ -2,8 +2,9 @@ import { useRef, useState } from 'react'
 import { Navigate, useNavigate, useParams } from 'react-router'
 import LessonSidebar from '../components/LessonSidebar'
 import TypingArea from '../components/TypingArea'
-import { lessonFromParam } from '../course/course'
+import { lessonFromParam, priorByRecency } from '../course/course'
 import type { Lesson } from '../course/types'
+import { rampSegments } from '../lib/dings'
 import { accuracy, charStates, wpm } from '../lib/typing'
 import { useKey } from '../lib/useKey'
 import { pickWords } from '../lib/words'
@@ -24,14 +25,17 @@ export default function PracticePage() {
 function Practice({ lesson }: { lesson: Lesson }) {
   const navigate = useNavigate()
   const targets = new Set(lesson.targets)
-  const newText = () => pickWords(targets, WORD_COUNT, Math.random).join(' ')
+  const newWords = () => pickWords(targets, WORD_COUNT, Math.random)
   const [run, setRun] = useState(0)
-  const [text, setText] = useState(newText)
+  const [words, setWords] = useState(newWords)
+  const text = words.join(' ')
+  // Earlier glyphs join word by word, so the run gets harder as it goes.
+  const segments = rampSegments(words, lesson.targets, priorByRecency(lesson.id))
   const [result, setResult] = useState<Result | null>(null)
   const started = useRef(0)
 
   const restart = () => {
-    setText(newText())
+    setWords(newWords())
     setResult(null)
     setRun((r) => r + 1)
   }
@@ -78,6 +82,7 @@ function Practice({ lesson }: { lesson: Lesson }) {
           key={run}
           text={text}
           targets={targets}
+          segments={segments}
           onComplete={onComplete}
           onFirstKey={() => (started.current = Date.now())}
           autoFocus

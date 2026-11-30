@@ -25,3 +25,28 @@ test('escape goes back to the lesson', async () => {
   expect(screen.getByText(/lesson 8/)).toBeInTheDocument()
   expect(screen.getByText('meet the new glyphs')).toBeInTheDocument()
 })
+
+test('practice starts with only the lesson glyphs and ends with earlier ones too', () => {
+  renderAt('/learn/14/practice')
+  const area = screen.getByTestId('typing-area')
+  const words = area.dataset.text!.split(' ')
+  const cells = [...area.querySelectorAll('.cell')]
+  const letterAt = (i: number) => cells[i].getAttribute('data-letter')
+  // first three words: only R S T can be glyphs
+  let pos = 0
+  for (const word of words.slice(0, 3)) {
+    for (let j = 0; j < word.length; j++) {
+      const glyph = letterAt(pos + j)
+      if (glyph) expect('RST').toContain(glyph)
+      else expect('RST').not.toContain(word[j])
+    }
+    pos += word.length + 1
+  }
+  // last word: every letter learned so far (A-U and Y here) is a glyph
+  const last = words[words.length - 1]
+  const start = cells.length - last.length
+  for (let j = 0; j < last.length; j++) {
+    const learned = 'ABCDEFGHIJKLMNOPQRSTUY'.includes(last[j])
+    expect(letterAt(start + j) !== null).toBe(learned)
+  }
+})
