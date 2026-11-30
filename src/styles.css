@@ -355,3 +355,211 @@ button {
   color: var(--fg);
   pointer-events: none;
 }
+
+/* lessons */
+
+.lesson {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-top: 4vh;
+}
+
+.lesson-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.steps {
+  display: flex;
+  gap: 14px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.steps .current {
+  color: var(--accent);
+}
+
+.lesson section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  text-align: center;
+}
+
+.step-intro {
+  color: var(--muted);
+  margin: 0;
+}
+
+.meet-cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 32px;
+}
+
+.glyph-card {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  max-width: 200px;
+}
+
+.glyph-card figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.glyph-card strong {
+  font-size: 1.6rem;
+  color: var(--accent);
+}
+
+.glyph-card span {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.glyph-card em {
+  font-style: normal;
+  font-size: 0.85rem;
+}
+
+.meet-cards.small .glyph-card {
+  opacity: 0.7;
+  transform: scale(0.8);
+}
+
+.contrast {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.recap-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+  gap: 16px;
+  width: 100%;
+  max-width: 640px;
+}
+
+.recap-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: var(--muted);
+}
+
+.recap-cell .glyph {
+  color: var(--fg);
+}
+
+.anchors {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 24px;
+  font-size: 1.3rem;
+}
+
+.drill-glyph {
+  height: 128px;
+  animation: pop 160ms ease-out;
+}
+
+.drill-glyph.miss {
+  color: var(--error);
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.92);
+    opacity: 0.4;
+  }
+}
+
+.drill-feedback {
+  margin: 0;
+  color: var(--error);
+  min-height: 1.6em;
+}
+
+.drill-input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  font-size: 16px;
+}
+
+.counter {
+  color: var(--muted);
+  font-size: 0.8rem;
+  margin: 0;
+}
+
+.read .typing-area {
+  width: 100%;
+  text-align: center;
+}
+
+.done h2 {
+  margin: 0;
+  font-weight: 400;
+  color: var(--accent);
+}
+
+.accuracy {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.accuracy li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: var(--faint);
+}
+
+.accuracy li.weak {
+  color: var(--error);
+}
+
+.done-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.secondary-button {
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: 8px;
+  color: var(--muted);
+}
+
+.secondary-button:hover {
+  color: var(--fg);
+}
