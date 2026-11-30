@@ -829,3 +829,21 @@ button {
   color: var(--muted);
   font-size: 0.75rem;
 }
+
+.flashcard {
+  height: 128px;
+  cursor: text;
+  animation: pop 160ms ease-out;
+}
+
+.flashcard.miss {
+  color: var(--error);
+}
+
+.mode .drill-feedback {
+  color: var(--muted);
+}
+
+.mode .flashcard.miss + .drill-feedback {
+  color: var(--error);
+}
