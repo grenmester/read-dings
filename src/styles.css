@@ -128,3 +128,191 @@ button {
   color: var(--muted);
   font-size: 0.8rem;
 }
+
+/* layout */
+
+.site-nav {
+  display: flex;
+  gap: 20px;
+  color: var(--muted);
+}
+
+.site-nav a:hover,
+.brand:hover {
+  color: var(--accent);
+}
+
+.theme-toggle {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+
+.theme-toggle:hover {
+  color: var(--accent);
+}
+
+.site-footer {
+  padding: 32px 0 24px;
+  color: var(--muted);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.site-footer a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* dings text */
+
+.dings {
+  display: inline;
+  line-height: 1.8;
+}
+
+.dings .word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.dings .cell {
+  display: inline-block;
+  min-width: 0.62em;
+  text-align: center;
+  position: relative;
+  transition: color 80ms;
+}
+
+.dings .cell .glyph {
+  width: 1.1em;
+  height: 1.1em;
+  vertical-align: -0.2em;
+}
+
+.dings .cell.pending {
+  color: var(--muted);
+}
+
+.dings .cell.correct {
+  color: var(--correct);
+}
+
+.dings .cell.wrong {
+  color: var(--error);
+}
+
+.dings .cell.wrong:not(:has(.glyph)) {
+  text-decoration: underline;
+}
+
+.dings .cell.caret::before {
+  content: '';
+  position: absolute;
+  left: -1px;
+  top: 0.25em;
+  bottom: 0.25em;
+  width: 2px;
+  background: var(--accent);
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* home */
+
+.home {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-top: 8vh;
+}
+
+.headline {
+  font-size: clamp(1.6rem, 6vw, 2.6rem);
+  font-weight: 700;
+  min-height: 1.8em;
+  letter-spacing: 0.04em;
+}
+
+.tagline {
+  color: var(--muted);
+  margin: 8px 0 32px;
+}
+
+.primary-button {
+  display: inline-block;
+  padding: 10px 20px;
+  border: 1px solid var(--faint);
+  border-radius: 8px;
+  color: var(--accent);
+  transition: border-color 120ms, background 120ms;
+}
+
+.primary-button:hover {
+  border-color: var(--accent);
+}
+
+.lesson-list {
+  width: 100%;
+  margin-top: 56px;
+  display: grid;
+  gap: 28px;
+  text-align: left;
+}
+
+.lesson-list h2 {
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--muted);
+  text-transform: lowercase;
+  margin: 0 0 10px;
+}
+
+.lesson-list ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.lesson-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--faint);
+  transition: color 120ms;
+}
+
+.lesson-link:hover {
+  color: var(--accent);
+}
+
+.lesson-num {
+  color: var(--muted);
+  font-size: 0.8rem;
+  min-width: 1.2em;
+}
+
+.lesson-link.done .lesson-num {
+  color: var(--accent);
+}
+
+.lesson-glyphs {
+  display: flex;
+  gap: 6px;
+  font-size: 1.2rem;
+}
+
+.lesson-title {
+  font-size: 0.9rem;
+}
