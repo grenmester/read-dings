@@ -9,13 +9,19 @@ test('WORDS are clean', () => {
   expect(new Set(WORDS).size).toBe(WORDS.length)
 })
 
-test('pickWords favours target words and never repeats back to back', () => {
-  const picked = pickWords(new Set(['Q']), 200, seededRng(7))
-  expect(picked).toHaveLength(200)
-  expect(picked.filter((w) => w.includes('Q')).length).toBeGreaterThan(20)
+test('pickWords only uses words containing a target letter', () => {
+  const picked = pickWords(new Set(['A']), 100, seededRng(1))
+  expect(picked).toHaveLength(100)
+  for (const w of picked) expect(w).toContain('A')
+})
+
+test('pickWords never repeats back to back, even for rare letters', () => {
+  const picked = pickWords(new Set(['Q']), 50, seededRng(7))
+  expect(picked).toHaveLength(50)
+  for (const w of picked) expect(w).toContain('Q')
   picked.slice(1).forEach((w, i) => expect(w).not.toBe(picked[i]))
 })
 
-test('pickWords works when no word contains a target', () => {
+test('pickWords falls back to all words when none contain a target', () => {
   expect(pickWords(new Set(['Q']), 5, seededRng(1), ['CAT', 'DOG'])).toHaveLength(5)
 })
