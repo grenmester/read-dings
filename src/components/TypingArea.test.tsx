@@ -18,7 +18,7 @@ test('completes with lowercase input', async () => {
   render(<TypingArea text="CAB" targets={new Set(['A'])} onComplete={done} autoFocus />)
   await userEvent.keyboard('cab')
   expect(done).toHaveBeenCalledTimes(1)
-  expect(done).toHaveBeenCalledWith('cab')
+  expect(done).toHaveBeenCalledWith('cab', [])
 })
 
 test('enter completes early once something is typed', async () => {
@@ -27,7 +27,7 @@ test('enter completes early once something is typed', async () => {
   await userEvent.keyboard('{Enter}')
   expect(done).not.toHaveBeenCalled()
   await userEvent.keyboard('c{Enter}')
-  expect(done).toHaveBeenCalledWith('c')
+  expect(done).toHaveBeenCalledWith('c', [])
 })
 
 test('backspace at start is a no-op; overtyping is capped', async () => {
@@ -48,4 +48,38 @@ test('shows live states and fires onFirstKey once', async () => {
   expect(first).toHaveBeenCalledTimes(1)
   expect(container.querySelectorAll('.cell.correct')).toHaveLength(1)
   expect(container.querySelectorAll('.cell.wrong')).toHaveLength(1)
+})
+
+test('strict mode rejects wrong keys and completes only when correct', async () => {
+  const done = vi.fn()
+  render(<TypingArea text="CAB" targets={new Set(['A'])} onComplete={done} strict autoFocus />)
+  const input = screen.getByLabelText('type the text')
+  await userEvent.keyboard('cx')
+  expect(input).toHaveValue('c')
+  await userEvent.keyboard('{Enter}')
+  expect(done).not.toHaveBeenCalled()
+  await userEvent.keyboard('ab')
+  expect(done).toHaveBeenCalledWith('cab', [0, 1, 0])
+})
+
+test('strict mode shows the letter after two misses on a glyph', async () => {
+  const { container } = render(
+    <TypingArea text="CAB" targets={new Set(['A'])} onComplete={() => {}} strict autoFocus />,
+  )
+  await userEvent.keyboard('cx')
+  expect(container.querySelector('.cell .hint')).toBeNull()
+  await userEvent.keyboard('x')
+  expect(container.querySelector('.cell .hint')).toHaveTextContent('A')
+})
+
+test('strict mode backspace is a no-op', async () => {
+  render(<TypingArea text="CAB" targets={new Set()} onComplete={() => {}} strict autoFocus />)
+  await userEvent.keyboard('c{Backspace}')
+  expect(screen.getByLabelText('type the text')).toHaveValue('c')
+})
+
+test('strict mode accepts a pasted or replaced value only up to the first wrong char', async () => {
+  render(<TypingArea text="CAB" targets={new Set()} onComplete={() => {}} strict autoFocus />)
+  await userEvent.paste('cxb')
+  expect(screen.getByLabelText('type the text')).toHaveValue('c')
 })

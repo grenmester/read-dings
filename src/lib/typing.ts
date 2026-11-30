@@ -51,3 +51,17 @@ export function mergeTallies(a: GlyphTally, b: GlyphTally): GlyphTally {
   }
   return out
 }
+
+/** For strict typing: a target glyph is right only if typed correctly on the first try. */
+export function tallyMisses(expected: string, misses: readonly number[], targets: ReadonlySet<Letter>): GlyphTally {
+  const tally: GlyphTally = {}
+  const upper = expected.toUpperCase()
+  for (let i = 0; i < upper.length; i++) {
+    const ch = upper[i]
+    if (!isLetter(ch) || !targets.has(ch)) continue
+    const entry = (tally[ch] ??= { right: 0, wrong: 0 })
+    if (misses[i]) entry.wrong++
+    else entry.right++
+  }
+  return tally
+}

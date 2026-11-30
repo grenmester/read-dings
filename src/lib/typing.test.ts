@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { accuracy, charStates, extraCount, mergeTallies, tallyGlyphs, wpm } from './typing'
+import { accuracy, charStates, extraCount, mergeTallies, tallyGlyphs, tallyMisses, wpm } from './typing'
 
 test('charStates is case-insensitive', () => {
   expect(charStates('CAT', 'cAx')).toEqual(['correct', 'correct', 'wrong'])
@@ -35,5 +35,12 @@ test('mergeTallies adds counts per letter', () => {
   expect(mergeTallies({ A: { right: 1, wrong: 0 } }, { A: { right: 2, wrong: 1 }, B: { right: 0, wrong: 1 } })).toEqual({
     A: { right: 3, wrong: 1 },
     B: { right: 0, wrong: 1 },
+  })
+})
+
+test('tallyMisses counts a target right only with no misses', () => {
+  expect(tallyMisses('CAB', [0, 2, 0], new Set(['A', 'B']))).toEqual({
+    A: { right: 0, wrong: 1 },
+    B: { right: 1, wrong: 0 },
   })
 })

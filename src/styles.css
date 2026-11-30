@@ -608,3 +608,27 @@ button {
   color: var(--accent);
   font-size: 0.9rem;
 }
+
+.dings .cell.flash {
+  color: var(--error);
+  animation: shake 200ms ease-out;
+}
+
+@keyframes shake {
+  25% {
+    transform: translateX(-2px);
+  }
+  75% {
+    transform: translateX(2px);
+  }
+}
+
+.dings .cell .hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  font-size: 0.45em;
+  line-height: 1;
+  color: var(--accent);
+}

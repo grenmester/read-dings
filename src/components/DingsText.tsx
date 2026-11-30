@@ -9,19 +9,24 @@ interface Props {
   states?: CharState[]
   /** Index of the segment the caret sits before. */
   caret?: number
+  /** Per-segment: show the English letter under this glyph. */
+  hints?: boolean[]
+  /** Index of a segment to flash as a wrong key. */
+  flash?: number
   className?: string
 }
 
 /**
  * Renders glyphs and letters in equal-width cells so they line up, wrapping only between words.
  */
-export default function DingsText({ segments, states, caret, className }: Props) {
+export default function DingsText({ segments, states, caret, hints, flash, className }: Props) {
   const words: ReactNode[][] = [[]]
   segments.forEach((seg, i) => {
-    const classes = ['cell', states?.[i], caret === i && 'caret'].filter(Boolean).join(' ')
+    const classes = ['cell', states?.[i], caret === i && 'caret', flash === i && 'flash'].filter(Boolean).join(' ')
     const cell = (
       <span key={i} className={classes}>
-        {seg.kind === 'glyph' ? <Glyph letter={seg.letter} /> : seg.char === ' ' ? ' ' : seg.char}
+        {seg.kind === 'glyph' ? <Glyph letter={seg.letter} /> : seg.char === ' ' ? '\u00a0' : seg.char}
+        {seg.kind === 'glyph' && hints?.[i] && <span className="hint">{seg.letter}</span>}
       </span>
     )
     if (seg.kind === 'text' && seg.char === ' ') {
