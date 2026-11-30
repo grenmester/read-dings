@@ -85,7 +85,10 @@ export default function TypingArea({ text, targets, onComplete, onFirstKey, stri
   }
 
   const segments = toSegments(text, targets)
-  const hints = strict ? segments.map((seg, i) => seg.kind === 'glyph' && misses[i] >= HINT_AFTER) : undefined
+  // The hint only helps until the glyph is answered, so the learner can't lean on it afterwards.
+  const hints = strict
+    ? segments.map((seg, i) => seg.kind === 'glyph' && i >= typed.length && misses[i] >= HINT_AFTER)
+    : undefined
 
   return (
     <div

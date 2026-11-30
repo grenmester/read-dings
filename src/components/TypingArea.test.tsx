@@ -83,3 +83,15 @@ test('strict mode accepts a pasted or replaced value only up to the first wrong 
   await userEvent.paste('cxb')
   expect(screen.getByLabelText('type the text')).toHaveValue('c')
 })
+
+test('the hint disappears once the glyph is typed correctly', async () => {
+  const { container } = render(
+    <TypingArea text="CAB" targets={new Set(['A', 'B'])} onComplete={() => {}} strict autoFocus />,
+  )
+  await userEvent.keyboard('cxx')
+  expect(container.querySelector('.cell .hint')).toHaveTextContent('A')
+  await userEvent.keyboard('a')
+  expect(container.querySelector('.cell .hint')).toBeNull()
+  await userEvent.keyboard('x')
+  expect(container.querySelector('.cell .hint')).toBeNull()
+})
