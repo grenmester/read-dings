@@ -40,8 +40,11 @@ export function createDrill(plan: DrillPlan, seed: number, rng: Rng, length = 16
   for (let k = 0; k < size; k++) {
     const r = k < WARMUP ? warmup : rng
     const f = size > 1 ? k / (size - 1) : 0
-    let letter = pickAt(plan, k, f, r)
-    for (let tries = 0; tries < 20 && isTriple(queue, letter); tries++) letter = pickAt(plan, k, f, r)
+    // When each target can only appear once (lesson 17), never repeat a letter.
+    const onceEach = plan.targets.length >= size
+    const bad = (l: Letter) => isTriple(queue, l) || (onceEach && queue.includes(l))
+    let letter = onceEach ? pickByRecency(plan.targets.filter((l) => !queue.includes(l)), f, [], r) : pickAt(plan, k, f, r)
+    for (let tries = 0; tries < 20 && bad(letter); tries++) letter = pickAt(plan, k, f, r)
     if (isTriple(queue, letter)) {
       // Too few new glyphs to avoid a run of three: fall back to an earlier glyph.
       const priorOk = plan.prior.filter((l) => !isTriple(queue, l))
@@ -98,7 +101,7 @@ function ensureCoverage(queue: Letter[], targets: Letter[], size: number) {
     while (count(target) < need) {
       const spot = queue
         .map((l, i) => ({ i, surplus: count(l) - (targets.includes(l) ? need : 0) }))
-        .filter(({ i, surplus }) => surplus > 0 && i >= TARGETS_FIRST && !isTriple(withHole(queue, i), target, i))
+        .filter(({ i, surplus }) => surplus > 0 && i >= WARMUP && !isTriple(withHole(queue, i), target, i))
         .sort((a, b) => b.surplus - a.surplus)[0]
       if (!spot) break
       queue[spot.i] = target

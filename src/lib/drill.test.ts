@@ -7,6 +7,11 @@ import { seededRng } from './rng'
 const plan = (id: number) => drillPlan(getLesson(id)!)
 const SEEDS = [...Array(20)].map((_, i) => i + 1)
 
+test.each(COURSE.filter(hasDrill).map((l) => l.id))('lesson %i warm-up is the same every visit', (id) => {
+  const warmups = new Set(SEEDS.map((seed) => createDrill(plan(id), id, seededRng(seed)).queue.slice(0, 6).join('')))
+  expect(warmups.size).toBe(1)
+})
+
 test('the warm-up is the same every visit; the rest varies', () => {
   const a = createDrill(plan(2), 2, seededRng(1)).queue
   const b = createDrill(plan(2), 2, seededRng(99)).queue
