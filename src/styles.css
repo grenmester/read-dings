@@ -316,3 +316,42 @@ button {
 .lesson-title {
   font-size: 0.9rem;
 }
+
+/* typing */
+
+.typing-area {
+  position: relative;
+  font-size: clamp(1.25rem, 4.5vw, 1.75rem);
+  padding: 12px 0;
+  cursor: text;
+  text-align: left;
+}
+
+.typing-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  font-size: 16px; /* stops iOS zooming in on focus */
+  border: 0;
+  padding: 0;
+  caret-color: transparent;
+}
+
+.typing-area:not(.focused) .dings {
+  filter: blur(1.5px);
+  opacity: 0.6;
+}
+
+.typing-hint {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  color: var(--fg);
+  pointer-events: none;
+}
