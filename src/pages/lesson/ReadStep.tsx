@@ -14,7 +14,7 @@ const PHRASES_PER_RUN = 4
 export default function ReadStep({ lesson, onDone }: Props) {
   const [items] = useState(() => [
     lesson.anchorWords.join(' '),
-    ...shuffle(lesson.phrases, Math.random).slice(0, PHRASES_PER_RUN),
+    ...shuffle([...lesson.phrases.easy, ...lesson.phrases.hard], Math.random).slice(0, PHRASES_PER_RUN),
   ])
   const [index, setIndex] = useState(0)
   const [tally, setTally] = useState<GlyphTally>({})

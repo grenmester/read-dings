@@ -12,22 +12,35 @@ test('17 lessons with ids 1..17 and every letter taught', () => {
 describe.each(COURSE)('lesson $id', (lesson) => {
   const targets = new Set<string>(lesson.targets)
 
-  test('has 3-6 anchor words and 15-30 unique phrases', () => {
+  const all = [...lesson.phrases.easy, ...lesson.phrases.hard]
+
+  test('has 3-6 anchor words', () => {
     expect(lesson.anchorWords.length).toBeGreaterThanOrEqual(3)
     expect(lesson.anchorWords.length).toBeLessThanOrEqual(6)
-    expect(lesson.phrases.length).toBeGreaterThanOrEqual(15)
-    expect(lesson.phrases.length).toBeLessThanOrEqual(30)
-    expect(new Set(lesson.phrases).size).toBe(lesson.phrases.length)
+  })
+
+  test('has the right number of easy and hard phrases, all unique', () => {
+    if (lesson.review) {
+      expect(lesson.phrases.easy).toHaveLength(0)
+      expect(lesson.phrases.hard.length).toBeGreaterThanOrEqual(15)
+      expect(lesson.phrases.hard.length).toBeLessThanOrEqual(30)
+    } else {
+      for (const bank of [lesson.phrases.easy, lesson.phrases.hard]) {
+        expect(bank.length).toBeGreaterThanOrEqual(8)
+        expect(bank.length).toBeLessThanOrEqual(15)
+      }
+    }
+    expect(new Set(all).size).toBe(all.length)
   })
 
   test('uses only A-Z and single spaces', () => {
-    for (const p of [...lesson.phrases, ...lesson.anchorWords]) expect(p).toMatch(/^[A-Z]+( [A-Z]+)*$/)
+    for (const p of [...all, ...lesson.anchorWords]) expect(p).toMatch(/^[A-Z]+( [A-Z]+)*$/)
   })
 
   test('phrases are 8-40 chars and dense in target letters', () => {
-    for (const p of lesson.phrases) {
-      expect(p.length).toBeGreaterThanOrEqual(8)
-      expect(p.length).toBeLessThanOrEqual(40)
+    for (const p of all) {
+      expect(p.length, p).toBeGreaterThanOrEqual(8)
+      expect(p.length, p).toBeLessThanOrEqual(40)
       const hits = [...p].filter((c) => isLetter(c) && targets.has(c)).length
       expect(hits, p).toBeGreaterThanOrEqual(lesson.review ? 3 : 2)
     }

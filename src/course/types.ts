@@ -10,5 +10,6 @@ export interface Lesson {
   contrast: Letter[]
   review: boolean
   anchorWords: string[]
-  phrases: string[]
+  /** Easy: context gives the glyph away. Hard: you must know the glyph. */
+  phrases: { easy: string[]; hard: string[] }
 }

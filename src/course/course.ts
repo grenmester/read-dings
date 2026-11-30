@@ -7,178 +7,246 @@ const range = (from: Letter, to: Letter): Letter[] => LETTERS.slice(LETTERS.inde
  * The uppercase course. Order, anchor words and phrases are first drafts meant to be tuned.
  * Rules (checked by course.test.ts): A-Z and single spaces only, 8-40 chars per phrase,
  * at least 2 target letters per phrase (3 for review lessons).
+ * Easy phrases: context gives each glyph away (only one letter makes a real word, like ANGEL).
+ * Hard phrases: another letter would also make a real word (AND/END, BAD/BED), so you must
+ * know the glyph. Review lessons have only hard phrases.
  */
 export const COURSE: Lesson[] = [
   {
     id: 1, section: 'vowels', title: 'A', targets: ['A'], contrast: [], review: false,
     anchorWords: ['BANANA', 'AWAY', 'PASTA', 'SALAD'],
-    phrases: [
-      'A CAT AND A HAT', 'PASS THE SALAD', 'BANANA BREAD', 'MAKE A PLAN', 'THAT WAS A GREAT DAY',
-      'WAIT FOR ME AT THE GATE', 'A BAG OF APPLES', 'CALL ME AFTER CLASS', 'HAVE A NICE DAY',
-      'DAD MADE PANCAKES', 'THE MAP IS IN THE CAR', 'PLANT A TREE TODAY', 'READ A BOOK AT NIGHT',
-      'THE CAT SAT ON A MAT', 'PARK THE VAN BACK HERE', 'PIZZA AND PASTA', 'STAY CALM AND SMILE',
-      'A LAMP ON A TABLE',
-    ],
+    phrases: {
+      easy: [
+        'BANANA SALAD', 'PANDA AND KOALA', 'VANILLA PANCAKES', 'PAJAMA PARTY', 'ALPHABET SOUP',
+        'CAMERA AND DRAMA', 'AN ALARM CLOCK', 'ANIMAL PLANET', 'A ZEBRA AND A LLAMA', 'BALANCE AND CALM',
+      ],
+      hard: [
+        'A CAT SAT ON A MAT', 'THE MAN HAS A HAT', 'DAD RAN AND RAN', 'A BAD BAT', 'PAT THE FAT CAT',
+        'A TAN HAT IN A BAG', 'HAND ME THE PAN', 'THE LAD SAT BACK', 'A BAG OF HAM',
+      ],
+    },
   },
   {
     id: 2, section: 'vowels', title: 'E', targets: ['E'], contrast: [], review: false,
     anchorWords: ['EYE', 'TREE', 'SLEEP', 'CHEESE'],
-    phrases: [
-      'SEE YOU LATER', 'THE TREE IS GREEN', 'KEEP THE CHANGE', 'SLEEP WELL TONIGHT', 'EVERY DAY IS NEW',
-      'MEET ME HERE', 'FREE CHEESE', 'THE BEE IS BUSY', 'PLEASE BE GENTLE', 'SEVEN SWEET PEACHES',
-      'SHE LEFT EARLY', 'WE NEED MORE TIME', 'THREE GREEN PENS', 'KEEP YOUR HEAD UP', 'HELLO THERE',
-      'ENJOY THE WEEKEND', 'THE END IS NEAR', 'BETTER LATE THAN NEVER',
-    ],
+    phrases: {
+      easy: [
+        'GREEN CHEESE', 'SEVEN SLEEPY SHEEP', 'ELEVEN ELEPHANTS', 'THE QUEEN IS HERE', 'PEPPER AND CHEESE',
+        'A COOL BREEZE', 'KEEP THE KETTLE', 'BETTER THAN EVER', 'WELCOME HOME', 'FREEZE THE BEEF',
+      ],
+      hard: [
+        'TEN MEN IN BED', 'LET THE PET REST', 'THE END IS SET', 'A RED PEN', 'BET ON THE HEN',
+        'GET THE WET NET', 'THE LEG IS BENT', 'SEND THE TEN PENS', 'BEG FOR A BED', 'THE MEN MET AGAIN',
+      ],
+    },
   },
   {
     id: 3, section: 'vowels', title: 'I', targets: ['I'], contrast: [], review: false,
     anchorWords: ['IDEA', 'MILK', 'PIZZA', 'MINI'],
-    phrases: [
-      'THIS IS IT', 'I LIKE MILK', 'SIT IN THE KITCHEN', 'IT IS RAINING', 'BIG FISH SWIM',
-      'PICK A PINK SHIRT', 'TIME FLIES', 'I MISS MY SISTER', 'SIX LITTLE KITTENS', 'SPIN IT AGAIN',
-      'LIGHT THE FIRE', 'HIT THE LIGHTS', 'SING IT WITH ME', 'WIN THE PRIZE', 'THINK BIG',
-      'DRINK IT SLOWLY', 'A KIND SMILE', 'VISIT THE CITY',
-    ],
+    phrases: {
+      easy: [
+        'PIZZA PICNIC', 'SPIDER IN THE KITCHEN', 'VISIT THE CIRCUS', 'THE TIGER IS HIDING',
+        'A CHICKEN BISCUIT', 'IMAGINE A GIRAFFE', 'MIRROR MIRROR', 'IT IS RAINING', 'SIX LITTLE KITTENS',
+        'AN IGLOO IN WINTER',
+      ],
+      hard: [
+        'HIT THE BIG PIN', 'SIT ON THE LID', 'DIG A BIG PIT', 'TIP THE TIN', 'HE DID WIN', 'SIP IT AND GRIN',
+        'FIX THE BIG RIM', 'MIX IT IN A TIN', 'THE KID HID IT', 'PICK THE BIG TIP',
+      ],
+    },
   },
   {
     id: 4, section: 'vowels', title: 'O', targets: ['O'], contrast: [], review: false,
     anchorWords: ['ZOO', 'BOOK', 'FOOD', 'SOON'],
-    phrases: [
-      'GOOD MORNING', 'GO TO SCHOOL', 'OPEN THE DOOR', 'LOOK AT THE MOON', 'SOON IT WILL SNOW',
-      'NOT TOO COLD', 'HOW ARE YOU DOING', 'A BOWL OF SOUP', 'ROCK AND ROLL', 'STOP THE CLOCK',
-      'THE DOG IS LOST', 'COOK SOME FOOD', 'ONE MORE ROUND', 'WORK FROM HOME', 'HOLD ON TIGHT',
-      'COME ON OVER', 'LOTS OF LOVE', 'BOOKS ARE FUN',
-    ],
+    phrases: {
+      easy: [
+        'GOOD MORNING', 'GO TO SCHOOL TOMORROW', 'AN OCTOPUS AND A ROBOT', 'CHOCOLATE COOKIES',
+        'POTATO AND TOMATO', 'LOOK AT THE MOON', 'THE DOCTOR IS IN', 'BOOKS AND BALLOONS', 'COOK SOME FOOD',
+        'THE ZOO IS OPEN',
+      ],
+      hard: [
+        'A HOT POT', 'THE DOG GOT A LOG', 'NOT A LOT', 'MOP THE TOP', 'THE SON WON', 'A FOX ON A COT',
+        'HOP ON TOP', 'GOT A TON OF POTS', 'THE COT IS NOT HOT', 'DOGS ON LOGS',
+      ],
+    },
   },
   {
     id: 5, section: 'vowels', title: 'U', targets: ['U'], contrast: [], review: false,
     anchorWords: ['FUN', 'SUN', 'BUS', 'JUMP'],
-    phrases: [
-      'FUN IN THE SUN', 'HURRY UP', 'CUT THE CUPCAKE', 'JUMP UP AND DOWN', 'MUSIC IS OUR THING',
-      'BUG ON A RUG', 'TURN IT UP', 'PUT YOUR SHOES ON', 'RUN TO THE BUS', 'A CUP OF SUGAR',
-      'TRUST YOUR GUT', 'UNDER THE SUN', 'LUNCH IS SUPER', 'BUY A NEW SUIT', 'SUMMER FUN',
-      'THE DUCK IS STUCK', 'PULL AND PUSH', 'THUMBS UP',
-    ],
+    phrases: {
+      easy: [
+        'MUSIC IN THE JUNGLE', 'AN UMBRELLA AND A PUZZLE', 'PURPLE TURTLE', 'PUMPKIN CUPCAKES', 'HUNGRY BUNNY',
+        'A UNICORN IN THE JUNGLE', 'SUGAR AND YOGURT', 'FUNNY PUZZLES',
+      ],
+      hard: [
+        'A BUG IN A CUP', 'RUN TO THE HUT', 'CUT THE NUT', 'FUN IN THE SUN', 'MUD ON THE RUG', 'HUM A TUNE',
+        'RUB THE TUB', 'THE PUP DUG A HOLE', 'A BUD IN A MUG', 'BUT NOT THE BUS',
+      ],
+    },
   },
   {
     id: 6, section: 'vowels', title: 'Y', targets: ['Y'], contrast: [], review: false,
     anchorWords: ['YES', 'YOU', 'DAY', 'YEAR'],
-    phrases: [
-      'YES YOU CAN', 'HAPPY BIRTHDAY', 'HAVE A NICE DAY TODAY', 'YOUR BABY IS CUTE', 'YELLOW YARN',
-      'STAY YOUNG', 'EVERY YEAR', 'MY TOY IS SHINY', 'ARE YOU READY', 'PLAY ALL DAY', 'WHY SO SHY',
-      'SUNNY AND DRY', 'THEY SAY YES', 'YOU MAY STAY', 'FUNNY BUNNY', 'YUMMY CANDY', 'BUSY BODY',
-      'STAY HAPPY',
-    ],
+    phrases: {
+      easy: [
+        'HAPPY BIRTHDAY', 'YELLOW CRAYONS', 'HAPPY HOLIDAYS', 'YESTERDAY WAS SUNNY', 'A MYSTERY JOURNEY',
+        'EVERYBODY IS HAPPY', 'YOUNG AND HAPPY', 'MYSTERY OF THE PYRAMID',
+      ],
+      hard: [
+        'SAY YES TODAY', 'THE BOY MAY PLAY', 'STAY ALL DAY', 'PAY FOR THE TOY', 'TRY IT ANYWAY',
+        'A KEY FOR MY TOY', 'WHY SO SHY', 'THEY LAY IN THE HAY', 'FLY AWAY TODAY',
+      ],
+    },
   },
   {
     id: 7, section: 'vowels', title: 'review: vowels', targets: ['A', 'E', 'I', 'O', 'U', 'Y'], contrast: [],
     review: true,
     anchorWords: ['YOU', 'IDEA', 'QUEUE', 'EASY'],
-    phrases: [
-      'YOU ARE AWESOME', 'IT IS A BEAUTIFUL DAY', 'OUR HOUSE IS ON A HILL', 'EAT YOUR VEGGIES',
-      'I OWE YOU ONE', 'AUDIO AND VIDEO', 'QUIET PLEASE', 'ONE TWO THREE FOUR', 'OUT OF THE BLUE',
-      'USE YOUR IMAGINATION', 'A QUEUE OF PEOPLE', 'EASY AS PIE', 'THE OCEAN IS BLUE', 'I AM VERY HUNGRY',
-      'OPEN YOUR EYES', 'ENJOY YOUR MEAL', 'IDEAS ARE EVERYWHERE',
-    ],
+    phrases: {
+      easy: [],
+      hard: [
+        'A CAT ON A COT', 'A BAD BED', 'TEN MEN IN A TIN HUT', 'THE PIN IS IN THE PAN', 'PUT THE POT ON TOP',
+        'THE BUG IN THE BAG', 'DAD DID IT', 'SIT ON THE SET', 'A FUN FAN', 'THE SUN AND THE SON',
+        'WE RAN AND RAN', 'BIG MEN BEG', 'LOTS OF LIDS', 'TAP ON THE TOP', 'MAY I SAY YES',
+        'THE BOY HAD A TOY', 'THE NUT IS NOT IN THE NET',
+      ],
+    },
   },
   {
     id: 8, section: 'hands', title: 'hands', targets: ['B', 'C', 'D'], contrast: ['A'], review: false,
     anchorWords: ['BAD', 'CAB', 'DAD', 'BED', 'CODE'],
-    phrases: [
-      'A BAD CAB', 'DAD CAN DANCE', 'BACK TO BED', 'CODE BY DAY', 'DOUBLE CHECK', 'BIRD ON A BRANCH',
-      'CLIMB THE CLIFF', 'BUBBLE BATH', 'DO NOT DISTURB', 'COLD COFFEE', 'BIG BLUE BOAT',
-      'COOKIES AND CAKE', 'DIG DEEP', 'CATCH THE BALL', 'DOCTOR DAN', 'BREAD AND BUTTER',
-      'A DECADE OF CODE', 'CRAB CAKES',
-    ],
+    phrases: {
+      easy: [
+        'CHOCOLATE CAKE', 'A BICYCLE BELL', 'THE DOCTOR DECIDED', 'COCONUT CUPCAKES', 'BIRTHDAY BALLOONS',
+        'CUDDLY BUDDY', 'READ THE DICTIONARY', 'CABBAGE AND BROCCOLI', 'DOUBLE CHEESEBURGER',
+      ],
+      hard: [
+        'A BAD CAB', 'THE DOG ATE A BUG', 'CAN DAD DIG', 'A BIG CAT IN BED', 'COD FOR DAD', 'A DOT ON THE COT',
+        'DIP THE BUN', 'BAN THE BAD BAT', 'THE CUB DID IT',
+      ],
+    },
   },
   {
     id: 9, section: 'hands', title: 'pointing', targets: ['F', 'G', 'H'], contrast: ['E'], review: false,
     anchorWords: ['FIGHT', 'HUG', 'FISH', 'HIGH'],
-    phrases: [
-      'GO FISHING', 'HIGH FIVE', 'GOOD FRIENDS', 'FIGHT THE GOOD FIGHT', 'HUGS FOR HIM', 'FROG ON A LOG',
-      'FRESH FRUIT', 'HAPPY HOUR', 'GIFT FOR HER', 'THE FLAG IS HIGH', 'HELP ME FIND HIM',
-      'FOLLOW THE GUIDE', 'GREAT GAME', 'HOME SWEET HOME', 'FOG ON THE HILL', 'GET THE GOLD',
-      'FIFTH FLOOR', 'HANG ON TIGHT',
-    ],
+    phrases: {
+      easy: [
+        'A GHOST IN THE FRIDGE', 'A GIRAFFE AND A FLAMINGO', 'HUNGRY FOR HAMBURGERS', 'FAST ON THE HIGHWAY',
+        'FINGERS AND THUMBS', 'FRIGHTENED FISH', 'GOLDFISH IN A GLASS', 'HAPPY HEDGEHOG',
+      ],
+      hard: [
+        'A HOG IN THE FOG', 'HUG THE FAT DOG', 'GOT A HOT FIG', 'HE GOT A FIG', 'FUN FOR HIM',
+        'HAS IT GOT GAS', 'THE HUT HAD A FAN', 'FOG ON THE HILL', 'GET HER A HAT',
+      ],
+    },
   },
   {
     id: 10, section: 'hands', title: 'faces', targets: ['J', 'K', 'L'], contrast: [], review: false,
     anchorWords: ['JOKE', 'LAKE', 'JELLY', 'LUCK'],
-    phrases: [
-      'JUST KIDDING', 'LIKE A LOCAL', 'A JAR OF JELLY', 'KEEP IT LIGHT', 'LUCKY DUCK', 'LOOK AT THE LAKE',
-      'JUMP FOR JOY', 'KIND AND LOYAL', 'LEMON JUICE', 'KICK THE BALL', 'LET IT GLOW', 'JOIN THE CLUB',
-      'KNOCK KNOCK', 'LITTLE KITTEN', 'BLUE JEANS AND A JACKET', 'ALL IS WELL', 'TALK TO ME LATER',
-      'A JOKE A DAY',
-    ],
+    phrases: {
+      easy: [
+        'A KANGAROO IN THE JUNGLE', 'LEMON JELLY', 'A KOALA AND A LLAMA', 'LOLLIPOPS AND LEMONADE',
+        'A JACKET AND JEANS', 'JUGGLING JELLYBEANS', 'KITCHEN TABLE', 'A JIGSAW PUZZLE',
+      ],
+      hard: [
+        'JOG BY THE LAKE', 'A KID ON A LOG', 'JAM IN A JAR', 'LET THE JET LAND', 'LOCK THE JEEP',
+        'KEEP IT LIGHT', 'JUST A LITTLE', 'TAKE A JOKE',
+      ],
+    },
   },
   {
     id: 11, section: 'hands', title: 'review: A–L', targets: range('A', 'L'), contrast: [], review: true,
     anchorWords: ['BAKED', 'FACE', 'CHILD', 'JIGSAW'],
-    phrases: [
-      'BLACK AND WHITE', 'FIND A GOOD BOOK', 'CHECK THE CALENDAR', 'HE LIKES JAZZ', 'BAKE A CHOCOLATE CAKE',
-      'HIDE AND SEEK', 'A FIELD OF GOLD', 'FEED THE BIRDS', 'HAPPY BIRTHDAY JACK', 'KEEP CALM AND CARRY ON',
-      'DEAL WITH IT', 'FLY LIKE A BIRD', 'CHILL VIBES', 'THE BIG BAD WOLF', 'BLACK COFFEE', 'FILL THE GLASS',
-      'A HIDDEN GEM',
-    ],
+    phrases: {
+      easy: [],
+      hard: [
+        'DAD HAD A BAD CAB', 'A BIG FIG', 'HIDE THE BIG LID', 'FEED THE BIG DOG', 'BAKE A CAKE', 'LICK A LEAF',
+        'THE KID HID', 'GLAD I HELD IT', 'A BAG IN THE BED', 'HEAD TO THE LAKE', 'FIND THE KID',
+        'DIG A BIG HOLE', 'A BELL ON A BALL', 'LIKE A BIKE', 'CHECK THE DECK', 'BLACK AND BLUE',
+      ],
+    },
   },
   {
     id: 12, section: 'symbols', title: 'danger', targets: ['M', 'N'], contrast: [], review: false,
     anchorWords: ['MOON', 'MAN', 'NAME', 'MOM'],
-    phrases: [
-      'MAN ON THE MOON', 'MY NAME IS NINA', 'MAKE IT NOW', 'NOT MINE', 'MORE MONEY', 'NINE MINUTES',
-      'MOM AND ME', 'GOOD MORNING', 'MANY MOONS AGO', 'NEVER MIND', 'MAGIC NUMBERS', 'A MAN WITH A PLAN',
-      'NO MORE MONDAYS', 'MEET ME AT NOON', 'SUMMER NIGHTS', 'MINI MUFFINS', 'NEW MOON', 'MOVE ON NOW',
-    ],
+    phrases: {
+      easy: [
+        'A MONKEY ON A MOUNTAIN', 'NINE NOODLES', 'MEET ME AT THE MUSEUM', 'GOOD MANNERS', 'LEMON AND MINT',
+        'JUST A MOMENT', 'MAGIC NUMBERS', 'MIDNIGHT SNACK',
+      ],
+      hard: [
+        'MEET ME AT NOON', 'NOT MINE', 'NAP ON A MAT', 'NICE MICE', 'NINE MEN', 'MAKE A NAME', 'MOW IT NOW',
+        'MORE MONEY NOW',
+      ],
+    },
   },
   {
     id: 13, section: 'symbols', title: 'pennant and plane', targets: ['P', 'Q'], contrast: [], review: false,
     anchorWords: ['QUIZ', 'PUPPY', 'QUEEN', 'POP'],
-    phrases: [
-      'PIZZA PARTY', 'QUICK QUIZ', 'PEACE AND QUIET', 'QUEEN OF POP', 'PAPER PLANE', 'PLEASE STOP',
-      'QUIET PUPPY', 'PACK A PICNIC', 'PLAY A QUICK GAME', 'SQUEEZE A PEACH', 'PURPLE PEN',
-      'QUIT THE QUEUE', 'HAPPY PEOPLE', 'A QUICK PEEK', 'PICK UP THE PACE', 'STOP AND POP',
-      'EQUAL PARTS', 'SPEAK UP',
-    ],
+    phrases: {
+      easy: [
+        'PIZZA PARTY', 'QUICK QUIZ', 'PEACE AND QUIET', 'A PAPER AIRPLANE', 'SQUEEZE A PEACH',
+        'PURPLE PENGUIN', 'A QUEEN AND A PRINCE', 'PICNIC IN THE PARK',
+      ],
+      hard: [
+        'A PIG IN A PEN', 'PUT THE POT UP', 'PACK A PEAR', 'QUIT THE POOL', 'PAT THE PUP', 'A PEN AND A PIN',
+        'PART OF THE PACK', 'QUILT ON A PEG',
+      ],
+    },
   },
   {
     id: 14, section: 'symbols', title: 'weather', targets: ['R', 'S', 'T'], contrast: [], review: false,
     anchorWords: ['TRUST', 'STREETS', 'STAR', 'REST'],
-    phrases: [
-      'TRUST THE STARS', 'REST IS BEST', 'START THE STORY', 'STREETS OF ROME', 'SISTERS FOREVER',
-      'TURN RIGHT', 'SIT STILL', 'STORM IS COMING', 'TRY THE SOUP', 'RISE AND SHINE', 'STRAWBERRY TART',
-      'SUNRISE AT SEA', 'RAIN OR SHINE', 'TEST YOUR SKILLS', 'SAFE TRAVELS', 'THIRSTY THURSDAY',
-      'THE BEST IS YET TO COME', 'SORT IT OUT',
-    ],
+    phrases: {
+      easy: [
+        'STRAWBERRY DESSERT', 'SISTERS ON SATURDAY', 'THIRSTY TOURISTS', 'SUNRISE AT THE RESTAURANT',
+        'STREETS AND STATIONS', 'A STORMY SATURDAY', 'TRAVEL TO TORONTO', 'FIRST AND THIRD',
+      ],
+      hard: [
+        'THE RAT SAT', 'TEA BY THE SEA', 'RING AND SING', 'TEST AND REST', 'SET SAIL', 'A TOAD ON THE ROAD',
+        'RUN IN THE SUN', 'A SOCK ON A ROCK', 'SIP IT SLOWLY',
+      ],
+    },
   },
   {
     id: 15, section: 'symbols', title: 'crosses and stars', targets: ['V', 'W', 'X', 'Z'], contrast: ['U', 'Y'],
     review: false,
     anchorWords: ['WAX', 'VIEW', 'ZIGZAG', 'FOX'],
-    phrases: [
-      'WAX THE VAN', 'ZIGZAG WAY', 'VIEW FROM THE WINDOW', 'SIX ZEBRAS', 'WOW THAT IS WILD', 'FIX THE WAVE',
-      'FOX IN A BOX', 'LAZY WEEKEND', 'VERY WARM WATER', 'ZERO WASTE', 'EVERY WINTER', 'WHAT IS NEXT',
-      'THE ZOO IS WILD', 'VOTE WISELY', 'MIX AND WAVE', 'VIVID VIEWS', 'WAIT FOR THE BUZZ', 'A BOX OF WAX',
-    ],
+    phrases: {
+      easy: [
+        'A WIZARD AND A ZEBRA', 'VIOLIN AND SAXOPHONE', 'A VOLCANO VIEW', 'WINDOW BOX', 'EXTRA VIDEO',
+        'VACUUM THE WINDOW', 'SNOWY WINTER', 'THE ZOO WAS AMAZING',
+      ],
+      hard: [
+        'WAX THE VAN', 'SIX WET FOXES', 'ZIP IT AND WIN', 'SAVE THE VASE', 'A VET IN A VAN', 'MIX THE WAX',
+        'VOTE NOW', 'A WIG IN A BOX', 'ZAP THE WASP',
+      ],
+    },
   },
   {
     id: 16, section: 'symbols', title: 'review: M–Z', targets: range('M', 'Z'), contrast: [], review: true,
     anchorWords: ['STORM', 'WINTER', 'QUEST', 'ZONE'],
-    phrases: [
-      'MOST PEOPLE SMILE', 'NOW OR NEVER', 'SUNNY WEATHER', 'TRUST YOUR VOICE', 'QUIET NIGHTS',
-      'PUT ON YOUR SHOES', 'ZOOM IN ON THE MAP', 'WATER THE PLANTS', 'STOP AND SMELL THE ROSES',
-      'WRITE IT DOWN', 'MONSTER TRUCK', 'SPRING STORMS', 'THE WIZARD OF OZ', 'NORTH STAR',
-      'SUMMER VACATION', 'SNOW IN WINTER', 'YOUR TURN NOW',
-    ],
+    phrases: {
+      easy: [],
+      hard: [
+        'THE SUN AND THE SON', 'NOT A NUT', 'PUT THE POT ON TOP', 'SOW THE ROWS', 'TIP THE TOP',
+        'RUN TO THE SUN', 'MOP UP THE MUD', 'NOW OR NEVER', 'PUT ON YOUR SOCKS', 'SET THE NETS', 'TWO TOYS',
+        'RUST ON A POST', 'SWAP THE MAPS', 'WIN THE TOSS', 'SIT ON THE MAT', 'ZOOM TO THE MOON',
+      ],
+    },
   },
   {
     id: 17, section: 'final', title: 'everything', targets: [...LETTERS], contrast: [], review: true,
     anchorWords: ['QUICK', 'JUMP', 'LAZY', 'BROWN', 'FOX'],
-    phrases: [
-      'THE QUICK BROWN FOX', 'JUMPS OVER THE LAZY DOG', 'PACK MY BOX WITH FIVE JUGS', 'HOW VEXINGLY QUICK',
-      'SPHINX OF BLACK QUARTZ', 'JUDGE MY VOW', 'SEND SECRET MESSAGES', 'YOU CAN READ THIS NOW',
-      'KEEP CALM AND READ ON', 'WELL DONE YOU DID IT', 'THE FIVE BOXING WIZARDS', 'JUMP QUICKLY',
-      'WAVES OF JOY', 'MEET ME AT MIDNIGHT', 'TALK IS CHEAP', 'YOU ARE A DINGS MASTER', 'BRAVO YOU MADE IT',
-    ],
+    phrases: {
+      easy: [],
+      hard: [
+        'THE QUICK BROWN FOX', 'JUMPS OVER THE LAZY DOG', 'PACK MY BOX WITH FIVE JUGS',
+        'SPHINX OF BLACK QUARTZ', 'JUDGE MY VOW', 'THE FIVE BOXING WIZARDS', 'A BAD BED AND A BIG BAG',
+        'THE MAN MET TEN MEN', 'PUT THE HAT ON THE HUT', 'SEND SECRET MESSAGES', 'YOU CAN READ THIS NOW',
+        'A CAT ON A COT', 'SIT AND SET THE TEA', 'THE DOG DUG A LOG', 'WELL DONE YOU DID IT',
+      ],
+    },
   },
 ]
 
