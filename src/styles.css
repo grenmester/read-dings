@@ -103,3 +103,28 @@ button {
     animation: none !important;
   }
 }
+
+.glyph {
+  display: inline-block;
+  vertical-align: -0.15em;
+  flex-shrink: 0;
+}
+
+.glyph-sheet {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 24px;
+}
+
+.glyph-sheet figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.glyph-sheet figcaption {
+  color: var(--muted);
+  font-size: 0.8rem;
+}

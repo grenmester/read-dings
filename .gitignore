@@ -25,3 +25,4 @@ dist-ssr
 
 # local plan workspaces
 .superpowers/
+.playwright-mcp/
