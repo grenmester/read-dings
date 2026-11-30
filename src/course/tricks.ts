@@ -1,0 +1,31 @@
+import type { Letter } from '../glyphs/glyphs'
+
+/** One memory trick per glyph. First drafts: tune freely after testing. */
+export const TRICKS: Record<Letter, string> = {
+  A: 'The two fingers make an upside-down A',
+  B: 'Bravo! Finger and thumb make a perfect ring',
+  C: 'Cool: thumbs up',
+  D: 'Dud: thumbs down',
+  E: 'Earlier: points back to the left',
+  F: 'Forward: points ahead to the right',
+  G: 'Gaze up: points to the sky',
+  H: 'Hang down: points to the floor',
+  I: 'Raise your hand to say "I!"',
+  J: 'Joy: a happy face (J K L go happy, meh, sad, like the keys)',
+  K: 'Kinda meh: a flat face',
+  L: 'Lousy: a sad face',
+  M: 'Mayhem: a bomb',
+  N: 'No pulse: a skull',
+  O: '"Oh well," I give up: a white flag',
+  P: 'Pennant: the little P-shaped flag',
+  Q: 'Quick trip: an airplane',
+  R: 'Rays: the sun (R S T get colder: sun, rain, snow)',
+  S: 'Splash: a droplet',
+  T: 'Tundra: a snowflake',
+  U: 'Unadorned: the plain outlined cross',
+  V: 'Very bold: the same cross, filled in solid',
+  W: 'Wheel: a cross with a ring around it',
+  X: 'X-shaped: four arrowheads meet in the middle',
+  Y: 'Why so many points? Six of them',
+  Z: 'Zzz: a crescent moon and star at night',
+}
