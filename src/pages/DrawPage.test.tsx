@@ -37,3 +37,19 @@ test('has a drawing canvas that blocks touch scrolling', () => {
   expect(screen.getByLabelText('drawing area')).toHaveClass('draw-canvas')
   expect(screen.getByRole('button', { name: /clear/ })).toBeInTheDocument()
 })
+
+test('shortcuts with cmd or ctrl belong to the browser', async () => {
+  renderAt('/draw')
+  await userEvent.keyboard(' ')
+  await userEvent.keyboard('{Meta>}1{/Meta}')
+  await userEvent.keyboard('{Control>}g{/Control}')
+  expect(screen.getByText('0 / 0 right')).toBeInTheDocument()
+})
+
+test('clicking the letter set that is already on keeps the session', async () => {
+  renderAt('/draw')
+  await userEvent.keyboard(' ')
+  await userEvent.keyboard('1')
+  await userEvent.click(screen.getByRole('button', { name: 'all A–Z' }))
+  expect(screen.getByText('1 / 1 right')).toBeInTheDocument()
+})

@@ -10,7 +10,8 @@ import { useKeydown } from '../lib/useKey'
 const MODE = 'draw'
 
 /** Keys typed into buttons or fields belong to them, not to the page shortcuts. */
-const fromControl = (e: KeyboardEvent) => e.target instanceof Element && !!e.target.closest('button, input, a')
+const fromControl = (e: KeyboardEvent) =>
+  e.target instanceof Element && !!e.target.closest('button, input, textarea, select, a, [contenteditable]')
 
 export default function DrawPage() {
   const [set, setSet] = useState<LetterSet>(() => loadLetterSet(MODE))
@@ -29,6 +30,7 @@ export default function DrawPage() {
     clear()
   }
   const changeSet = (next: LetterSet) => {
+    if (next === set) return
     saveLetterSet(MODE, next)
     setSet(next)
     setDeck(createDeck(lettersFor(next).letters, Math.random))
@@ -38,7 +40,7 @@ export default function DrawPage() {
 
   // Space reveals, 1/G and 2/M mark, Backspace clears.
   useKeydown((e) => {
-    if (fromControl(e)) return
+    if (fromControl(e) || e.metaKey || e.ctrlKey || e.altKey) return
     const k = e.key.toLowerCase()
     if (k === ' ') {
       e.preventDefault()

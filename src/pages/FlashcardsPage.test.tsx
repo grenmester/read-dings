@@ -40,3 +40,18 @@ test('learned set only uses learned letters', async () => {
   await userEvent.click(screen.getByRole('button', { name: 'all A–Z' }))
   expect(screen.getByRole('button', { name: 'all A–Z' })).toHaveAttribute('aria-pressed', 'true')
 })
+
+test('keys that are not letters are ignored', async () => {
+  renderAt('/flashcards')
+  const first = card()
+  await userEvent.keyboard(' 1!')
+  expect(card()).toBe(first)
+  expect(screen.getByText('0 / 0 right')).toBeInTheDocument()
+})
+
+test('clicking the letter set that is already on keeps the session', async () => {
+  renderAt('/flashcards')
+  await userEvent.keyboard(card().toLowerCase())
+  await userEvent.click(screen.getByRole('button', { name: 'all A–Z' }))
+  expect(screen.getByText('1 / 1 right')).toBeInTheDocument()
+})

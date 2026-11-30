@@ -24,6 +24,7 @@ export default function FlashcardsPage() {
   }, [missed])
 
   const changeSet = (next: LetterSet) => {
+    if (next === set) return
     saveLetterSet(MODE, next)
     setSet(next)
     setDeck(createDeck(lettersFor(next).letters, Math.random))
@@ -33,7 +34,8 @@ export default function FlashcardsPage() {
 
   const onChange = (e: ChangeEvent<HTMLInputElement>) => {
     const key = e.target.value.slice(-1)
-    if (!key || missed) return
+    // Only letters are answers; a stray space or digit shouldn't cost a streak.
+    if (!/^[a-z]$/i.test(key) || missed) return
     const card = currentCard(deck)
     const result = answerCard(deck, key)
     setDeck(result.deck)
