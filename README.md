@@ -27,18 +27,18 @@ Every mode is open from the start. Non-lesson modes point beginners to the lesso
 
 ### Phase 1: prototype (guided lessons)
 
-- [ ] Project setup: Vite + React + TS, Vitest, lint, Vercel config
-- [ ] Glyph set: 21 Tabler icons + 5 custom (B, V, W, X, Z) for uppercase A–Z
-- [ ] Course data: 17 lessons, target sets, memory tricks, anchor words, phrase banks
-- [ ] Lesson step: meet (glyph, letter, name, trick; family contrast)
-- [ ] Lesson step: drill (glyph → type letter, re-queue misses)
-- [ ] Lesson step: read (phrases with target letters as glyphs, typed back in English)
-- [ ] Lesson step: done (per-glyph accuracy, mark complete)
-- [ ] Per-lesson practice: random word typing test weighted to target letters
-- [ ] Landing page: glyph headline that reveals on hover, start/continue, lesson list with checkmarks
-- [ ] Progress saved in localStorage
-- [ ] Light/dark theme, keyboard-first controls, phone-width layout
-- [ ] Third-party notices
+- [x] Project setup: Vite + React + TS, Vitest, lint, Vercel config
+- [x] Glyph set: 21 Tabler icons + 5 custom (B, V, W, X, Z) for uppercase A–Z
+- [x] Course data: 17 lessons, target sets, memory tricks, anchor words, phrase banks
+- [x] Lesson step: meet (glyph, letter, name, trick; family contrast)
+- [x] Lesson step: drill (glyph → type letter, re-queue misses)
+- [x] Lesson step: read (phrases with target letters as glyphs, typed back in English)
+- [x] Lesson step: done (per-glyph accuracy, mark complete)
+- [x] Per-lesson practice: random word typing test weighted to target letters
+- [x] Landing page: glyph headline that reveals on hover, start/continue, lesson list with checkmarks
+- [x] Progress saved in localStorage
+- [x] Light/dark theme, keyboard-first controls, phone-width layout
+- [x] Third-party notices
 - [ ] Deploy to Vercel
 
 ### Phase 2: practice modes
@@ -64,9 +64,24 @@ Every mode is open from the start. Non-lesson modes point beginners to the lesso
 - [ ] Automatic drawing checks (vision model)
 - [ ] Custom domain (only if the project gets traction)
 
+## Run locally
+
+Uses [pnpm](https://pnpm.io/).
+
+```sh
+pnpm install
+pnpm dev        # http://localhost:5173
+pnpm test       # unit and component tests
+pnpm build      # type check + production build
+```
+
+Course content (lesson order, memory tricks, anchor words, phrases) lives in
+`src/course/`; `pnpm test` checks that edits still follow the content rules.
+
 ## Docs
 
 - Design: [`docs/superpowers/specs/2026-11-30-read-dings-design.md`](docs/superpowers/specs/2026-11-30-read-dings-design.md)
+- Phase 1 plan: [`docs/superpowers/plans/2026-11-30-read-dings-phase-1.md`](docs/superpowers/plans/2026-11-30-read-dings-phase-1.md)
 - Contributor notes: [`CLAUDE.md`](CLAUDE.md)
 
 ## License
