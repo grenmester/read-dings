@@ -301,3 +301,13 @@ export function drillPlan(lesson: Lesson): DrillPlan {
     review: lesson.review,
   }
 }
+
+/** This lesson's targets followed by every earlier letter, newest first. */
+export function glyphsInPlay(lesson: Lesson): Letter[] {
+  return [...lesson.targets, ...priorByRecency(lesson.id)]
+}
+
+/** Phrases to read: grows with the number of glyphs in play (1 for lesson 1, 6 for lesson 17). */
+export function readCount(lesson: Lesson): number {
+  return Math.ceil(Math.sqrt(glyphsInPlay(lesson).length))
+}

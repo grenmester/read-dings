@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 import { LETTERS, isLetter } from '../glyphs/glyphs'
-import { COURSE, getLesson, priorByRecency, priorLetters, targetsByRecency } from './course'
+import { COURSE, getLesson, glyphsInPlay, priorByRecency, priorLetters, readCount, targetsByRecency } from './course'
 import { TRICKS } from './tricks'
 
 test('17 lessons with ids 1..17 and every letter taught', () => {
@@ -76,4 +76,11 @@ test('priorByRecency lists earlier letters newest first', () => {
 test('targetsByRecency orders review targets newest first', () => {
   expect(targetsByRecency(getLesson(7)!)).toEqual(['Y', 'U', 'O', 'I', 'E', 'A'])
   expect(targetsByRecency(getLesson(9)!)).toEqual(['F', 'G', 'H'])
+})
+
+test('readCount grows with the glyphs in play', () => {
+  expect(readCount(getLesson(1)!)).toBe(1)
+  expect(readCount(getLesson(2)!)).toBe(2)
+  expect(readCount(getLesson(17)!)).toBe(6)
+  expect(glyphsInPlay(getLesson(4)!)).toEqual(['O', 'I', 'E', 'A'])
 })
