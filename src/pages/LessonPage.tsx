@@ -3,6 +3,7 @@ import { Navigate, useNavigate, useParams } from 'react-router'
 import { hasDrill, lessonFromParam } from '../course/course'
 import type { Lesson } from '../course/types'
 import { mergeTallies, type GlyphTally } from '../lib/typing'
+import LessonSidebar from '../components/LessonSidebar'
 import { useKey } from '../lib/useKey'
 import DoneStep from './lesson/DoneStep'
 import DrillStep from './lesson/DrillStep'
@@ -44,8 +45,11 @@ function LessonFlow({ lesson }: { lesson: Lesson }) {
   return (
     <div className="lesson">
       <header className="lesson-header">
-        <span>
-          lesson {lesson.id} · {lesson.title}
+        <span className="lesson-title-row">
+          <LessonSidebar currentId={lesson.id} />
+          <span>
+            lesson {lesson.id} · {lesson.title}
+          </span>
         </span>
         <ol className="steps" aria-label="steps">
           {steps.map((s) => (

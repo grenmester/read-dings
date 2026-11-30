@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
 import { Navigate, useNavigate, useParams } from 'react-router'
+import LessonSidebar from '../components/LessonSidebar'
 import TypingArea from '../components/TypingArea'
 import { lessonFromParam } from '../course/course'
 import type { Lesson } from '../course/types'
@@ -52,7 +53,10 @@ function Practice({ lesson }: { lesson: Lesson }) {
   return (
     <div className="practice">
       <header className="lesson-header">
-        <span>lesson {lesson.id} practice</span>
+        <span className="lesson-title-row">
+          <LessonSidebar currentId={lesson.id} />
+          <span>lesson {lesson.id} practice</span>
+        </span>
         <span>tab restart · esc back to lesson</span>
       </header>
       {result ? (
