@@ -9,7 +9,7 @@ import { useKey } from '../../lib/useKey'
 interface Props {
   lesson: Lesson
   onDone: (tally: GlyphTally) => void
-  onAgain: () => void
+  onAgain: (tally: GlyphTally) => void
 }
 
 const MISS_MS = 900
@@ -50,7 +50,7 @@ export default function DrillStep({ lesson, onDone, onAgain }: Props) {
           {right} of {total} right · {Math.round((right / Math.max(total, 1)) * 100)}%
         </p>
         <div className="done-actions">
-          <button type="button" className="secondary-button" onClick={onAgain}>
+          <button type="button" className="secondary-button" onClick={() => onAgain(drill.tally)}>
             drill again
           </button>
           <button type="button" className="primary-button" onClick={() => onDone(drill.tally)}>

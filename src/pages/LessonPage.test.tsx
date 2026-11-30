@@ -202,3 +202,15 @@ test('missed glyphs show up as worth another look', async () => {
   await readAll()
   expect(screen.getByText('worth another look')).toBeInTheDocument()
 })
+
+test('misses from a drill you redo still show in the recap', async () => {
+  renderAt('/learn/2')
+  await userEvent.keyboard('{Enter}')
+  await finishDrill(true)
+  expect(screen.getByText(/^\d+ of 17 right/)).toBeInTheDocument()
+  await userEvent.click(screen.getByRole('button', { name: /drill again/ }))
+  await finishDrill()
+  await userEvent.keyboard('{Enter}')
+  await readAll()
+  expect(screen.getByText('worth another look')).toBeInTheDocument()
+})

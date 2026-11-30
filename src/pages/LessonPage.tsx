@@ -72,7 +72,11 @@ function LessonFlow({ lesson }: { lesson: Lesson }) {
         </ol>
       </header>
       {step === 'meet' && <MeetStep key={run} lesson={lesson} onDone={() => goTo(steps[1])} />}
-      {step === 'drill' && <DrillStep key={run} lesson={lesson} onDone={finishWith('read')} onAgain={() => goTo('drill')} />}
+      {step === 'drill' && <DrillStep key={run} lesson={lesson} onDone={finishWith('read')} onAgain={(tally) => {
+            // Keep this attempt's misses for the recap, then start over.
+            setTally((t) => mergeTallies(t, tally))
+            goTo('drill')
+          }} />}
       {step === 'read' && <ReadStep key={run} lesson={lesson} onDone={finishWith('done')} />}
       {step === 'done' && <DoneStep lesson={lesson} tally={tally} />}
     </div>
