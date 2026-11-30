@@ -887,3 +887,14 @@ button {
   background: var(--faint);
   animation: pop 160ms ease-out;
 }
+
+.settings {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 32px;
+}
+
+.mode .typing-area {
+  width: 100%;
+}

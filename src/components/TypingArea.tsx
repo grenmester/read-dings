@@ -14,6 +14,8 @@ interface Props {
   strict?: boolean
   /** Pre-built segments for `text`, when glyphs vary along it; defaults to `targets` everywhere. */
   segments?: Segment[]
+  /** Turn each correctly typed glyph back into its English letter. */
+  revealTyped?: boolean
   autoFocus?: boolean
 }
 
@@ -29,7 +31,7 @@ const same = (a: string, b: string) => a.toUpperCase() === b.toUpperCase()
  * typings.gg-style typing: the text itself shows progress. A visually hidden input holds what's
  * typed, so the on-screen keyboard opens on phones. Remount (via `key`) to start a new text.
  */
-export default function TypingArea({ text, targets, onComplete, onFirstKey, strict, segments: given, autoFocus }: Props) {
+export default function TypingArea({ text, targets, onComplete, onFirstKey, strict, segments: given, revealTyped, autoFocus }: Props) {
   const [typed, setTyped] = useState('')
   const [misses, setMisses] = useState<number[]>(() => Array(text.length).fill(0))
   const [flash, setFlash] = useState<number | undefined>()
@@ -86,7 +88,11 @@ export default function TypingArea({ text, targets, onComplete, onFirstKey, stri
     if (e.key === 'Enter' && typed && !strict) finish(typed, [])
   }
 
-  const segments = given ?? toSegments(text, targets)
+  const states = charStates(text, typed)
+  const base = given ?? toSegments(text, targets)
+  const segments: Segment[] = revealTyped
+    ? base.map((seg, i) => (seg.kind === 'glyph' && states[i] === 'correct' ? { kind: 'text', char: seg.letter } : seg))
+    : base
   // The hint only helps until the glyph is answered, so the learner can't lean on it afterwards.
   const hints = strict
     ? segments.map((seg, i) => seg.kind === 'glyph' && i >= typed.length && misses[i] >= HINT_AFTER)
@@ -101,7 +107,7 @@ export default function TypingArea({ text, targets, onComplete, onFirstKey, stri
     >
       <DingsText
         segments={segments}
-        states={charStates(text, typed)}
+        states={states}
         caret={focused ? Math.min(typed.length, text.length) : undefined}
         hints={hints}
         flash={flash}
