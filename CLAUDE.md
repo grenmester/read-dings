@@ -43,5 +43,7 @@ the checklist in `README.md`. Keep both current when scope changes.
 - Commit as you work, but scope each commit to one coherent change (e.g. "add drill
   step", "add glyph set"). Don't commit every tiny edit, and don't lump unrelated
   changes together.
+- Keep history linear: rebase feature branches onto `main` and fast-forward
+  (`git merge --ff-only`). No merge commits.
 - Run tests and the type check before committing code.
 - The repo is public: never commit secrets, `.env` files, or personal data.
