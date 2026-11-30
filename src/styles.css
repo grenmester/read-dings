@@ -462,9 +462,10 @@ button {
 }
 
 .recap-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
-  gap: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px 24px;
   width: 100%;
   max-width: 640px;
 }
@@ -536,7 +537,25 @@ button {
   color: var(--accent);
 }
 
-.accuracy {
+.results-line {
+  font-size: 1.6rem;
+  color: var(--accent);
+  margin: 24px 0 8px;
+}
+
+.progress-line {
+  color: var(--muted);
+  margin: 0;
+}
+
+.worth-another-look {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.worth-another-look ul {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -546,17 +565,13 @@ button {
   gap: 10px;
 }
 
-.accuracy li {
+.worth-another-look li {
   display: flex;
   align-items: center;
   gap: 8px;
   padding: 6px 12px;
   border-radius: 8px;
   background: var(--faint);
-}
-
-.accuracy li.weak {
-  color: var(--error);
 }
 
 .done-actions {

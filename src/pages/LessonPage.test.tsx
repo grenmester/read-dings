@@ -2,8 +2,11 @@ import { screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { expect, test } from 'vitest'
 import { getLesson } from '../course/course'
+import { TRICKS } from '../course/tricks'
 import { loadProgress } from '../lib/progress'
 import { readAll, renderAt } from '../test/render'
+
+const TRICK_A = TRICKS.A
 
 test.each(['/learn/99', '/learn/abc', '/learn/0'])('%s redirects home', (path) => {
   renderAt(path)
@@ -145,4 +148,57 @@ test('enter on a focused step button goes to that step, not the page shortcut', 
   await userEvent.keyboard('{Enter}')
   expect(screen.getByTestId('typing-area')).toBeInTheDocument()
   expect(screen.getByText('lesson 1 · A')).toBeInTheDocument()
+})
+
+async function finishDrill(wrongFirst = false) {
+  let first = true
+  while (!screen.queryByText(/ right · /)) {
+    const letter = document.querySelector('.drill-glyph')!.getAttribute('data-letter')!
+    if (wrongFirst && first) {
+      await userEvent.keyboard('?')
+      first = false
+      await screen.findByText(/ right · |^\d+ \/ \d+$/, {}, { timeout: 2000 })
+      await new Promise((r) => setTimeout(r, 950))
+      continue
+    }
+    await userEvent.keyboard(letter.toLowerCase())
+  }
+}
+
+test('the drill ends with a results screen', async () => {
+  renderAt('/learn/2')
+  await userEvent.keyboard('{Enter}')
+  await finishDrill()
+  expect(screen.getByText('16 of 16 right · 100%')).toBeInTheDocument()
+  await userEvent.keyboard('{Enter}')
+  expect(screen.getByTestId('typing-area')).toBeInTheDocument()
+})
+
+test('drill again from the results screen starts a fresh drill', async () => {
+  renderAt('/learn/2')
+  await userEvent.keyboard('{Enter}')
+  await finishDrill()
+  await userEvent.click(screen.getByRole('button', { name: /drill again/ }))
+  expect(screen.getByText(/^1 \/ \d+$/)).toBeInTheDocument()
+})
+
+test('the done step is a recap without percentages', async () => {
+  renderAt('/learn/1')
+  await userEvent.keyboard('{Enter}')
+  await readAll()
+  const done = screen.getByText('lesson complete').closest('section')!
+  expect(done.textContent).not.toMatch(/%/)
+  expect(screen.getByText('you can now read 1 of 26 glyphs')).toBeInTheDocument()
+  expect(screen.queryByText('worth another look')).not.toBeInTheDocument()
+  expect(screen.getByText(TRICK_A)).toBeInTheDocument()
+})
+
+test('missed glyphs show up as worth another look', async () => {
+  renderAt('/learn/1')
+  await userEvent.keyboard('{Enter}')
+  const text = screen.getByTestId('typing-area').dataset.text!
+  const firstA = text.indexOf('A')
+  await userEvent.keyboard(text.slice(0, firstA).toLowerCase() + 'q')
+  await readAll()
+  expect(screen.getByText('worth another look')).toBeInTheDocument()
 })
