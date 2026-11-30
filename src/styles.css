@@ -898,3 +898,37 @@ button {
 .mode .typing-area {
   width: 100%;
 }
+
+.convert-input {
+  width: min(560px, 100%);
+  font: inherit;
+  font-size: 16px;
+  color: var(--fg);
+  background: var(--faint);
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 12px 14px;
+  resize: vertical;
+}
+
+.convert-input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.convert-preview {
+  font-size: clamp(1.2rem, 4vw, 1.6rem);
+  min-height: 2em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.convert-line {
+  min-height: 1.8em;
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
