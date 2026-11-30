@@ -196,3 +196,8 @@ export function priorLetters(id: number): Letter[] {
   }
   return [...seen]
 }
+
+/** Parses a lesson id from the URL; anything that isn't a known lesson id is undefined. */
+export function lessonFromParam(param: string | undefined): Lesson | undefined {
+  return param && /^\d+$/.test(param) ? getLesson(Number(param)) : undefined
+}

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Navigate, useNavigate, useParams } from 'react-router'
-import { getLesson } from '../course/course'
+import { lessonFromParam } from '../course/course'
 import type { Lesson } from '../course/types'
 import { mergeTallies, type GlyphTally } from '../lib/typing'
 import { useKey } from '../lib/useKey'
@@ -11,11 +11,6 @@ import ReadStep from './lesson/ReadStep'
 
 const STEPS = ['meet', 'drill', 'read', 'done'] as const
 type Step = (typeof STEPS)[number]
-
-/** Parses a lesson id from the URL; anything that isn't a known lesson id is undefined. */
-export function lessonFromParam(param: string | undefined): Lesson | undefined {
-  return param && /^\d+$/.test(param) ? getLesson(Number(param)) : undefined
-}
 
 export default function LessonPage() {
   const lesson = lessonFromParam(useParams().id)

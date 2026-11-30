@@ -563,3 +563,38 @@ button {
 .secondary-button:hover {
   color: var(--fg);
 }
+
+/* practice */
+
+.practice {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding-top: 4vh;
+}
+
+.results {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 48px;
+  padding: 24px 0;
+}
+
+.results div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.results strong {
+  font-size: 2.6rem;
+  color: var(--accent);
+  font-weight: 400;
+}
+
+.results span {
+  color: var(--muted);
+  font-size: 0.85rem;
+}

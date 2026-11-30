@@ -3,6 +3,7 @@ import Layout from './components/Layout'
 import GlyphSheet from './pages/GlyphSheet'
 import Home from './pages/Home'
 import LessonPage from './pages/LessonPage'
+import PracticePage from './pages/PracticePage'
 
 export function AppRoutes() {
   return (
@@ -10,6 +11,7 @@ export function AppRoutes() {
       <Route element={<Layout />}>
         <Route path="/" element={<Home />} />
         <Route path="/learn/:id" element={<LessonPage />} />
+        <Route path="/learn/:id/practice" element={<PracticePage />} />
         {import.meta.env.DEV && <Route path="/dev/glyphs" element={<GlyphSheet />} />}
       </Route>
     </Routes>
