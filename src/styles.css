@@ -598,3 +598,13 @@ button {
   color: var(--muted);
   font-size: 0.85rem;
 }
+
+.drill {
+  cursor: text;
+}
+
+.drill-hint {
+  margin: 0;
+  color: var(--accent);
+  font-size: 0.9rem;
+}

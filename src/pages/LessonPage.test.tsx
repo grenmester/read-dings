@@ -41,3 +41,11 @@ test('escape leaves the lesson', async () => {
   await userEvent.keyboard('{Escape}')
   expect(screen.getByRole('link', { name: /start lesson 1/ })).toBeInTheDocument()
 })
+
+test('drill shows a tap hint when its input loses focus', async () => {
+  renderAt('/learn/1')
+  await userEvent.keyboard('{Enter}')
+  expect(screen.queryByText(/tap here to type/)).not.toBeInTheDocument()
+  screen.getByLabelText('type the letter').blur()
+  expect(await screen.findByText(/tap here to type/)).toBeInTheDocument()
+})

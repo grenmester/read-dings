@@ -15,6 +15,7 @@ const MISS_MS = 900
 export default function DrillStep({ lesson, onDone }: Props) {
   const [drill, setDrill] = useState(() => createDrill(lesson.targets, priorLetters(lesson.id), Math.random))
   const [showMiss, setShowMiss] = useState(false)
+  const [focused, setFocused] = useState(false)
   const input = useRef<HTMLInputElement>(null)
   const done = isDrillDone(drill)
 
@@ -54,11 +55,14 @@ export default function DrillStep({ lesson, onDone }: Props) {
         value=""
         onChange={onChange}
         autoFocus
+        onFocus={() => setFocused(true)}
+        onBlur={() => setFocused(false)}
         autoComplete="off"
         autoCorrect="off"
         autoCapitalize="off"
         spellCheck={false}
       />
+      {!focused && <p className="drill-hint">tap here to type</p>}
       <p className="counter">
         {Math.min(drill.index + 1, drill.queue.length)} / {drill.queue.length}
       </p>
