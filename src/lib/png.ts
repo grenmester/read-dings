@@ -1,19 +1,21 @@
 import { GLYPHS, isLetter, type Letter } from '../glyphs/glyphs'
 
-export interface PngColors {
+export interface PngOptions {
+  /** A CSS color, or 'transparent' for no background. */
   bg: string
   fg: string
+  /** Pixel density: 1, 2 or 4. */
+  scale: number
 }
 
 const CELL = 44
 const LINE = 60
 const PAD = 36
 const GLYPH = 34
-const SCALE = 2
 
-function glyphImage(letter: Letter, color: string): Promise<HTMLImageElement> {
+function glyphImage(letter: Letter, color: string, scale: number): Promise<HTMLImageElement> {
   const svg =
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="${GLYPH * SCALE}" height="${GLYPH * SCALE}" ` +
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="${GLYPH * scale}" height="${GLYPH * scale}" ` +
     `fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">` +
     GLYPHS[letter].svg.replace(/currentColor/g, color) +
     '</svg>'
@@ -26,21 +28,23 @@ function glyphImage(letter: Letter, color: string): Promise<HTMLImageElement> {
 }
 
 /** Draws laid-out lines as an image: letters as glyphs, everything else as text. */
-export async function renderPng(lines: string[], colors: PngColors): Promise<Blob> {
+export async function renderPng(lines: string[], { bg, fg, scale }: PngOptions): Promise<Blob> {
   const cols = Math.max(1, ...lines.map((l) => [...l].length))
   const canvas = document.createElement('canvas')
-  canvas.width = (cols * CELL + PAD * 2) * SCALE
-  canvas.height = (Math.max(1, lines.length) * LINE + PAD * 2 - (LINE - CELL)) * SCALE
+  canvas.width = (cols * CELL + PAD * 2) * scale
+  canvas.height = (Math.max(1, lines.length) * LINE + PAD * 2 - (LINE - CELL)) * scale
   const ctx = canvas.getContext('2d')
   if (!ctx) throw new Error('canvas unavailable')
-  ctx.scale(SCALE, SCALE)
-  ctx.fillStyle = colors.bg
-  ctx.fillRect(0, 0, canvas.width, canvas.height)
+  ctx.scale(scale, scale)
+  if (bg !== 'transparent') {
+    ctx.fillStyle = bg
+    ctx.fillRect(0, 0, canvas.width, canvas.height)
+  }
 
   const letters = [...new Set(lines.join('').split('').filter(isLetter))]
-  const images = new Map(await Promise.all(letters.map(async (l) => [l, await glyphImage(l, colors.fg)] as const)))
+  const images = new Map(await Promise.all(letters.map(async (l) => [l, await glyphImage(l, fg, scale)] as const)))
 
-  ctx.fillStyle = colors.fg
+  ctx.fillStyle = fg
   ctx.font = `${Math.round(CELL * 0.7)}px "JetBrains Mono", ui-monospace, monospace`
   ctx.textAlign = 'center'
   ctx.textBaseline = 'middle'

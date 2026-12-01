@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react'
+import { screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import { renderAt } from '../test/render'
@@ -7,6 +7,7 @@ vi.mock('../lib/png', () => ({
   renderPng: vi.fn(async () => new Blob(['png'], { type: 'image/png' })),
 }))
 const { renderPng } = await import('../lib/png')
+const openSettings = () => userEvent.click(screen.getByRole('button', { name: /settings/ }))
 
 beforeEach(() => {
   URL.createObjectURL = vi.fn(() => 'blob:x')
@@ -27,7 +28,7 @@ test('download renders the laid-out lines to a PNG', async () => {
   renderAt('/convert')
   await userEvent.type(screen.getByLabelText('your message'), 'meet me at noon')
   await userEvent.click(screen.getByRole('button', { name: /download png/i }))
-  expect(renderPng).toHaveBeenCalledWith(['MEET ME AT NOON'], expect.objectContaining({ bg: expect.any(String) }))
+  expect(renderPng).toHaveBeenCalledWith(['MEET ME AT NOON'], { bg: '#ffffff', fg: '#111111', scale: 2 })
   expect(await screen.findByText('downloaded')).toBeInTheDocument()
 })
 
@@ -67,4 +68,39 @@ test('a failed render says so instead of failing silently', async () => {
   await userEvent.type(screen.getByLabelText('your message'), 'hi')
   await userEvent.click(screen.getByRole('button', { name: /download png/i }))
   expect(await screen.findByText(/couldn't make the image/)).toBeInTheDocument()
+})
+
+test('the image background, ink, size and line width can be changed and are remembered', async () => {
+  const view = renderAt('/convert')
+  await userEvent.type(screen.getByLabelText('your message'), 'meet me at noon')
+  await openSettings()
+  await userEvent.click(screen.getByRole('button', { name: 'transparent' }))
+  await userEvent.click(screen.getByRole('button', { name: 'large' }))
+  await userEvent.click(screen.getByRole('button', { name: '8' }))
+  await userEvent.click(screen.getByRole('button', { name: /download png/i }))
+  expect(renderPng).toHaveBeenLastCalledWith(['MEET ME', 'AT NOON'], { bg: 'transparent', fg: '#111111', scale: 4 })
+  await userEvent.click(screen.getByRole('button', { name: 'light' }))
+  await userEvent.click(screen.getByRole('button', { name: /download png/i }))
+  expect(renderPng).toHaveBeenLastCalledWith(['MEET ME', 'AT NOON'], { bg: 'transparent', fg: '#ffffff', scale: 4 })
+  view.unmount()
+  renderAt('/convert')
+  await openSettings()
+  expect(screen.getByRole('button', { name: 'transparent' })).toHaveAttribute('aria-pressed', 'true')
+  expect(screen.getByRole('button', { name: 'large' })).toHaveAttribute('aria-pressed', 'true')
+})
+
+test('black background gets white ink by default', async () => {
+  renderAt('/convert')
+  await userEvent.type(screen.getByLabelText('your message'), 'hi')
+  await openSettings()
+  await userEvent.click(within(screen.getByRole('group', { name: 'background' })).getByRole('button', { name: 'black' }))
+  await userEvent.click(screen.getByRole('button', { name: /download png/i }))
+  expect(renderPng).toHaveBeenLastCalledWith(['HI'], { bg: '#111111', fg: '#ffffff', scale: 2 })
+})
+
+test('the preview uses the chosen colors', async () => {
+  renderAt('/convert')
+  await openSettings()
+  await userEvent.click(within(screen.getByRole('group', { name: 'background' })).getByRole('button', { name: 'black' }))
+  expect(screen.getByTestId('convert-preview')).toHaveStyle({ background: '#111111', color: '#ffffff' })
 })

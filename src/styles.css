@@ -977,6 +977,16 @@ button {
   display: flex;
   flex-direction: column;
   align-items: center;
+  padding: 16px 20px;
+  border-radius: 10px;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+/* A checkerboard shows where the image will be see-through. */
+.convert-preview.transparent {
+  background-image: repeating-conic-gradient(rgba(128, 128, 128, 0.18) 0 25%, transparent 0 50%) !important;
+  background-size: 16px 16px !important;
 }
 
 .convert-line {
