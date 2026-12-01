@@ -28,7 +28,7 @@ test('download renders the laid-out lines to a PNG', async () => {
   renderAt('/convert')
   await userEvent.type(screen.getByLabelText('your message'), 'meet me at noon')
   await userEvent.click(screen.getByRole('button', { name: /download png/i }))
-  expect(renderPng).toHaveBeenCalledWith(['MEET ME AT NOON'], { bg: '#ffffff', fg: '#111111', scale: 2 })
+  expect(renderPng).toHaveBeenCalledWith(['MEET ME AT NOON'], { bg: '#16181d', fg: '#d9d6cf', scale: 2 })
   expect(await screen.findByText('downloaded')).toBeInTheDocument()
 })
 
@@ -89,18 +89,17 @@ test('the image background, ink, size and line width can be changed and are reme
   expect(screen.getByRole('button', { name: 'large' })).toHaveAttribute('aria-pressed', 'true')
 })
 
-test('black background gets white ink by default', async () => {
+test('background choices are the site theme or transparent', async () => {
   renderAt('/convert')
-  await userEvent.type(screen.getByLabelText('your message'), 'hi')
   await openSettings()
-  await userEvent.click(within(screen.getByRole('group', { name: 'background' })).getByRole('button', { name: 'black' }))
-  await userEvent.click(screen.getByRole('button', { name: /download png/i }))
-  expect(renderPng).toHaveBeenLastCalledWith(['HI'], { bg: '#111111', fg: '#ffffff', scale: 2 })
+  const group = screen.getByRole('group', { name: 'background' })
+  expect([...group.querySelectorAll('button')].map((b) => b.textContent)).toEqual(['site theme', 'transparent'])
+  expect(within(group).getByRole('button', { name: 'site theme' })).toHaveAttribute('aria-pressed', 'true')
 })
 
 test('the preview uses the chosen colors', async () => {
   renderAt('/convert')
   await openSettings()
-  await userEvent.click(within(screen.getByRole('group', { name: 'background' })).getByRole('button', { name: 'black' }))
-  expect(screen.getByTestId('convert-preview')).toHaveStyle({ background: '#111111', color: '#ffffff' })
+  await userEvent.click(screen.getByRole('button', { name: 'light' }))
+  expect(screen.getByTestId('convert-preview')).toHaveStyle({ color: '#ffffff' })
 })

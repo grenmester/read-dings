@@ -22,7 +22,13 @@ export default function DrawPage() {
   const [sheet, setSheet] = useState(0)
 
   const card = currentCard(deck)
-  const clear = () => setSheet((n) => n + 1)
+  // Reveal only once something is drawn.
+  const [drawn, setDrawn] = useState(false)
+  const clear = () => {
+    setSheet((n) => n + 1)
+    setDrawn(false)
+  }
+  const reveal = () => drawn && setRevealed(true)
   const switchLetters = (letters: Letter[] | null) => {
     if (!letters) return
     setDeck({ ...createDeck(letters, Math.random), stats: deck.stats })
@@ -42,7 +48,7 @@ export default function DrawPage() {
     const k = e.key.toLowerCase()
     if (k === ' ') {
       e.preventDefault()
-      setRevealed(true)
+      reveal()
     } else if (k === 'y' || k === '1') mark(true)
     else if (k === 'n' || k === '2') mark(false)
     else if (k === 'backspace') clear()
@@ -60,13 +66,14 @@ export default function DrawPage() {
         onChange={(set) => switchLetters(letterSet.changeSet(set))}
         fellBack={letterSet.fellBack}
         custom={letterSet.custom}
+        hasLearned={letterSet.hasLearned}
         onToggleLetter={(l) => switchLetters(letterSet.toggleLetter(l))}
       />
       <p className="draw-prompt">
         draw <strong data-testid="draw-prompt">{card}</strong>
       </p>
       <div className="draw-row">
-        <DrawCanvas key={sheet} />
+        <DrawCanvas key={sheet} onStroke={() => setDrawn(true)} />
         {revealed && (
           <div className="reveal" data-testid="reveal-glyph" data-letter={card}>
             <Glyph letter={card} size={160} />
@@ -88,7 +95,7 @@ export default function DrawPage() {
             <button type="button" className="secondary-button" onClick={(e) => (noBlur(e), clear())}>
               clear (⌫)
             </button>
-            <button type="button" className="primary-button" onClick={(e) => (noBlur(e), setRevealed(true))}>
+            <button type="button" className="primary-button" disabled={!drawn} onClick={(e) => (noBlur(e), reveal())}>
               reveal (space)
             </button>
           </>

@@ -5,20 +5,22 @@ import type { LetterSet } from '../lib/letterSets'
 interface Props {
   value: LetterSet
   onChange: (set: LetterSet) => void
-  /** True when the set had nothing to offer and every letter is in use. */
+  /** True when the custom set is empty and every letter is in use. */
   fellBack: boolean
   /** Letters picked for the custom set. */
   custom: readonly Letter[]
   onToggleLetter: (letter: Letter) => void
+  /** "learned" is only offered once a lesson is done. */
+  hasLearned: boolean
 }
 
 const LABELS: Record<LetterSet, string> = { learned: 'learned', all: 'all A–Z', custom: 'custom' }
 
-export default function LetterSetToggle({ value, onChange, fellBack, custom, onToggleLetter }: Props) {
+export default function LetterSetToggle({ value, onChange, fellBack, custom, onToggleLetter, hasLearned }: Props) {
   return (
     <div className="letter-set-wrap">
       <div className="letter-set" role="group" aria-label="letters">
-        {(['learned', 'all', 'custom'] as const).map((set) => (
+        {(hasLearned ? (['learned', 'all', 'custom'] as const) : (['all', 'custom'] as const)).map((set) => (
           <button
             key={set}
             type="button"
@@ -31,7 +33,6 @@ export default function LetterSetToggle({ value, onChange, fellBack, custom, onT
             {LABELS[set]}
           </button>
         ))}
-        {value === 'learned' && fellBack && <span className="letter-set-note">no lessons done yet, so using all</span>}
         {value === 'custom' && fellBack && <span className="letter-set-note">pick letters below (using all for now)</span>}
       </div>
       {value === 'custom' && (

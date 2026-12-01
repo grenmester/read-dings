@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { Letter } from '../glyphs/glyphs'
 import {
+  learnedLetters,
   lettersFor,
   loadCustomLetters,
   loadLetterSet,
@@ -14,8 +15,11 @@ import {
  * new letters in play (or null when nothing changed), so the page can start a new deck or test.
  */
 export function useLetterSet(mode: string) {
-  const [set, setSet] = useState<LetterSet>(() => loadLetterSet(mode))
+  const [saved, setSet] = useState<LetterSet>(() => loadLetterSet(mode))
   const [custom, setCustom] = useState<Letter[]>(() => loadCustomLetters(mode))
+  // With no lessons done, "learned" isn't offered and every letter is used.
+  const hasLearned = learnedLetters().length > 0
+  const set = saved === 'learned' && !hasLearned ? 'all' : saved
   const { letters, fellBack } = lettersFor(set, custom)
 
   const changeSet = (next: LetterSet): Letter[] | null => {
@@ -32,5 +36,5 @@ export function useLetterSet(mode: string) {
     return lettersFor(set, next).letters
   }
 
-  return { set, custom, letters, fellBack, changeSet, toggleLetter }
+  return { set, custom, letters, fellBack, hasLearned, changeSet, toggleLetter }
 }

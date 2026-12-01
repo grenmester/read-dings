@@ -104,3 +104,10 @@ test('clicking the letter set that is already on keeps the session', async () =>
   await userEvent.click(screen.getByRole('button', { name: 'all A–Z' }))
   expect(screen.getByText('1 / 1 right')).toBeInTheDocument()
 })
+
+test('with no lessons done, the learned set is hidden and all A–Z is used', () => {
+  localStorage.setItem('read-dings:letters:flashcards', JSON.stringify('learned'))
+  renderAt('/flashcards')
+  expect(screen.queryByRole('button', { name: 'learned' })).not.toBeInTheDocument()
+  expect(screen.getByRole('button', { name: 'all A–Z' })).toHaveAttribute('aria-pressed', 'true')
+})

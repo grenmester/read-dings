@@ -77,6 +77,7 @@ export default function TypePage() {
             onChange={(set) => switchLetters(letterSet.changeSet(set))}
             fellBack={letterSet.fellBack}
             custom={letterSet.custom}
+            hasLearned={letterSet.hasLearned}
             onToggleLetter={(l) => switchLetters(letterSet.toggleLetter(l))}
           />
         </SettingRow>

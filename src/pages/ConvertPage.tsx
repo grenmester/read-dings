@@ -12,7 +12,7 @@ const MAX_CHARS = 280
 const ALL = new Set(LETTERS)
 const SETTINGS_KEY = 'read-dings:convert:settings'
 
-const BACKGROUNDS = ['white', 'black', 'transparent', 'site theme'] as const
+const BACKGROUNDS = ['site theme', 'transparent'] as const
 const INKS = ['auto', 'dark', 'light'] as const
 const SIZES = { small: 1, medium: 2, large: 4 } as const
 const WIDTHS = [8, 16, 24, 32] as const
@@ -26,7 +26,7 @@ interface Settings {
   width: (typeof WIDTHS)[number]
 }
 
-const DEFAULTS: Settings = { background: 'white', ink: 'auto', size: 'medium', width: 24 }
+const DEFAULTS: Settings = { background: 'site theme', ink: 'auto', size: 'medium', width: 24 }
 
 function loadSettings(): Settings {
   const saved = (readJson(SETTINGS_KEY) ?? {}) as Partial<Record<keyof Settings, unknown>>
@@ -48,13 +48,15 @@ function siteColors() {
   }
 }
 
-/** Colors for the image: "auto" ink contrasts with the background (dark on transparent). */
-function colorsFor({ background, ink }: Settings): { bg: string; fg: string } {
-  const site = siteColors()
-  const bg = { white: LIGHT, black: DARK, transparent: 'transparent', 'site theme': site.bg }[background]
+/**
+ * Colors for the image. Pick a theme (e.g. paper or ink) for a white or black background.
+ * "auto" ink is the theme's text color, or dark on a transparent background.
+ */
+function colorsFor({ background, ink }: Settings, site = siteColors()): { bg: string; fg: string } {
+  const bg = background === 'transparent' ? 'transparent' : site.bg
   if (ink === 'dark') return { bg, fg: DARK }
   if (ink === 'light') return { bg, fg: LIGHT }
-  return { bg, fg: { white: DARK, black: LIGHT, transparent: DARK, 'site theme': site.fg }[background] }
+  return { bg, fg: background === 'transparent' ? DARK : site.fg }
 }
 
 const canCopyImages = () =>
@@ -68,7 +70,8 @@ export default function ConvertPage() {
   const [settings, setSettings] = useState(loadSettings)
   const lines = layoutLines(message, settings.width)
   const empty = lines.length === 0
-  const colors = colorsFor(settings)
+  // The preview uses the theme's CSS variables so it follows a theme change right away.
+  const preview = colorsFor(settings, { bg: 'var(--bg)', fg: 'var(--fg)' })
   const options = (): PngOptions => ({ ...colorsFor(settings), scale: SIZES[settings.size] })
 
   const change = (patch: Partial<Settings>) => {
@@ -149,7 +152,7 @@ export default function ConvertPage() {
       <div
         className={settings.background === 'transparent' ? 'convert-preview transparent' : 'convert-preview'}
         data-testid="convert-preview"
-        style={{ background: colors.bg, color: colors.fg }}
+        style={{ background: preview.bg, color: preview.fg }}
       >
         {lines.map((line, i) => (
           <div key={i} className="convert-line">

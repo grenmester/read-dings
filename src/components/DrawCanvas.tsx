@@ -1,7 +1,10 @@
 import { useEffect, useRef, type PointerEvent } from 'react'
 
-/** Freehand drawing surface for mouse, touch and stylus. Remount it (via `key`) to clear. */
-export default function DrawCanvas() {
+/**
+ * Freehand drawing surface for mouse, touch and stylus. Remount it (via `key`) to clear.
+ * `onStroke` runs whenever a stroke starts, so the page knows the canvas isn't blank.
+ */
+export default function DrawCanvas({ onStroke }: { onStroke?: () => void }) {
   const canvas = useRef<HTMLCanvasElement>(null)
   const last = useRef<{ x: number; y: number } | null>(null)
 
@@ -31,6 +34,7 @@ export default function DrawCanvas() {
   const onDown = (e: PointerEvent<HTMLCanvasElement>) => {
     // Only the main button (or a touch or pen) draws; right-click is for the browser.
     if (e.button !== 0) return
+    onStroke?.()
     e.currentTarget.setPointerCapture?.(e.pointerId)
     last.current = point(e)
     // A tap with no movement still leaves a dot.
