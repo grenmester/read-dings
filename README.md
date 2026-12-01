@@ -83,12 +83,24 @@ Every mode is open from the start. Non-lesson modes point beginners to the lesso
 - [x] Converter image settings: background, ink, size, line width
 - [x] Ten color themes; author footer
 
+### Feedback round 5
+
+- [x] Reset progress on the home page; "learned" hidden until a lesson is done
+- [x] Hover underlines on clickable text; wider letter picker on desktop
+- [x] Draw reveal waits for a drawing
+- [x] Theme icon flips light/dark, theme name opens the list
+- [x] Phone menu for the nav; steady home headline
+- [x] Convert background: site theme or transparent
+- [x] Timed type tests, challenge links and shareable result cards
+
 ### Phase 3: lowercase and depth
 
 - [ ] Lowercase glyph set and lessons (zodiac signs, shapes)
 - [ ] Digits and punctuation
 - [ ] Spaced repetition across modes
 - [ ] Shareable decode links for the converter
+- [ ] Leaderboard for type challenges
+- [ ] Scrolling three-line view for long type tests
 - [ ] Settings (uppercase/lowercase)
 
 ### Later
@@ -120,6 +132,7 @@ Course content (lesson order, memory tricks, anchor words, phrases) lives in
 - Feedback round 3: [`docs/superpowers/specs/2026-11-30-lesson-feedback-3-design.md`](docs/superpowers/specs/2026-11-30-lesson-feedback-3-design.md)
 - Phase 2 modes: [`docs/superpowers/specs/2026-11-30-phase-2-modes-design.md`](docs/superpowers/specs/2026-11-30-phase-2-modes-design.md)
 - Feedback round 4: [`docs/superpowers/specs/2026-12-01-feedback-round-4-design.md`](docs/superpowers/specs/2026-12-01-feedback-round-4-design.md)
+- Feedback round 5: [`docs/superpowers/specs/2026-12-01-feedback-round-5-design.md`](docs/superpowers/specs/2026-12-01-feedback-round-5-design.md)
 - Phase 1 plan: [`docs/superpowers/plans/2026-11-30-read-dings-phase-1.md`](docs/superpowers/plans/2026-11-30-read-dings-phase-1.md)
 - Contributor notes: [`CLAUDE.md`](CLAUDE.md)
 
