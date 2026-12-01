@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
 import DingsText from '../components/DingsText'
+import ResetProgress from '../components/ResetProgress'
 import { COURSE } from '../course/course'
 import Glyph from '../glyphs/Glyph'
 import { LETTERS } from '../glyphs/glyphs'
@@ -13,6 +14,8 @@ const SECTIONS = [...new Set(COURSE.map((l) => l.section))]
 export default function Home() {
   const [hovered, setHovered] = useState(false)
   const [pinned, setPinned] = useState(false)
+  // Bumped after a reset so the lesson list re-reads progress.
+  const [, setVersion] = useState(0)
   const progress = loadProgress()
   const done = new Set(progress.completed)
   const next = nextLessonId(progress)
@@ -29,7 +32,13 @@ export default function Home() {
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
       >
-        {hovered || pinned ? HEADLINE : <DingsText segments={toSegments(HEADLINE, new Set(LETTERS))} />}
+        {/* Both versions sit in the same grid cell, so swapping them never changes the size. */}
+        <span className={hovered || pinned ? 'headline-glyphs hidden' : 'headline-glyphs'} aria-hidden="true">
+          <DingsText segments={toSegments(HEADLINE, new Set(LETTERS))} />
+        </span>
+        <span className={hovered || pinned ? 'headline-english' : 'headline-english hidden'} aria-hidden="true">
+          {HEADLINE}
+        </span>
       </button>
       <p className="tagline">learn to read dings, one glyph at a time</p>
 
@@ -69,6 +78,7 @@ export default function Home() {
           </section>
         ))}
       </div>
+      {done.size > 0 && <ResetProgress onReset={() => setVersion((v) => v + 1)} />}
     </div>
   )
 }

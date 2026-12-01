@@ -258,19 +258,6 @@ test('a lesson can be marked complete and not complete from the meet step', asyn
   expect(screen.getByRole('link', { name: 'lesson 3: I' })).toBeInTheDocument()
 })
 
-test('reset progress asks first, then clears every lesson', async () => {
-  renderAt('/learn/1')
-  await userEvent.keyboard('{Enter}')
-  await readAll()
-  await userEvent.click(screen.getByRole('button', { name: 'meet' }))
-  await userEvent.click(screen.getByRole('button', { name: 'reset all progress' }))
-  expect(loadProgress().completed).toEqual([1])
-  await userEvent.click(screen.getByRole('button', { name: 'cancel' }))
-  await userEvent.click(screen.getByRole('button', { name: 'reset all progress' }))
-  await userEvent.click(screen.getByRole('button', { name: 'yes, reset' }))
-  expect(loadProgress().completed).toEqual([])
-  expect(screen.getByRole('button', { name: 'mark lesson complete' })).toBeInTheDocument()
-})
 
 test('enter after clicking mark lesson complete continues instead of undoing it', async () => {
   renderAt('/learn/3')
@@ -278,4 +265,9 @@ test('enter after clicking mark lesson complete continues instead of undoing it'
   await userEvent.keyboard('{Enter}')
   expect(loadProgress().completed).toEqual([3])
   expect(screen.getByLabelText('type the letter')).toBeInTheDocument()
+})
+
+test('lesson pages no longer offer to reset all progress', () => {
+  renderAt('/learn/3')
+  expect(screen.queryByRole('button', { name: 'reset all progress' })).not.toBeInTheDocument()
 })

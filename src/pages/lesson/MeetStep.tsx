@@ -5,7 +5,7 @@ import { TRICKS } from '../../course/tricks'
 import Glyph from '../../glyphs/Glyph'
 import { GLYPHS, type Letter } from '../../glyphs/glyphs'
 import { toSegments } from '../../lib/dings'
-import { loadProgress, markComplete, markIncomplete, resetProgress } from '../../lib/progress'
+import { loadProgress, markComplete, markIncomplete } from '../../lib/progress'
 import { useKey } from '../../lib/useKey'
 
 interface Props {
@@ -78,10 +78,9 @@ function GlyphCard({ letter }: { letter: Letter }) {
   )
 }
 
-/** Lets people fix their progress by hand, e.g. on a new device or to skip ahead. */
+/** Lets people fix a lesson's progress by hand, e.g. on a new device or to skip ahead. */
 function ProgressControls({ lessonId, onProgress }: { lessonId: number; onProgress: () => void }) {
   const [done, setDone] = useState(() => loadProgress().completed.includes(lessonId))
-  const [confirming, setConfirming] = useState(false)
   const update = (next: number[]) => {
     setDone(next.includes(lessonId))
     onProgress()
@@ -98,29 +97,6 @@ function ProgressControls({ lessonId, onProgress }: { lessonId: number; onProgre
       ) : (
         <button type="button" className="text-button" onClick={(e) => (noBlur(e), update(markComplete(lessonId).completed))}>
           mark lesson complete
-        </button>
-      )}
-      {confirming ? (
-        <span className="confirm">
-          reset all progress?
-          <button
-            type="button"
-            className="text-button danger"
-            onClick={(e) => {
-              noBlur(e)
-              update(resetProgress().completed)
-              setConfirming(false)
-            }}
-          >
-            yes, reset
-          </button>
-          <button type="button" className="text-button" onClick={(e) => (noBlur(e), setConfirming(false))}>
-            cancel
-          </button>
-        </span>
-      ) : (
-        <button type="button" className="text-button" onClick={(e) => (noBlur(e), setConfirming(true))}>
-          reset all progress
         </button>
       )}
     </div>

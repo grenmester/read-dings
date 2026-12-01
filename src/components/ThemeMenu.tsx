@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
-import { applyTheme, loadTheme, saveTheme, THEMES, type Theme } from '../lib/theme'
+import { applyTheme, getTheme, loadTheme, saveTheme, THEMES, type Theme } from '../lib/theme'
 
-/** Header button that opens a list of color themes, each with a small swatch. */
+/** Header theme controls: the icon flips light and dark; the name opens every theme, with swatches. */
 export default function ThemeMenu() {
   const [theme, setTheme] = useState<Theme>(loadTheme)
   const [open, setOpen] = useState(false)
@@ -39,12 +39,20 @@ export default function ThemeMenu() {
       <button
         type="button"
         className="theme-toggle"
+        aria-label="switch light and dark"
+        onClick={() => choose(getTheme(theme).scheme === 'dark' ? 'light' : 'dark')}
+      >
+        ◐
+      </button>
+      <button
+        type="button"
+        className="theme-name"
         aria-label={`theme: ${theme}`}
         aria-haspopup="menu"
         aria-expanded={open}
         onClick={() => setOpen(!open)}
       >
-        ◐ <span className="theme-name">{theme}</span>
+        {theme} {open ? '▴' : '▾'}
       </button>
       {open && (
         <div className="theme-list" role="menu" aria-label="themes">
