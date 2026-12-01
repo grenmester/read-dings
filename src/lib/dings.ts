@@ -26,7 +26,7 @@ export function rampSegments(
 ): Segment[] {
   const last = words.length - 1
   return words.flatMap((word, w) => {
-    const f = last > warm ? Math.max(0, (w - warm) / (last - warm)) : w === last ? 1 : 0
+    const f = last > warm ? Math.max(0, (w - warm + 1) / (last - warm + 1)) : w === last ? 1 : 0
     const segs = toSegments(word, rampGlyphs(targets, prior, f))
     return w < last ? [...segs, { kind: 'text' as const, char: ' ' }] : segs
   })

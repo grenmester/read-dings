@@ -41,3 +41,11 @@ test('rampSegments keeps the first words to targets and ends with every earlier 
   expect(new Set(glyphLetters(segs.length - 3, segs.length))).toEqual(new Set(['O', 'A']))
   expect(segs.map((s) => (s.kind === 'glyph' ? s.letter : s.char)).join('')).toBe(words.join(' '))
 })
+
+test('earlier glyphs can join from the fourth word', () => {
+  const prior = ['C', 'D', 'E', 'F', 'G', 'H', 'I'] as const
+  const words = Array(10).fill('BCDEFGHI')
+  const segs = rampSegments(words, ['B'], [...prior])
+  const fourth = segs.slice(3 * 9, 3 * 9 + 8)
+  expect(fourth.filter((s) => s.kind === 'glyph').length).toBeGreaterThan(1)
+})
