@@ -1,25 +1,30 @@
-import { useState, type MouseEvent } from 'react'
+import { useMemo, useState, type MouseEvent } from 'react'
+import { Link, useSearchParams } from 'react-router'
 import BeginnerNote from '../components/BeginnerNote'
 import LetterSetToggle from '../components/LetterSetToggle'
 import SettingsPanel, { SettingRow } from '../components/SettingsPanel'
+import ShareResult from '../components/ShareResult'
 import TypingTest from '../components/TypingTest'
 import type { Letter } from '../glyphs/glyphs'
+import { decodeChallenge, randomSeed, SECONDS, testWords, WORD_COUNTS, type TestConfig, type TestMode } from '../lib/challenge'
 import { toSegments } from '../lib/dings'
+import { testLabel } from '../lib/shareCard'
 import { coarsePointer } from '../lib/sidebar'
 import { readJson, writeJson } from '../lib/storage'
 import { useLetterSet } from '../lib/useLetterSet'
-import { pickWords } from '../lib/words'
 
 const MODE = 'type'
-const LENGTHS = [10, 25, 50] as const
+const TEST_MODE_KEY = 'read-dings:type:mode'
 const LENGTH_KEY = 'read-dings:type:length'
+const SECONDS_KEY = 'read-dings:type:seconds'
 const REVEAL_KEY = 'read-dings:type:reveal'
 const TIMER_KEY = 'read-dings:type:timer'
 const LIVE_WPM_KEY = 'read-dings:type:live-wpm'
 
-function loadLength(): number {
-  const saved = readJson(LENGTH_KEY)
-  return LENGTHS.includes(saved as (typeof LENGTHS)[number]) ? (saved as number) : 25
+/** A remembered choice from a fixed list. */
+function loadChoice<T>(key: string, options: readonly T[], fallback: T): T {
+  const saved = readJson(key)
+  return options.includes(saved as T) ? (saved as T) : fallback
 }
 
 /** A remembered on/off setting. */
@@ -43,63 +48,100 @@ const refocus = () => {
 }
 
 export default function TypePage() {
-  const [length, setLength] = useState(loadLength)
+  const [params] = useSearchParams()
+  const code = params.get('c') ?? ''
+  const challenge = useMemo(() => decodeChallenge(code), [code])
+  const [mode, setMode] = useState<TestMode>(() => loadChoice(TEST_MODE_KEY, ['time', 'words'] as const, 'time'))
+  const [length, setLength] = useState<number>(() => loadChoice(LENGTH_KEY, WORD_COUNTS, 25))
+  const [seconds, setSeconds] = useState<number>(() => loadChoice(SECONDS_KEY, SECONDS, 30))
   const [reveal, toggleReveal] = useFlag(REVEAL_KEY, false)
   const [timer, toggleTimer] = useFlag(TIMER_KEY, true)
   const [liveWpm, toggleLiveWpm] = useFlag(LIVE_WPM_KEY, false)
   const letterSet = useLetterSet(MODE)
-  const { letters } = letterSet
-  const newWords = (count = length, from: Letter[] = letters) => pickWords(new Set(from), count, Math.random)
-  const [words, setWords] = useState(() => newWords())
+  const [seed, setSeed] = useState(randomSeed)
   const [run, setRun] = useState(0)
+
+  // A challenge link fixes the test; otherwise it comes from the settings and a fresh seed.
+  const config: TestConfig = challenge ?? {
+    mode,
+    amount: mode === 'time' ? seconds : length,
+    letters: letterSet.letters,
+    seed,
+  }
+  const { mode: testMode, amount, seed: testSeed } = config
+  const letterKey = config.letters.join('')
+  const words = useMemo(
+    () => testWords({ mode: testMode, amount, letters: [...letterKey] as Letter[], seed: testSeed }),
+    [testMode, amount, letterKey, testSeed],
+  )
   const text = words.join(' ')
 
-  const restart = (count = length, from: Letter[] = letters) => {
-    setWords(newWords(count, from))
+  /** A new test: new words, except in a challenge, where it's a retry of the same words. */
+  const restart = () => {
+    if (!challenge) setSeed(randomSeed())
     setRun((r) => r + 1)
   }
-  const switchLetters = (next: Letter[] | null) => next && restart(length, next)
+  const switchLetters = (next: Letter[] | null) => next && restart()
+  const pick = <T,>(key: string, set: (v: T) => void) => (value: T) => {
+    writeJson(key, value)
+    set(value)
+    restart()
+  }
 
   const displayToggles = [
     { label: 'reveal as you type', on: reveal, toggle: toggleReveal },
     { label: 'timer', on: timer, toggle: toggleTimer },
     { label: 'live wpm', on: liveWpm, toggle: toggleLiveWpm },
   ]
+  const choiceRow = <T extends string | number>(label: string, values: readonly T[], current: T, onPick: (v: T) => void) => (
+    <SettingRow label={label}>
+      <div className="letter-set" role="group" aria-label={label}>
+        {values.map((v) => (
+          <button
+            key={v}
+            type="button"
+            aria-pressed={current === v}
+            onClick={(e) => {
+              noBlur(e)
+              onPick(v)
+            }}
+          >
+            {v}
+          </button>
+        ))}
+      </div>
+    </SettingRow>
+  )
 
   return (
     <div className="mode">
       <BeginnerNote />
       <h1 className="mode-title">type</h1>
-      <SettingsPanel onToggle={refocus} summary={`${letterSet.set === 'all' ? 'all A–Z' : letterSet.set} · ${length} words`}>
-        <SettingRow label="letters">
-          <LetterSetToggle
-            value={letterSet.set}
-            onChange={(set) => switchLetters(letterSet.changeSet(set))}
-            fellBack={letterSet.fellBack}
-            custom={letterSet.custom}
-            hasLearned={letterSet.hasLearned}
-            onToggleLetter={(l) => switchLetters(letterSet.toggleLetter(l))}
-          />
-        </SettingRow>
-        <SettingRow label="words">
-          <div className="letter-set" role="group" aria-label="words">
-            {LENGTHS.map((n) => (
-              <button
-                key={n}
-                type="button"
-                aria-pressed={length === n}
-                onClick={(e) => {
-                  noBlur(e)
-                  writeJson(LENGTH_KEY, n)
-                  setLength(n)
-                  restart(n)
-                }}
-              >
-                {n}
-              </button>
-            ))}
-          </div>
-        </SettingRow>
+      {challenge && (
+        <p className="challenge-banner">
+          challenge · {testLabel(challenge)} · beat {challenge.wpm} wpm at {challenge.accuracy}% ·{' '}
+          <Link to="/type">leave challenge</Link>
+        </p>
+      )}
+      <SettingsPanel onToggle={refocus} summary={challenge ? 'display' : testLabel(config)}>
+        {!challenge && (
+          <>
+            {choiceRow('test', ['time', 'words'] as const, mode, pick(TEST_MODE_KEY, setMode))}
+            {mode === 'time'
+              ? choiceRow('seconds', SECONDS, seconds as (typeof SECONDS)[number], pick(SECONDS_KEY, setSeconds))
+              : choiceRow('words', WORD_COUNTS, length as (typeof WORD_COUNTS)[number], pick(LENGTH_KEY, setLength))}
+            <SettingRow label="letters">
+              <LetterSetToggle
+                value={letterSet.set}
+                onChange={(set) => switchLetters(letterSet.changeSet(set))}
+                fellBack={letterSet.fellBack}
+                custom={letterSet.custom}
+                hasLearned={letterSet.hasLearned}
+                onToggleLetter={(l) => switchLetters(letterSet.toggleLetter(l))}
+              />
+            </SettingRow>
+          </>
+        )}
         <SettingRow label="show">
           <div className="letter-set" role="group" aria-label="show">
             {displayToggles.map(({ label, on, toggle }) => (
@@ -120,15 +162,17 @@ export default function TypePage() {
         </SettingRow>
       </SettingsPanel>
       <TypingTest
-        key={run}
+        key={`${run}:${code}`}
         text={text}
-        segments={toSegments(text, new Set(letters))}
+        segments={toSegments(text, new Set(config.letters))}
         revealTyped={reveal}
         showTimer={timer}
         showWpm={liveWpm}
-        onRestart={() => restart()}
+        timeLimit={config.mode === 'time' ? config.amount : undefined}
+        onRestart={restart}
+        resultActions={(result) => <ShareResult config={config} text={text} result={result} against={challenge} />}
       />
-      <p className="counter">tab restart</p>
+      <p className="counter">tab {challenge ? 'retry' : 'restart'}</p>
     </div>
   )
 }

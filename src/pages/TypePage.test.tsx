@@ -1,15 +1,30 @@
 import { screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { expect, test } from 'vitest'
+import { expect, test, vi } from 'vitest'
+import { LETTERS } from '../glyphs/glyphs'
+import { challengeUrl, encodeChallenge, testWords, type Challenge } from '../lib/challenge'
 import { renderAt } from '../test/render'
+
+vi.mock('../lib/shareCard', async (original) => ({
+  ...(await original<typeof import('../lib/shareCard')>()),
+  renderShareCard: vi.fn(async () => new Blob(['png'], { type: 'image/png' })),
+}))
+const { renderShareCard } = await import('../lib/shareCard')
 
 const words = () => screen.getByTestId('typing-area').dataset.text!.split(' ')
 const openSettings = () => userEvent.click(screen.getByRole('button', { name: /settings/ }))
 
-test('defaults to 25 words, and the length setting changes it', async () => {
+test('defaults to a 30 second test', () => {
   renderAt('/type')
-  expect(words()).toHaveLength(25)
+  expect(screen.getByRole('button', { name: /settings/ })).toHaveTextContent('30s')
+  expect(words()).toHaveLength(60)
+})
+
+test('words mode picks a word count', async () => {
+  renderAt('/type')
   await openSettings()
+  await userEvent.click(screen.getByRole('button', { name: 'words' }))
+  expect(words()).toHaveLength(25)
   await userEvent.click(screen.getByRole('button', { name: '10' }))
   expect(words()).toHaveLength(10)
   await userEvent.click(screen.getByRole('button', { name: '50' }))
@@ -19,6 +34,7 @@ test('defaults to 25 words, and the length setting changes it', async () => {
 test('the length is remembered', async () => {
   const { unmount } = renderAt('/type')
   await openSettings()
+  await userEvent.click(screen.getByRole('button', { name: 'words' }))
   await userEvent.click(screen.getByRole('button', { name: '10' }))
   unmount()
   renderAt('/type')
@@ -47,6 +63,7 @@ test('reveal as you type turns typed glyphs back into letters', async () => {
 test('shows results when done and restarts with tab', async () => {
   renderAt('/type')
   await openSettings()
+  await userEvent.click(screen.getByRole('button', { name: 'words' }))
   await userEvent.click(screen.getByRole('button', { name: '10' }))
   const text = screen.getByTestId('typing-area').dataset.text!
   screen.getByLabelText('type the text').focus()
@@ -70,9 +87,11 @@ test('the timer shows once typing starts and can be hidden', async () => {
   renderAt('/type')
   // The line is there from the start (empty) so the text doesn't jump on the first key.
   expect(screen.getByTestId('live-stats')).toHaveTextContent(/^$/)
+  await openSettings()
+  await userEvent.click(screen.getByRole('button', { name: 'words' }))
+  screen.getByLabelText('type the text').focus()
   await userEvent.keyboard(words()[0][0].toLowerCase())
   expect(screen.getByTestId('live-stats')).toHaveTextContent(/^0s$/)
-  await openSettings()
   await userEvent.click(screen.getByRole('button', { name: 'timer' }))
   expect(screen.queryByTestId('live-stats')).not.toBeInTheDocument()
 })
@@ -104,4 +123,60 @@ test('on touch screens, settings do not pull focus back to the hidden input', as
   } finally {
     window.matchMedia = original
   }
+})
+
+const challenge: Challenge = { mode: 'words', amount: 10, letters: [...LETTERS], seed: 99, wpm: 42, accuracy: 97 }
+
+test('a challenge link replays the same words and shows the score to beat', () => {
+  renderAt(`/type?c=${encodeChallenge(challenge)}`)
+  expect(words()).toEqual(testWords(challenge))
+  expect(screen.getByText(/beat 42 wpm/)).toBeInTheDocument()
+  expect(screen.getByRole('link', { name: 'leave challenge' })).toHaveAttribute('href', '/type')
+})
+
+test('a broken challenge link falls back to a normal test', () => {
+  renderAt('/type?c=garbage')
+  expect(screen.queryByText(/beat \d+ wpm/)).not.toBeInTheDocument()
+  expect(words()).toHaveLength(60)
+})
+
+test('tab in a challenge retries the same words', async () => {
+  renderAt(`/type?c=${encodeChallenge(challenge)}`)
+  screen.getByLabelText('type the text').focus()
+  await userEvent.keyboard('x{Tab}')
+  expect(words()).toEqual(testWords(challenge))
+})
+
+test('finishing a challenge compares the two scores', async () => {
+  renderAt(`/type?c=${encodeChallenge(challenge)}`)
+  screen.getByLabelText('type the text').focus()
+  await userEvent.keyboard(testWords(challenge).join(' ').toLowerCase())
+  expect(screen.getByText(/them: 42 wpm/)).toBeInTheDocument()
+})
+
+test('results can copy a challenge link with the same words and the new score', async () => {
+  const writeText = vi.fn(async () => {})
+  Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true })
+  renderAt(`/type?c=${encodeChallenge(challenge)}`)
+  screen.getByLabelText('type the text').focus()
+  await userEvent.keyboard(testWords(challenge).join(' ').toLowerCase())
+  await userEvent.click(screen.getByRole('button', { name: 'copy link' }))
+  const text = (writeText.mock.calls[0] as unknown as [string])[0]
+  expect(text).toMatch(/^I read dings at \d+ wpm with 100% accuracy \(10 words · all A–Z\)\. Can you beat it\? /)
+  const url = text.split(' ').pop()!
+  expect(url.startsWith(challengeUrl({ ...challenge, wpm: 0 }).split('?')[0])).toBe(true)
+  expect(await screen.findByText('link copied')).toBeInTheDocument()
+})
+
+test('results can save a result card of the test', async () => {
+  URL.createObjectURL = vi.fn(() => 'blob:x')
+  URL.revokeObjectURL = vi.fn()
+  renderAt(`/type?c=${encodeChallenge(challenge)}`)
+  screen.getByLabelText('type the text').focus()
+  const text = testWords(challenge).join(' ')
+  await userEvent.keyboard(text.toLowerCase())
+  await userEvent.click(screen.getByRole('button', { name: 'save image' }))
+  expect(renderShareCard).toHaveBeenCalledWith(
+    expect.objectContaining({ text, accuracy: 100, config: expect.objectContaining({ seed: 99, amount: 10 }) }),
+  )
 })

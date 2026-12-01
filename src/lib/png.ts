@@ -13,7 +13,7 @@ const LINE = 60
 const PAD = 36
 const GLYPH = 34
 
-function glyphImage(letter: Letter, color: string, scale: number): Promise<HTMLImageElement> {
+export function glyphImage(letter: Letter, color: string, scale: number): Promise<HTMLImageElement> {
   const svg =
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="${GLYPH * scale}" height="${GLYPH * scale}" ` +
     `fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">` +
