@@ -783,9 +783,10 @@ button {
 }
 
 .mode-title {
-  font-size: 0.85rem;
-  font-weight: 400;
-  color: var(--muted);
+  font-size: 1.6rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--fg);
   margin: 0;
 }
 
@@ -964,4 +965,43 @@ button:disabled {
   gap: 4px;
   color: var(--muted);
   font-size: 0.8rem;
+}
+
+/* custom letter picker */
+
+.letter-set-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.letter-picker {
+  display: grid;
+  grid-template-columns: repeat(13, 1fr);
+  gap: 4px;
+  max-width: 100%;
+}
+
+.letter-picker button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 4px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: var(--muted);
+  font-size: 0.7rem;
+}
+
+.letter-picker button[aria-pressed='true'] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+@media (max-width: 560px) {
+  .letter-picker {
+    grid-template-columns: repeat(7, 1fr);
+  }
 }

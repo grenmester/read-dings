@@ -17,18 +17,28 @@ test('reveal shows the glyph, then got it moves on and counts', async () => {
   expect(screen.getByText('1 / 1 right')).toBeInTheDocument()
 })
 
-test('keyboard: space reveals, 2 marks a miss', async () => {
+test('keyboard: space reveals, y marks got it, n marks a miss, and the best streak is kept', async () => {
+  renderAt('/draw')
+  await userEvent.keyboard(' y y n')
+  expect(screen.getByText('2 / 3 right')).toBeInTheDocument()
+  expect(screen.getByText('streak 0')).toBeInTheDocument()
+  expect(screen.getByText('best 2')).toBeInTheDocument()
+})
+
+test('keyboard: space reveals, n marks a miss', async () => {
   renderAt('/draw')
   await userEvent.keyboard(' ')
   expect(screen.getByTestId('reveal-glyph')).toBeInTheDocument()
-  await userEvent.keyboard('2')
+  expect(screen.getByRole('button', { name: 'got it (y)' })).toBeInTheDocument()
+  expect(screen.getByRole('button', { name: 'missed it (n)' })).toBeInTheDocument()
+  await userEvent.keyboard('n')
   expect(screen.getByText('0 / 1 right')).toBeInTheDocument()
   expect(screen.queryByTestId('reveal-glyph')).not.toBeInTheDocument()
 })
 
 test('marking keys do nothing before reveal', async () => {
   renderAt('/draw')
-  await userEvent.keyboard('1')
+  await userEvent.keyboard('y')
   expect(screen.getByText('0 / 0 right')).toBeInTheDocument()
 })
 
@@ -41,15 +51,15 @@ test('has a drawing canvas that blocks touch scrolling', () => {
 test('shortcuts with cmd or ctrl belong to the browser', async () => {
   renderAt('/draw')
   await userEvent.keyboard(' ')
-  await userEvent.keyboard('{Meta>}1{/Meta}')
-  await userEvent.keyboard('{Control>}g{/Control}')
+  await userEvent.keyboard('{Meta>}y{/Meta}')
+  await userEvent.keyboard('{Control>}n{/Control}')
   expect(screen.getByText('0 / 0 right')).toBeInTheDocument()
 })
 
 test('clicking the letter set that is already on keeps the session', async () => {
   renderAt('/draw')
   await userEvent.keyboard(' ')
-  await userEvent.keyboard('1')
+  await userEvent.keyboard('y')
   await userEvent.click(screen.getByRole('button', { name: 'all A–Z' }))
   expect(screen.getByText('1 / 1 right')).toBeInTheDocument()
 })

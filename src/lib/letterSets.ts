@@ -3,7 +3,7 @@ import { LETTERS, type Letter } from '../glyphs/glyphs'
 import { loadProgress } from './progress'
 import { readJson, writeJson } from './storage'
 
-export type LetterSet = 'learned' | 'all'
+export type LetterSet = 'learned' | 'all' | 'custom'
 
 /** Targets of completed lessons, in A-Z order. */
 export function learnedLetters(): Letter[] {
@@ -11,21 +11,35 @@ export function learnedLetters(): Letter[] {
   return LETTERS.filter((l) => learned.has(l))
 }
 
-/** The letters for a set; "learned" falls back to all letters when nothing is learned yet. */
-export function lettersFor(set: LetterSet): { letters: Letter[]; fellBack: boolean } {
+/**
+ * The letters for a set. "learned" and "custom" fall back to all letters when they'd be empty
+ * (nothing learned yet, nothing picked yet).
+ */
+export function lettersFor(set: LetterSet, custom: readonly Letter[] = []): { letters: Letter[]; fellBack: boolean } {
   if (set === 'all') return { letters: [...LETTERS], fellBack: false }
-  const learned = learnedLetters()
-  return learned.length ? { letters: learned, fellBack: false } : { letters: [...LETTERS], fellBack: true }
+  const chosen = set === 'learned' ? learnedLetters() : LETTERS.filter((l) => custom.includes(l))
+  return chosen.length ? { letters: chosen, fellBack: false } : { letters: [...LETTERS], fellBack: true }
 }
 
 const key = (mode: string) => `read-dings:letters:${mode}`
 
 export function loadLetterSet(mode: string): LetterSet {
   const saved = readJson(key(mode))
-  if (saved === 'learned' || saved === 'all') return saved
+  if (saved === 'learned' || saved === 'all' || saved === 'custom') return saved
   return loadProgress().completed.length ? 'learned' : 'all'
 }
 
 export function saveLetterSet(mode: string, set: LetterSet): void {
   writeJson(key(mode), set)
+}
+
+const customKey = (mode: string) => `read-dings:letters:${mode}:custom`
+
+export function loadCustomLetters(mode: string): Letter[] {
+  const saved = readJson(customKey(mode))
+  return Array.isArray(saved) ? LETTERS.filter((l) => saved.includes(l)) : []
+}
+
+export function saveCustomLetters(mode: string, letters: readonly Letter[]): void {
+  writeJson(customKey(mode), letters)
 }

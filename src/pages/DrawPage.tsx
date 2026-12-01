@@ -3,9 +3,10 @@ import BeginnerNote from '../components/BeginnerNote'
 import DrawCanvas from '../components/DrawCanvas'
 import LetterSetToggle from '../components/LetterSetToggle'
 import Glyph from '../glyphs/Glyph'
-import { answerCard, createDeck, currentCard } from '../lib/deck'
-import { lettersFor, loadLetterSet, saveLetterSet, type LetterSet } from '../lib/letterSets'
+import type { Letter } from '../glyphs/glyphs'
+import { createDeck, currentCard, markCard } from '../lib/deck'
 import { useKeydown } from '../lib/useKey'
+import { useLetterSet } from '../lib/useLetterSet'
 
 const MODE = 'draw'
 
@@ -14,50 +15,53 @@ const fromControl = (e: KeyboardEvent) =>
   e.target instanceof Element && !!e.target.closest('button, input, textarea, select, a, [contenteditable]')
 
 export default function DrawPage() {
-  const [set, setSet] = useState<LetterSet>(() => loadLetterSet(MODE))
-  const { letters, fellBack } = lettersFor(set)
-  const [deck, setDeck] = useState(() => createDeck(letters, Math.random))
+  const letterSet = useLetterSet(MODE)
+  const [deck, setDeck] = useState(() => createDeck(letterSet.letters, Math.random))
   const [revealed, setRevealed] = useState(false)
   // Bumped to remount (and so clear) the canvas.
   const [sheet, setSheet] = useState(0)
 
   const card = currentCard(deck)
   const clear = () => setSheet((n) => n + 1)
-  const mark = (gotIt: boolean) => {
-    if (!revealed) return
-    setDeck(answerCard(deck, gotIt ? card : '?').deck)
+  const switchLetters = (letters: Letter[] | null) => {
+    if (!letters) return
+    setDeck({ ...createDeck(letters, Math.random), stats: deck.stats })
     setRevealed(false)
     clear()
   }
-  const changeSet = (next: LetterSet) => {
-    if (next === set) return
-    saveLetterSet(MODE, next)
-    setSet(next)
-    setDeck(createDeck(lettersFor(next).letters, Math.random))
+  const mark = (gotIt: boolean) => {
+    if (!revealed) return
+    setDeck(markCard(deck, gotIt))
     setRevealed(false)
     clear()
   }
 
-  // Space reveals, 1/G and 2/M mark, Backspace clears.
+  // Space reveals, Y/N mark (1/2 too), Backspace clears.
   useKeydown((e) => {
     if (fromControl(e) || e.metaKey || e.ctrlKey || e.altKey) return
     const k = e.key.toLowerCase()
     if (k === ' ') {
       e.preventDefault()
       setRevealed(true)
-    } else if (k === '1' || k === 'g') mark(true)
-    else if (k === '2' || k === 'm') mark(false)
+    } else if (k === 'y' || k === '1') mark(true)
+    else if (k === 'n' || k === '2') mark(false)
     else if (k === 'backspace') clear()
   })
 
-  const { answered, right, streak } = deck.stats
+  const { answered, right, streak, best } = deck.stats
   const noBlur = (e: MouseEvent<HTMLButtonElement>) => e.detail > 0 && e.currentTarget.blur()
 
   return (
     <div className="mode">
       <BeginnerNote />
       <h1 className="mode-title">draw</h1>
-      <LetterSetToggle value={set} onChange={changeSet} fellBack={fellBack} />
+      <LetterSetToggle
+        value={letterSet.set}
+        onChange={(set) => switchLetters(letterSet.changeSet(set))}
+        fellBack={letterSet.fellBack}
+        custom={letterSet.custom}
+        onToggleLetter={(l) => switchLetters(letterSet.toggleLetter(l))}
+      />
       <p className="draw-prompt">
         draw <strong data-testid="draw-prompt">{card}</strong>
       </p>
@@ -73,10 +77,10 @@ export default function DrawPage() {
         {revealed ? (
           <>
             <button type="button" className="secondary-button" onClick={(e) => (noBlur(e), mark(false))}>
-              missed it (2)
+              missed it (n)
             </button>
             <button type="button" className="primary-button" onClick={(e) => (noBlur(e), mark(true))}>
-              got it (1)
+              got it (y)
             </button>
           </>
         ) : (
@@ -96,6 +100,8 @@ export default function DrawPage() {
         </span>
         {' · '}
         <span>streak {streak}</span>
+        {' · '}
+        <span>best {best}</span>
       </p>
     </div>
   )

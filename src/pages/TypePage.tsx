@@ -2,9 +2,10 @@ import { useState, type MouseEvent } from 'react'
 import BeginnerNote from '../components/BeginnerNote'
 import LetterSetToggle from '../components/LetterSetToggle'
 import TypingTest from '../components/TypingTest'
+import type { Letter } from '../glyphs/glyphs'
 import { toSegments } from '../lib/dings'
-import { lettersFor, loadLetterSet, saveLetterSet, type LetterSet } from '../lib/letterSets'
 import { readJson, writeJson } from '../lib/storage'
+import { useLetterSet } from '../lib/useLetterSet'
 import { pickWords } from '../lib/words'
 
 const MODE = 'type'
@@ -20,19 +21,20 @@ function loadLength(): number {
 const noBlur = (e: MouseEvent<HTMLButtonElement>) => e.detail > 0 && e.currentTarget.blur()
 
 export default function TypePage() {
-  const [set, setSet] = useState<LetterSet>(() => loadLetterSet(MODE))
   const [length, setLength] = useState(loadLength)
   const [reveal, setReveal] = useState(() => readJson(REVEAL_KEY) === true)
-  const { letters, fellBack } = lettersFor(set)
-  const newWords = (count = length, from = letters) => pickWords(new Set(from), count, Math.random)
+  const letterSet = useLetterSet(MODE)
+  const { letters } = letterSet
+  const newWords = (count = length, from: Letter[] = letters) => pickWords(new Set(from), count, Math.random)
   const [words, setWords] = useState(() => newWords())
   const [run, setRun] = useState(0)
   const text = words.join(' ')
 
-  const restart = (count = length, from = letters) => {
+  const restart = (count = length, from: Letter[] = letters) => {
     setWords(newWords(count, from))
     setRun((r) => r + 1)
   }
+  const switchLetters = (next: Letter[] | null) => next && restart(length, next)
 
   return (
     <div className="mode">
@@ -40,13 +42,11 @@ export default function TypePage() {
       <h1 className="mode-title">type</h1>
       <div className="settings">
         <LetterSetToggle
-          value={set}
-          fellBack={fellBack}
-          onChange={(next) => {
-            saveLetterSet(MODE, next)
-            setSet(next)
-            restart(length, lettersFor(next).letters)
-          }}
+          value={letterSet.set}
+          onChange={(set) => switchLetters(letterSet.changeSet(set))}
+          fellBack={letterSet.fellBack}
+          custom={letterSet.custom}
+          onToggleLetter={(l) => switchLetters(letterSet.toggleLetter(l))}
         />
         <div className="letter-set" role="group" aria-label="words">
           {LENGTHS.map((n) => (
