@@ -7,6 +7,7 @@ import { layoutLines } from '../lib/convert'
 import { toSegments } from '../lib/dings'
 import { renderPng, type PngOptions } from '../lib/png'
 import { readJson, writeJson } from '../lib/storage'
+import { usePageTitle } from '../lib/usePageTitle'
 
 const MAX_CHARS = 280
 const ALL = new Set(LETTERS)
@@ -65,6 +66,7 @@ const canCopyImages = () =>
 const noBlur = (e: MouseEvent<HTMLButtonElement>) => e.detail > 0 && e.currentTarget.blur()
 
 export default function ConvertPage() {
+  usePageTitle('convert text to dings')
   const [message, setMessage] = useState('')
   const [status, setStatus] = useState('')
   const [settings, setSettings] = useState(loadSettings)

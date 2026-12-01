@@ -3,6 +3,7 @@ import Layout from './components/Layout'
 import ConvertPage from './pages/ConvertPage'
 import DrawPage from './pages/DrawPage'
 import FlashcardsPage from './pages/FlashcardsPage'
+import { AppIcon, OgImage } from './pages/DevArt'
 import GlyphSheet from './pages/GlyphSheet'
 import Home from './pages/Home'
 import LessonPage from './pages/LessonPage'
@@ -11,6 +12,8 @@ import TypePage from './pages/TypePage'
 export function AppRoutes() {
   return (
     <Routes>
+      {import.meta.env.DEV && <Route path="/dev/og" element={<OgImage />} />}
+      {import.meta.env.DEV && <Route path="/dev/icon" element={<AppIcon />} />}
       <Route element={<Layout />}>
         <Route path="/" element={<Home />} />
         <Route path="/learn/:id" element={<LessonPage />} />

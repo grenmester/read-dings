@@ -12,6 +12,7 @@ import { testLabel } from '../lib/shareCard'
 import { coarsePointer } from '../lib/sidebar'
 import { readJson, writeJson } from '../lib/storage'
 import { useLetterSet } from '../lib/useLetterSet'
+import { usePageTitle } from '../lib/usePageTitle'
 
 const MODE = 'type'
 const TEST_MODE_KEY = 'read-dings:type:mode'
@@ -48,6 +49,7 @@ const refocus = () => {
 }
 
 export default function TypePage() {
+  usePageTitle('typing test')
   const [params] = useSearchParams()
   const code = params.get('c') ?? ''
   const challenge = useMemo(() => decodeChallenge(code), [code])

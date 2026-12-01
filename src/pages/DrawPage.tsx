@@ -7,6 +7,7 @@ import type { Letter } from '../glyphs/glyphs'
 import { createDeck, currentCard, markCard } from '../lib/deck'
 import { useKeydown } from '../lib/useKey'
 import { useLetterSet } from '../lib/useLetterSet'
+import { usePageTitle } from '../lib/usePageTitle'
 
 const MODE = 'draw'
 
@@ -15,6 +16,7 @@ const fromControl = (e: KeyboardEvent) =>
   e.target instanceof Element && !!e.target.closest('button, input, textarea, select, a, [contenteditable]')
 
 export default function DrawPage() {
+  usePageTitle('draw')
   const letterSet = useLetterSet(MODE)
   const [deck, setDeck] = useState(() => createDeck(letterSet.letters, Math.random))
   const [revealed, setRevealed] = useState(false)

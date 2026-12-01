@@ -5,6 +5,7 @@ import type { Lesson } from '../course/types'
 import { mergeTallies, type GlyphTally } from '../lib/typing'
 import LessonSidebar from '../components/LessonSidebar'
 import { useKey } from '../lib/useKey'
+import { usePageTitle } from '../lib/usePageTitle'
 import DrillStep from './lesson/DrillStep'
 import MeetStep from './lesson/MeetStep'
 import PracticeStep from './lesson/PracticeStep'
@@ -22,6 +23,7 @@ export default function LessonPage({ initialStep = 'meet' }: { initialStep?: Ste
 }
 
 function LessonFlow({ lesson, initialStep }: { lesson: Lesson; initialStep: Step }) {
+  usePageTitle(`lesson ${lesson.id}: ${lesson.title}`)
   const navigate = useNavigate()
   const [step, setStep] = useState<Step>(initialStep)
   const [tally, setTally] = useState<GlyphTally>({})

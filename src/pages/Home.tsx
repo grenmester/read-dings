@@ -7,11 +7,13 @@ import Glyph from '../glyphs/Glyph'
 import { LETTERS } from '../glyphs/glyphs'
 import { toSegments } from '../lib/dings'
 import { loadProgress, nextLessonId } from '../lib/progress'
+import { usePageTitle } from '../lib/usePageTitle'
 
 const HEADLINE = 'LEARN TO READ'
 const SECTIONS = [...new Set(COURSE.map((l) => l.section))]
 
 export default function Home() {
+  usePageTitle(null)
   const [hovered, setHovered] = useState(false)
   const [pinned, setPinned] = useState(false)
   // Bumped after a reset so the lesson list re-reads progress.
