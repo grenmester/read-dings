@@ -24,9 +24,33 @@ test('headline reveals English when activated', async () => {
   expect(headline).toHaveTextContent('LEARN TO READ')
 })
 
-test('theme toggle switches the theme', async () => {
+test('the theme menu switches themes and remembers the choice', async () => {
   renderAt('/')
-  const before = document.documentElement.dataset.theme
-  await userEvent.click(screen.getByRole('button', { name: 'toggle theme' }))
-  expect(document.documentElement.dataset.theme).not.toBe(before)
+  const toggle = screen.getByRole('button', { name: /theme/ })
+  expect(screen.queryByRole('menu', { name: 'themes' })).not.toBeInTheDocument()
+  await userEvent.click(toggle)
+  expect(toggle).toHaveAttribute('aria-expanded', 'true')
+  await userEvent.click(screen.getByRole('menuitemradio', { name: /forest/ }))
+  expect(document.documentElement.dataset.theme).toBe('forest')
+  expect(JSON.parse(localStorage.getItem('read-dings:theme')!)).toBe('forest')
+  expect(screen.queryByRole('menu', { name: 'themes' })).not.toBeInTheDocument()
+  await userEvent.click(toggle)
+  expect(screen.getByRole('menuitemradio', { name: /forest/ })).toHaveAttribute('aria-checked', 'true')
+  expect(screen.getAllByRole('menuitemradio').length).toBeGreaterThanOrEqual(8)
+})
+
+test('escape closes the theme menu', async () => {
+  renderAt('/')
+  await userEvent.click(screen.getByRole('button', { name: /theme/ }))
+  await userEvent.keyboard('{Escape}')
+  expect(screen.queryByRole('menu', { name: 'themes' })).not.toBeInTheDocument()
+})
+
+test('the footer credits the author with links', () => {
+  renderAt('/')
+  const footer = screen.getByRole('contentinfo')
+  expect(footer).toHaveTextContent(/made by Jacky Lee/)
+  expect(footer).toHaveTextContent("© 2026")
+  expect(screen.getByRole('link', { name: 'github' })).toHaveAttribute('href', 'https://github.com/grenmester')
+  expect(screen.getByRole('link', { name: 'twitter' })).toHaveAttribute('href', 'https://x.com/grenmester')
 })

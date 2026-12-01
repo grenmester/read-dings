@@ -1,6 +1,5 @@
-import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet } from 'react-router'
-import { applyTheme, loadTheme, saveTheme, type Theme } from '../lib/theme'
+import ThemeMenu from './ThemeMenu'
 
 const NAV = [
   ['/', 'learn'],
@@ -10,19 +9,12 @@ const NAV = [
   ['/convert', 'convert'],
 ] as const
 
-const NOTICES_URL = 'https://github.com/grenmester/read-dings/blob/main/THIRD_PARTY_NOTICES.md'
+const REPO_URL = 'https://github.com/grenmester/read-dings'
+const NOTICES_URL = `${REPO_URL}/blob/main/THIRD_PARTY_NOTICES.md`
+const GITHUB_URL = 'https://github.com/grenmester'
+const TWITTER_URL = 'https://x.com/grenmester'
 
 export default function Layout() {
-  const [theme, setTheme] = useState<Theme>(loadTheme)
-
-  useEffect(() => applyTheme(theme), [theme])
-
-  const toggle = () => {
-    const next = theme === 'dark' ? 'light' : 'dark'
-    saveTheme(next)
-    setTheme(next)
-  }
-
   return (
     <>
       <header className="site-header">
@@ -34,15 +26,19 @@ export default function Layout() {
             </NavLink>
           ))}
         </nav>
-        <button type="button" className="theme-toggle" aria-label="toggle theme" onClick={toggle}>
-          ◐
-        </button>
+        <ThemeMenu />
       </header>
       <main className="site-main">
         <Outlet />
       </main>
       <footer className="site-footer">
-        MIT · glyphs from <a href={NOTICES_URL}>Tabler Icons</a>
+        <p>
+          made by Jacky Lee · <a href={GITHUB_URL}>github</a> · <a href={TWITTER_URL}>twitter</a>
+        </p>
+        <p>
+          © 2026 · <a href={REPO_URL}>source</a> (MIT) · glyphs from{' '}
+          <a href={NOTICES_URL}>Tabler Icons</a>
+        </p>
       </footer>
     </>
   )
