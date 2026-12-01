@@ -66,6 +66,7 @@ button {
 .brand {
   font-weight: 700;
   color: var(--fg);
+  white-space: nowrap;
 }
 
 .site-main {
@@ -1118,5 +1119,11 @@ button:disabled {
 @media (max-width: 560px) {
   .letter-picker {
     grid-template-columns: repeat(7, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .theme-name {
+    display: none;
   }
 }
