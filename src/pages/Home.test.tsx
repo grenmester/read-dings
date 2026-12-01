@@ -54,3 +54,8 @@ test('the footer credits the author with links', () => {
   expect(screen.getByRole('link', { name: 'github' })).toHaveAttribute('href', 'https://github.com/grenmester')
   expect(screen.getByRole('link', { name: 'twitter' })).toHaveAttribute('href', 'https://x.com/grenmester')
 })
+
+test('the learn link stays highlighted inside a lesson', () => {
+  renderAt('/learn/3')
+  expect(screen.getByRole('link', { name: 'learn' })).toHaveAttribute('aria-current', 'page')
+})

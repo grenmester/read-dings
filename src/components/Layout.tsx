@@ -1,4 +1,4 @@
-import { Link, NavLink, Outlet } from 'react-router'
+import { Link, NavLink, Outlet, useLocation } from 'react-router'
 import ThemeMenu from './ThemeMenu'
 
 const NAV = [
@@ -15,16 +15,25 @@ const GITHUB_URL = 'https://github.com/grenmester'
 const TWITTER_URL = 'https://x.com/grenmester'
 
 export default function Layout() {
+  const { pathname } = useLocation()
+  // "learn" covers the home page and every lesson.
+  const learnActive = pathname === '/' || pathname.startsWith('/learn/')
   return (
     <>
       <header className="site-header">
         <Link to="/" className="brand">read-dings</Link>
         <nav className="site-nav">
-          {NAV.map(([to, label]) => (
-            <NavLink key={to} to={to} end>
-              {label}
-            </NavLink>
-          ))}
+          {NAV.map(([to, label]) =>
+            to === '/' ? (
+              <Link key={to} to={to} className={learnActive ? 'active' : undefined} aria-current={learnActive ? 'page' : undefined}>
+                {label}
+              </Link>
+            ) : (
+              <NavLink key={to} to={to} end>
+                {label}
+              </NavLink>
+            ),
+          )}
         </nav>
         <ThemeMenu />
       </header>
