@@ -135,6 +135,9 @@ button {
 .theme-menu {
   position: relative;
   margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .theme-toggle {
@@ -143,7 +146,72 @@ button {
 }
 
 .theme-name {
+  color: var(--muted);
   font-size: 0.75rem;
+}
+
+.theme-name:hover,
+.theme-name[aria-expanded='true'] {
+  color: var(--accent);
+}
+
+.site-header {
+  position: relative;
+}
+
+.menu-toggle {
+  display: none;
+  color: var(--muted);
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.menu-toggle:hover {
+  color: var(--accent);
+}
+
+@media (max-width: 640px) {
+  .site-header {
+    gap: 16px;
+  }
+
+  .menu-toggle {
+    display: inline-block;
+    order: 3;
+  }
+
+  .theme-menu {
+    order: 2;
+  }
+
+  .site-nav {
+    display: none;
+  }
+
+  .site-nav.open {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 25;
+    gap: 0;
+    padding: 6px;
+    border: 1px solid var(--faint);
+    border-radius: 10px;
+    background: var(--bg);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  }
+
+  .site-nav.open a {
+    padding: 10px 12px;
+    border-radius: 6px;
+  }
+
+  .site-nav.open a.active {
+    background: var(--faint);
+  }
 }
 
 .theme-list {
@@ -285,10 +353,20 @@ button {
 }
 
 .headline {
+  display: grid;
   font-size: clamp(1.6rem, 6vw, 2.6rem);
   font-weight: 700;
   min-height: 1.8em;
   letter-spacing: 0.04em;
+}
+
+.headline > span {
+  grid-area: 1 / 1;
+  align-self: center;
+}
+
+.headline > .hidden {
+  visibility: hidden;
 }
 
 .tagline {
@@ -1094,17 +1172,17 @@ button:disabled {
 
 .letter-picker {
   display: grid;
-  grid-template-columns: repeat(13, 1fr);
-  gap: 4px;
-  max-width: 100%;
+  grid-template-columns: repeat(13, minmax(36px, 1fr));
+  gap: 6px;
+  width: min(680px, 100%);
 }
 
 .letter-picker button {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
-  padding: 6px 4px;
+  gap: 4px;
+  padding: 10px 4px 8px;
   border: 1px solid transparent;
   border-radius: 6px;
   color: var(--muted);
@@ -1119,11 +1197,48 @@ button:disabled {
 @media (max-width: 560px) {
   .letter-picker {
     grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+  }
+
+  .letter-picker button {
+    padding: 6px 4px;
   }
 }
 
-@media (max-width: 560px) {
-  .theme-name {
-    display: none;
-  }
+/* Clickable text in pages: shift color and underline on hover so it reads as a control. */
+
+.letter-set button,
+.steps button,
+.text-button,
+.settings-toggle,
+.secondary-button,
+.sidebar-toggle,
+.theme-name,
+.lesson-sidebar a {
+  text-decoration-line: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 4px;
+  transition: color 120ms, text-decoration-color 120ms;
+}
+
+.letter-set button:hover,
+.steps button:hover:not(:disabled),
+.text-button:hover,
+.settings-toggle:hover,
+.secondary-button:hover:not(:disabled),
+.sidebar-toggle:hover,
+.theme-name:hover,
+.lesson-sidebar a:hover {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+
+.letter-picker button:hover {
+  border-color: var(--muted);
+  color: var(--fg);
+}
+
+.letter-picker button[aria-pressed='true']:hover {
+  border-color: var(--accent);
+  color: var(--accent);
 }
