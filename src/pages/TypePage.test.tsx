@@ -68,7 +68,8 @@ test('settings are tucked away until opened', async () => {
 
 test('the timer shows once typing starts and can be hidden', async () => {
   renderAt('/type')
-  expect(screen.queryByTestId('live-stats')).not.toBeInTheDocument()
+  // The line is there from the start (empty) so the text doesn't jump on the first key.
+  expect(screen.getByTestId('live-stats')).toHaveTextContent(/^$/)
   await userEvent.keyboard(words()[0][0].toLowerCase())
   expect(screen.getByTestId('live-stats')).toHaveTextContent(/^0s$/)
   await openSettings()
@@ -89,4 +90,18 @@ test('opening settings keeps the typing area focused', async () => {
   renderAt('/type')
   await openSettings()
   expect(screen.getByLabelText('type the text')).toHaveFocus()
+})
+
+test('on touch screens, settings do not pull focus back to the hidden input', async () => {
+  const original = window.matchMedia
+  window.matchMedia = ((q: string) => ({ matches: q.includes('coarse'), media: q, addEventListener() {}, removeEventListener() {} })) as unknown as typeof window.matchMedia
+  try {
+    renderAt('/type')
+    screen.getByLabelText('type the text').blur()
+    await openSettings()
+    await userEvent.click(screen.getByRole('button', { name: 'live wpm' }))
+    expect(screen.getByLabelText('type the text')).not.toHaveFocus()
+  } finally {
+    window.matchMedia = original
+  }
 })

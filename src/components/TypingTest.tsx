@@ -32,6 +32,7 @@ export default function TypingTest({ text, segments, onRestart, revealTyped, sho
   const [startedAt, setStartedAt] = useState<number | null>(null)
   const [now, setNow] = useState(0)
   const live = startedAt !== null && !result && (showTimer || showWpm)
+  const statsLine = !result && (showTimer || showWpm)
 
   useEffect(() => {
     if (!live) return
@@ -79,9 +80,10 @@ export default function TypingTest({ text, segments, onRestart, revealTyped, sho
 
   return (
     <>
-      {live && (
+      {/* Always present when enabled, so the text doesn't shift down on the first key. */}
+      {statsLine && (
         <p className="live-stats" data-testid="live-stats">
-          {stats.join(' · ')}
+          {startedAt !== null && stats.join(' · ')}
         </p>
       )}
       <TypingArea

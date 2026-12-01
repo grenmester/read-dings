@@ -4,6 +4,7 @@ import LetterSetToggle from '../components/LetterSetToggle'
 import Glyph from '../glyphs/Glyph'
 import type { Letter } from '../glyphs/glyphs'
 import { answerCard, createDeck, currentCard, type Deck } from '../lib/deck'
+import { coarsePointer } from '../lib/sidebar'
 import { useLetterSet } from '../lib/useLetterSet'
 
 const MODE = 'flashcards'
@@ -20,7 +21,7 @@ export default function FlashcardsPage() {
   const switchLetters = (letters: Letter[] | null) => {
     if (!letters) return
     setDeck(redeal(deck, letters))
-    input.current?.focus()
+    if (!coarsePointer()) input.current?.focus()
   }
 
   const onChange = (e: ChangeEvent<HTMLInputElement>) => {

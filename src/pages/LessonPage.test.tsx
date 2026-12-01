@@ -271,3 +271,11 @@ test('reset progress asks first, then clears every lesson', async () => {
   expect(loadProgress().completed).toEqual([])
   expect(screen.getByRole('button', { name: 'mark lesson complete' })).toBeInTheDocument()
 })
+
+test('enter after clicking mark lesson complete continues instead of undoing it', async () => {
+  renderAt('/learn/3')
+  await userEvent.click(screen.getByRole('button', { name: 'mark lesson complete' }))
+  await userEvent.keyboard('{Enter}')
+  expect(loadProgress().completed).toEqual([3])
+  expect(screen.getByLabelText('type the letter')).toBeInTheDocument()
+})
