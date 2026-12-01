@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { Segment } from '../lib/dings'
 import { accuracy, charStates, wpm } from '../lib/typing'
 import { useKey } from '../lib/useKey'
@@ -10,6 +10,10 @@ interface Props {
   /** Start a new run; the parent should also remount this component (via `key`). */
   onRestart: () => void
   revealTyped?: boolean
+  /** Show seconds elapsed while typing. */
+  showTimer?: boolean
+  /** Show words per minute while typing. */
+  showWpm?: boolean
 }
 
 interface Result {
@@ -18,9 +22,22 @@ interface Result {
 }
 
 /** A forgiving, scored typing run with WPM/accuracy results and Tab to restart. */
-export default function TypingTest({ text, segments, onRestart, revealTyped }: Props) {
+const TICK_MS = 500
+
+export default function TypingTest({ text, segments, onRestart, revealTyped, showTimer, showWpm }: Props) {
   const [result, setResult] = useState<Result | null>(null)
   const started = useRef(0)
+  const [typed, setTyped] = useState('')
+  // When typing started (null until the first key) and the latest clock tick, for live stats.
+  const [startedAt, setStartedAt] = useState<number | null>(null)
+  const [now, setNow] = useState(0)
+  const live = startedAt !== null && !result && (showTimer || showWpm)
+
+  useEffect(() => {
+    if (!live) return
+    const t = setInterval(() => setNow(Date.now()), TICK_MS)
+    return () => clearInterval(t)
+  }, [live])
 
   useKey('Tab', (e) => {
     // Only hijack Tab while typing or on the results, so keyboard navigation still works elsewhere.
@@ -53,15 +70,34 @@ export default function TypingTest({ text, segments, onRestart, revealTyped }: P
     )
   }
 
+  const elapsed = Math.max(0, now - (startedAt ?? now))
+  const correct = charStates(text, typed).filter((s) => s === 'correct').length
+  const stats = [
+    showTimer && `${Math.floor(elapsed / 1000)}s`,
+    showWpm && `${elapsed > 0 ? wpm(correct, elapsed) : 0} wpm`,
+  ].filter(Boolean)
+
   return (
-    <TypingArea
-      text={text}
-      targets={new Set()}
-      segments={segments}
-      revealTyped={revealTyped}
-      onComplete={onComplete}
-      onFirstKey={() => (started.current = Date.now())}
-      autoFocus
-    />
+    <>
+      {live && (
+        <p className="live-stats" data-testid="live-stats">
+          {stats.join(' · ')}
+        </p>
+      )}
+      <TypingArea
+        text={text}
+        targets={new Set()}
+        segments={segments}
+        revealTyped={revealTyped}
+        onComplete={onComplete}
+        onFirstKey={() => {
+          started.current = Date.now()
+          setStartedAt(started.current)
+          setNow(started.current)
+        }}
+        onType={setTyped}
+        autoFocus
+      />
+    </>
   )
 }

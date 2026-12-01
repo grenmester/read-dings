@@ -9,7 +9,10 @@ interface Props {
   targets: ReadonlySet<Letter>
   /** `misses` holds wrong keys per position in strict mode, and is empty otherwise. */
   onComplete: (typed: string, misses: number[]) => void
+  /** Called once, on the first key. */
   onFirstKey?: () => void
+  /** Called with the text so far after every change (forgiving mode). */
+  onType?: (typed: string) => void
   /** Block wrong keys: the learner must type each character correctly to move on. */
   strict?: boolean
   /** Pre-built segments for `text`, when glyphs vary along it; defaults to `targets` everywhere. */
@@ -31,13 +34,14 @@ const same = (a: string, b: string) => a.toUpperCase() === b.toUpperCase()
  * typings.gg-style typing: the text itself shows progress. A visually hidden input holds what's
  * typed, so the on-screen keyboard opens on phones. Remount (via `key`) to start a new text.
  */
-export default function TypingArea({ text, targets, onComplete, onFirstKey, strict, segments: given, revealTyped, autoFocus }: Props) {
+export default function TypingArea({ text, targets, onComplete, onFirstKey, onType, strict, segments: given, revealTyped, autoFocus }: Props) {
   const [typed, setTyped] = useState('')
   const [misses, setMisses] = useState<number[]>(() => Array(text.length).fill(0))
   const [flash, setFlash] = useState<number | undefined>()
   const [focused, setFocused] = useState(false)
   const input = useRef<HTMLInputElement>(null)
   const finished = useRef(false)
+  const started = useRef(false)
 
   useEffect(() => {
     if (flash === undefined) return
@@ -53,9 +57,13 @@ export default function TypingArea({ text, targets, onComplete, onFirstKey, stri
 
   const onChangeForgiving = (value: string) => {
     value = value.slice(0, text.length + OVERTYPE)
-    if (!typed && value) onFirstKey?.()
+    if (!started.current && value) {
+      started.current = true
+      onFirstKey?.()
+    }
     const grew = value.length > typed.length
     setTyped(value)
+    onType?.(value)
     if (grew && value.length >= text.length) finish(value, [])
   }
 

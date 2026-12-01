@@ -95,3 +95,10 @@ test('the hint disappears once the glyph is typed correctly', async () => {
   await userEvent.keyboard('x')
   expect(container.querySelector('.cell .hint')).toBeNull()
 })
+
+test('backspacing to empty does not restart the clock', async () => {
+  const onFirstKey = vi.fn()
+  render(<TypingArea text="CAB" targets={new Set()} onComplete={() => {}} onFirstKey={onFirstKey} autoFocus />)
+  await userEvent.keyboard('c{Backspace}c')
+  expect(onFirstKey).toHaveBeenCalledTimes(1)
+})
