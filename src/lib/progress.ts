@@ -21,6 +21,18 @@ export function markComplete(id: number): Progress {
   return next
 }
 
+export function markIncomplete(id: number): Progress {
+  const next = { completed: loadProgress().completed.filter((done) => done !== id) }
+  writeJson(KEY, next)
+  return next
+}
+
+export function resetProgress(): Progress {
+  const next = { completed: [] }
+  writeJson(KEY, next)
+  return next
+}
+
 /** First lesson not yet completed; the last lesson once everything is done. */
 export function nextLessonId(progress: Progress): number {
   const done = new Set(progress.completed)

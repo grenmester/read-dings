@@ -932,3 +932,36 @@ button:disabled {
   opacity: 0.4;
   cursor: default;
 }
+
+/* small text buttons (progress controls) */
+
+.text-button {
+  padding: 4px 6px;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.text-button:hover {
+  color: var(--fg);
+}
+
+.text-button.danger:hover {
+  color: var(--error);
+}
+
+.progress-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 4px 16px;
+  margin-top: 8px;
+}
+
+.progress-controls .confirm {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--muted);
+  font-size: 0.8rem;
+}

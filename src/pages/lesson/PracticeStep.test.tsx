@@ -1,7 +1,7 @@
 import { screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { expect, test } from 'vitest'
-import { renderAt } from '../test/render'
+import { renderAt } from '../../test/render'
 
 test('practice shows results after typing the stream and restarts with tab', async () => {
   renderAt('/learn/8/practice')
@@ -19,11 +19,10 @@ test('invalid practice id redirects home', () => {
   expect(screen.getByRole('link', { name: /start lesson 1/ })).toBeInTheDocument()
 })
 
-test('escape goes back to the lesson', async () => {
+test('escape leaves the lesson from practice too', async () => {
   renderAt('/learn/8/practice')
   await userEvent.keyboard('{Escape}')
-  expect(screen.getByText(/lesson 8/)).toBeInTheDocument()
-  expect(screen.getByText('meet the new glyphs')).toBeInTheDocument()
+  expect(screen.getByRole('link', { name: /start lesson 1/ })).toBeInTheDocument()
 })
 
 test('practice starts with only the lesson glyphs and ends with earlier ones too', () => {

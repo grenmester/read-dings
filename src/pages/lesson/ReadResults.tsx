@@ -9,9 +9,17 @@ import { loadProgress, markComplete } from '../../lib/progress'
 import type { GlyphTally } from '../../lib/typing'
 import { useKey } from '../../lib/useKey'
 
+/** Below this share of glyphs right first try, the results suggest practice before moving on. */
+export const PRACTICE_THRESHOLD = 0.9
+
 interface Props {
   lesson: Lesson
+  /** This reading's glyphs: right means typed right on the first try. */
+  readTally: GlyphTally
+  /** Everything from this visit (drill and reading), for "worth another look". */
   tally: GlyphTally
+  onPractice: () => void
+  onProgress: () => void
 }
 
 /** Letters taught by finished lessons, counting this one. */
@@ -20,24 +28,44 @@ function learnedCount(lesson: Lesson): number {
   return new Set([...ids].flatMap((id) => getLesson(id)?.targets ?? [])).size
 }
 
-export default function DoneStep({ lesson, tally }: Props) {
+export default function ReadResults({ lesson, readTally, tally, onPractice, onProgress }: Props) {
   const navigate = useNavigate()
   const isLast = lesson.id === COURSE[COURSE.length - 1].id
   const nextHref = isLast ? '/' : `/learn/${lesson.id + 1}`
+  const counts = Object.values(readTally)
+  const right = counts.reduce((n, c) => n + c.right, 0)
+  const total = counts.reduce((n, c) => n + c.right + c.wrong, 0)
+  const score = total ? right / total : 1
+  const suggestPractice = score < PRACTICE_THRESHOLD
 
   useEffect(() => {
     markComplete(lesson.id)
-  }, [lesson.id])
-  useKey('Enter', () => navigate(nextHref))
+    onProgress()
+  }, [lesson.id, onProgress])
+  useKey('Enter', () => (suggestPractice ? onPractice() : navigate(nextHref)))
 
   const missed = (Object.entries(tally) as [Letter, { wrong: number }][])
     .filter(([, { wrong }]) => wrong > 0)
     .map(([letter]) => letter)
     .sort()
 
+  const practice = (
+    <button type="button" className={suggestPractice ? 'primary-button' : 'secondary-button'} onClick={onPractice}>
+      practice{suggestPractice ? ' ↵' : ''}
+    </button>
+  )
+  const next = (
+    <Link to={nextHref} className={suggestPractice ? 'secondary-button' : 'primary-button'}>
+      {isLast ? 'back to lessons' : 'next lesson'}
+      {suggestPractice ? '' : ' ↵'}
+    </Link>
+  )
+
   return (
     <section className="done">
       <h2>lesson complete</h2>
+      <p className="results-line">{Math.round(score * 100)}% of glyphs right first try</p>
+      {suggestPractice && <p className="step-intro">worth a practice round before moving on</p>}
       {lesson.review ? (
         <div className="recap-grid">
           {lesson.targets.map((l) => (
@@ -77,12 +105,17 @@ export default function DoneStep({ lesson, tally }: Props) {
         </div>
       )}
       <div className="done-actions">
-        <Link to={`/learn/${lesson.id}/practice`} className="secondary-button">
-          practice this lesson
-        </Link>
-        <Link to={nextHref} className="primary-button">
-          {isLast ? 'back to lessons' : 'next lesson'} ↵
-        </Link>
+        {suggestPractice ? (
+          <>
+            {next}
+            {practice}
+          </>
+        ) : (
+          <>
+            {practice}
+            {next}
+          </>
+        )}
       </div>
     </section>
   )

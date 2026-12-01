@@ -1,17 +1,20 @@
+import { useState } from 'react'
 import DingsText from '../../components/DingsText'
 import type { Lesson } from '../../course/types'
 import { TRICKS } from '../../course/tricks'
 import Glyph from '../../glyphs/Glyph'
 import { GLYPHS, type Letter } from '../../glyphs/glyphs'
 import { toSegments } from '../../lib/dings'
+import { loadProgress, markComplete, markIncomplete, resetProgress } from '../../lib/progress'
 import { useKey } from '../../lib/useKey'
 
 interface Props {
   lesson: Lesson
   onDone: () => void
+  onProgress: () => void
 }
 
-export default function MeetStep({ lesson, onDone }: Props) {
+export default function MeetStep({ lesson, onDone, onProgress }: Props) {
   useKey('Enter', onDone)
   const targets = new Set(lesson.targets)
 
@@ -57,6 +60,7 @@ export default function MeetStep({ lesson, onDone }: Props) {
       <button type="button" className="primary-button" onClick={onDone}>
         continue ↵
       </button>
+      <ProgressControls lessonId={lesson.id} onProgress={onProgress} />
     </section>
   )
 }
@@ -71,5 +75,51 @@ function GlyphCard({ letter }: { letter: Letter }) {
         <em>{TRICKS[letter]}</em>
       </figcaption>
     </figure>
+  )
+}
+
+/** Lets people fix their progress by hand, e.g. on a new device or to skip ahead. */
+function ProgressControls({ lessonId, onProgress }: { lessonId: number; onProgress: () => void }) {
+  const [done, setDone] = useState(() => loadProgress().completed.includes(lessonId))
+  const [confirming, setConfirming] = useState(false)
+  const update = (next: number[]) => {
+    setDone(next.includes(lessonId))
+    onProgress()
+  }
+
+  return (
+    <div className="progress-controls">
+      {done ? (
+        <button type="button" className="text-button" onClick={() => update(markIncomplete(lessonId).completed)}>
+          mark not complete
+        </button>
+      ) : (
+        <button type="button" className="text-button" onClick={() => update(markComplete(lessonId).completed)}>
+          mark lesson complete
+        </button>
+      )}
+      {confirming ? (
+        <span className="confirm">
+          reset all progress?
+          <button
+            type="button"
+            className="text-button danger"
+            onClick={() => {
+              update(resetProgress().completed)
+              setConfirming(false)
+            }}
+          >
+            yes, reset
+          </button>
+          <button type="button" className="text-button" onClick={() => setConfirming(false)}>
+            cancel
+          </button>
+        </span>
+      ) : (
+        <button type="button" className="text-button" onClick={() => setConfirming(true)}>
+          reset all progress
+        </button>
+      )}
+    </div>
   )
 }

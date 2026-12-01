@@ -6,7 +6,6 @@ import FlashcardsPage from './pages/FlashcardsPage'
 import GlyphSheet from './pages/GlyphSheet'
 import Home from './pages/Home'
 import LessonPage from './pages/LessonPage'
-import PracticePage from './pages/PracticePage'
 import TypePage from './pages/TypePage'
 
 export function AppRoutes() {
@@ -15,7 +14,7 @@ export function AppRoutes() {
       <Route element={<Layout />}>
         <Route path="/" element={<Home />} />
         <Route path="/learn/:id" element={<LessonPage />} />
-        <Route path="/learn/:id/practice" element={<PracticePage />} />
+        <Route path="/learn/:id/practice" element={<LessonPage initialStep="practice" />} />
         <Route path="/flashcards" element={<FlashcardsPage />} />
         <Route path="/draw" element={<DrawPage />} />
         <Route path="/type" element={<TypePage />} />

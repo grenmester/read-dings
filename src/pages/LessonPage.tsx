@@ -1,46 +1,45 @@
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
 import { Navigate, useNavigate, useParams } from 'react-router'
 import { hasDrill, lessonFromParam } from '../course/course'
 import type { Lesson } from '../course/types'
 import { mergeTallies, type GlyphTally } from '../lib/typing'
 import LessonSidebar from '../components/LessonSidebar'
 import { useKey } from '../lib/useKey'
-import DoneStep from './lesson/DoneStep'
 import DrillStep from './lesson/DrillStep'
 import MeetStep from './lesson/MeetStep'
+import PracticeStep from './lesson/PracticeStep'
+import ReadResults from './lesson/ReadResults'
 import ReadStep from './lesson/ReadStep'
 
-const STEPS = ['meet', 'drill', 'read', 'done'] as const
+const STEPS = ['meet', 'drill', 'read', 'practice'] as const
 type Step = (typeof STEPS)[number]
 
-export default function LessonPage() {
+export default function LessonPage({ initialStep = 'meet' }: { initialStep?: Step }) {
   const lesson = lessonFromParam(useParams().id)
   if (!lesson) return <Navigate to="/" replace />
-  // Remount per lesson so "next lesson" starts fresh.
-  return <LessonFlow key={lesson.id} lesson={lesson} />
+  // Remount per lesson (and per entry point) so "next lesson" starts fresh.
+  return <LessonFlow key={`${lesson.id}:${initialStep}`} lesson={lesson} initialStep={initialStep} />
 }
 
-function LessonFlow({ lesson }: { lesson: Lesson }) {
+function LessonFlow({ lesson, initialStep }: { lesson: Lesson; initialStep: Step }) {
   const navigate = useNavigate()
-  const [step, setStep] = useState<Step>('meet')
+  const [step, setStep] = useState<Step>(initialStep)
   const [tally, setTally] = useState<GlyphTally>({})
-  const [readDone, setReadDone] = useState(false)
+  const [readTally, setReadTally] = useState<GlyphTally | null>(null)
   // Bumped on every visit to a step so clicking it again starts it fresh.
   const [run, setRun] = useState(0)
+  // Bumped when progress changes so the sidebar's checkmarks update.
+  const [, setProgressVersion] = useState(0)
+  const onProgress = useCallback(() => setProgressVersion((v) => v + 1), [])
   const steps = hasDrill(lesson) ? STEPS : STEPS.filter((s) => s !== 'drill')
 
   const goTo = (next: Step) => {
     setRun((r) => r + 1)
+    setReadTally(null)
     setStep(next)
   }
 
   useKey('Escape', () => navigate('/'))
-
-  const finishWith = (next: Step) => (more: GlyphTally) => {
-    setTally((t) => mergeTallies(t, more))
-    if (next === 'done') setReadDone(true)
-    goTo(next)
-  }
 
   return (
     <div className="lesson">
@@ -58,7 +57,6 @@ function LessonFlow({ lesson }: { lesson: Lesson }) {
                 type="button"
                 className={s === step ? 'current' : undefined}
                 aria-current={s === step ? 'step' : undefined}
-                disabled={s === 'done' && !readDone}
                 onClick={(e) => {
                   // After a mouse click, drop focus so a later Enter means "continue".
                   if (e.detail > 0) e.currentTarget.blur()
@@ -71,14 +69,42 @@ function LessonFlow({ lesson }: { lesson: Lesson }) {
           ))}
         </ol>
       </header>
-      {step === 'meet' && <MeetStep key={run} lesson={lesson} onDone={() => goTo(steps[1])} />}
-      {step === 'drill' && <DrillStep key={run} lesson={lesson} onDone={finishWith('read')} onAgain={(tally) => {
+      {step === 'meet' && <MeetStep key={run} lesson={lesson} onDone={() => goTo(steps[1])} onProgress={onProgress} />}
+      {step === 'drill' && (
+        <DrillStep
+          key={run}
+          lesson={lesson}
+          onDone={(more) => {
+            setTally((t) => mergeTallies(t, more))
+            goTo('read')
+          }}
+          onAgain={(more) => {
             // Keep this attempt's misses for the recap, then start over.
-            setTally((t) => mergeTallies(t, tally))
+            setTally((t) => mergeTallies(t, more))
             goTo('drill')
-          }} />}
-      {step === 'read' && <ReadStep key={run} lesson={lesson} onDone={finishWith('done')} />}
-      {step === 'done' && <DoneStep lesson={lesson} tally={tally} />}
+          }}
+        />
+      )}
+      {step === 'read' && !readTally && (
+        <ReadStep
+          key={run}
+          lesson={lesson}
+          onDone={(more) => {
+            setTally((t) => mergeTallies(t, more))
+            setReadTally(more)
+          }}
+        />
+      )}
+      {step === 'read' && readTally && (
+        <ReadResults
+          lesson={lesson}
+          readTally={readTally}
+          tally={tally}
+          onPractice={() => goTo('practice')}
+          onProgress={onProgress}
+        />
+      )}
+      {step === 'practice' && <PracticeStep key={run} lesson={lesson} />}
     </div>
   )
 }
