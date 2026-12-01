@@ -71,13 +71,25 @@ Every mode is open from the start. Non-lesson modes point beginners to the lesso
 - [x] Converter: copy image / download PNG
 - [x] Beginner note on non-lesson modes
 
+### Feedback round 4
+
+- [x] Lessons keep to their section's glyphs; drills sized per lesson, open with every new glyph, never repeat back to back
+- [x] Phrase counts per lesson (2 to 10)
+- [x] Lesson tabs: meet · drill · read · practice; reading ends with a score, a recap and a practice nudge below 90%
+- [x] Mark lessons complete or not, and reset progress
+- [x] Custom letter sets for flashcards, draw and type
+- [x] Flashcards wait for the right letter; best streaks in flashcards and draw; draw keys y / n
+- [x] Type settings panel with timer and live wpm
+- [x] Converter image settings: background, ink, size, line width
+- [x] Ten color themes; author footer
+
 ### Phase 3: lowercase and depth
 
 - [ ] Lowercase glyph set and lessons (zodiac signs, shapes)
 - [ ] Digits and punctuation
 - [ ] Spaced repetition across modes
 - [ ] Shareable decode links for the converter
-- [ ] Settings (letter sets, uppercase/lowercase, reveal options)
+- [ ] Settings (uppercase/lowercase)
 
 ### Later
 
@@ -107,6 +119,7 @@ Course content (lesson order, memory tricks, anchor words, phrases) lives in
 - Feedback round 2: [`docs/superpowers/specs/2026-11-30-lesson-feedback-2-design.md`](docs/superpowers/specs/2026-11-30-lesson-feedback-2-design.md)
 - Feedback round 3: [`docs/superpowers/specs/2026-11-30-lesson-feedback-3-design.md`](docs/superpowers/specs/2026-11-30-lesson-feedback-3-design.md)
 - Phase 2 modes: [`docs/superpowers/specs/2026-11-30-phase-2-modes-design.md`](docs/superpowers/specs/2026-11-30-phase-2-modes-design.md)
+- Feedback round 4: [`docs/superpowers/specs/2026-12-01-feedback-round-4-design.md`](docs/superpowers/specs/2026-12-01-feedback-round-4-design.md)
 - Phase 1 plan: [`docs/superpowers/plans/2026-11-30-read-dings-phase-1.md`](docs/superpowers/plans/2026-11-30-read-dings-phase-1.md)
 - Contributor notes: [`CLAUDE.md`](CLAUDE.md)
 

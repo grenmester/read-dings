@@ -173,6 +173,9 @@ course must be defined in a single data file that is easy to edit.
 
 ### Lesson flow
 
+> Updated by later feedback rounds; the current flow (meet · drill · read · practice tabs,
+> per-lesson drill lengths and phrase counts) is in `2026-12-01-feedback-round-4-design.md`.
+
 > Updated by `2026-11-30-lesson-feedback-design.md`: one-glyph lessons skip the drill,
 > the read step blocks wrong keys, and phrases go from easy to hard.
 
