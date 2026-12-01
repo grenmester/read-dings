@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Navigate, useNavigate, useParams } from 'react-router'
 import LessonSidebar from '../components/LessonSidebar'
 import TypingTest from '../components/TypingTest'
-import { lessonFromParam, priorByRecency } from '../course/course'
+import { lessonFromParam, mixByRecency } from '../course/course'
 import type { Lesson } from '../course/types'
 import { rampSegments } from '../lib/dings'
 import { useKey } from '../lib/useKey'
@@ -24,7 +24,7 @@ function Practice({ lesson }: { lesson: Lesson }) {
   const [words, setWords] = useState(newWords)
   const text = words.join(' ')
   // Earlier glyphs join word by word, so the run gets harder as it goes.
-  const segments = rampSegments(words, lesson.targets, priorByRecency(lesson.id))
+  const segments = rampSegments(words, lesson.targets, mixByRecency(lesson))
   const restart = () => {
     setWords(newWords())
     setRun((r) => r + 1)

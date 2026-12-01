@@ -42,11 +42,11 @@ test('practice starts with only the lesson glyphs and ends with earlier ones too
     }
     pos += word.length + 1
   }
-  // last word: every letter learned so far (A-U and Y here) is a glyph
+  // last word: the lesson's glyphs plus everything it mixes in (M-Q and U here) are glyphs
   const last = words[words.length - 1]
   const start = cells.length - last.length
   for (let j = 0; j < last.length; j++) {
-    const learned = 'ABCDEFGHIJKLMNOPQRSTUY'.includes(last[j])
+    const learned = 'MNOPQRSTU'.includes(last[j])
     expect(letterAt(start + j) !== null).toBe(learned)
   }
 })

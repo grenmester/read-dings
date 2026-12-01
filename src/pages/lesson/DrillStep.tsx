@@ -2,7 +2,7 @@ import { useRef, useState, type ChangeEvent } from 'react'
 import { drillPlan } from '../../course/course'
 import type { Lesson } from '../../course/types'
 import Glyph from '../../glyphs/Glyph'
-import { answerDrill, createDrill, isDrillDone } from '../../lib/drill'
+import { answerDrill, createDrill, drillLeft, isDrillDone } from '../../lib/drill'
 import type { GlyphTally } from '../../lib/typing'
 import { useKey } from '../../lib/useKey'
 
@@ -77,7 +77,7 @@ export default function DrillStep({ lesson, onDone, onAgain }: Props) {
       />
       {!focused && <p className="drill-hint">tap here to type</p>}
       <p className="counter">
-        {Math.min(drill.index + 1, drill.queue.length)} / {drill.queue.length}
+        {drillLeft(drill)} left
       </p>
     </section>
   )

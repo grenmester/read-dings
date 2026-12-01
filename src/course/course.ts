@@ -15,6 +15,7 @@ const range = (from: Letter, to: Letter): Letter[] => LETTERS.slice(LETTERS.inde
 export const COURSE: Lesson[] = [
   {
     id: 1, section: 'vowels', title: 'A', targets: ['A'], contrast: [], review: false,
+    mix: [], reads: 2,
     anchorWords: ['BANANA', 'AWAY', 'PASTA', 'SALAD'],
     phrases: {
       easy: [
@@ -29,6 +30,7 @@ export const COURSE: Lesson[] = [
   },
   {
     id: 2, section: 'vowels', title: 'E', targets: ['E'], contrast: [], review: false,
+    mix: ['A'], reads: 3,
     anchorWords: ['EYE', 'TREE', 'SLEEP', 'CHEESE'],
     phrases: {
       easy: [
@@ -43,6 +45,7 @@ export const COURSE: Lesson[] = [
   },
   {
     id: 3, section: 'vowels', title: 'I', targets: ['I'], contrast: [], review: false,
+    mix: ['A', 'E'], reads: 3,
     anchorWords: ['IDEA', 'MILK', 'PIZZA', 'MINI'],
     phrases: {
       easy: [
@@ -58,6 +61,7 @@ export const COURSE: Lesson[] = [
   },
   {
     id: 4, section: 'vowels', title: 'O', targets: ['O'], contrast: [], review: false,
+    mix: ['A', 'E', 'I'], reads: 3,
     anchorWords: ['ZOO', 'BOOK', 'FOOD', 'SOON'],
     phrases: {
       easy: [
@@ -73,6 +77,7 @@ export const COURSE: Lesson[] = [
   },
   {
     id: 5, section: 'vowels', title: 'U', targets: ['U'], contrast: [], review: false,
+    mix: ['A', 'E', 'I', 'O'], reads: 4,
     anchorWords: ['FUN', 'SUN', 'BUS', 'JUMP'],
     phrases: {
       easy: [
@@ -87,6 +92,7 @@ export const COURSE: Lesson[] = [
   },
   {
     id: 6, section: 'vowels', title: 'Y', targets: ['Y'], contrast: [], review: false,
+    mix: ['A', 'E', 'I', 'O', 'U'], reads: 4,
     anchorWords: ['YES', 'YOU', 'DAY', 'YEAR'],
     phrases: {
       easy: [
@@ -102,6 +108,7 @@ export const COURSE: Lesson[] = [
   {
     id: 7, section: 'vowels', title: 'review: vowels', targets: ['A', 'E', 'I', 'O', 'U', 'Y'], contrast: [],
     review: true,
+    mix: [], reads: 6,
     anchorWords: ['YOU', 'IDEA', 'QUEUE', 'EASY'],
     phrases: {
       easy: [],
@@ -114,7 +121,8 @@ export const COURSE: Lesson[] = [
     },
   },
   {
-    id: 8, section: 'hands', title: 'hands', targets: ['B', 'C', 'D'], contrast: ['A'], review: false,
+    id: 8, section: 'hands and faces', title: 'hands', targets: ['B', 'C', 'D'], contrast: ['A'], review: false,
+    mix: ['A'], reads: 5,
     anchorWords: ['BAD', 'CAB', 'DAD', 'BED', 'CODE'],
     phrases: {
       easy: [
@@ -128,7 +136,8 @@ export const COURSE: Lesson[] = [
     },
   },
   {
-    id: 9, section: 'hands', title: 'pointing', targets: ['F', 'G', 'H'], contrast: ['E'], review: false,
+    id: 9, section: 'hands and faces', title: 'pointing', targets: ['F', 'G', 'H'], contrast: ['E'], review: false,
+    mix: range('A', 'E'), reads: 6,
     anchorWords: ['FIGHT', 'HUG', 'FISH', 'HIGH'],
     phrases: {
       easy: [
@@ -142,7 +151,8 @@ export const COURSE: Lesson[] = [
     },
   },
   {
-    id: 10, section: 'hands', title: 'faces', targets: ['J', 'K', 'L'], contrast: [], review: false,
+    id: 10, section: 'hands and faces', title: 'faces', targets: ['J', 'K', 'L'], contrast: [], review: false,
+    mix: range('A', 'I'), reads: 6,
     anchorWords: ['JOKE', 'LAKE', 'JELLY', 'LUCK'],
     phrases: {
       easy: [
@@ -156,7 +166,8 @@ export const COURSE: Lesson[] = [
     },
   },
   {
-    id: 11, section: 'hands', title: 'review: A–L', targets: range('A', 'L'), contrast: [], review: true,
+    id: 11, section: 'hands and faces', title: 'review: A–L', targets: range('A', 'L'), contrast: [], review: true,
+    mix: [], reads: 8,
     anchorWords: ['BAKED', 'FACE', 'CHILD', 'JIGSAW'],
     phrases: {
       easy: [],
@@ -169,6 +180,7 @@ export const COURSE: Lesson[] = [
   },
   {
     id: 12, section: 'symbols', title: 'danger', targets: ['M', 'N'], contrast: [], review: false,
+    mix: ['O'], reads: 5,
     anchorWords: ['MOON', 'MAN', 'NAME', 'MOM'],
     phrases: {
       easy: [
@@ -183,6 +195,7 @@ export const COURSE: Lesson[] = [
   },
   {
     id: 13, section: 'symbols', title: 'pennant and plane', targets: ['P', 'Q'], contrast: [], review: false,
+    mix: range('M', 'O'), reads: 5,
     anchorWords: ['QUIZ', 'PUPPY', 'QUEEN', 'POP'],
     phrases: {
       easy: [
@@ -197,6 +210,7 @@ export const COURSE: Lesson[] = [
   },
   {
     id: 14, section: 'symbols', title: 'weather', targets: ['R', 'S', 'T'], contrast: [], review: false,
+    mix: [...range('M', 'Q'), 'U'], reads: 6,
     anchorWords: ['TRUST', 'STREETS', 'STAR', 'REST'],
     phrases: {
       easy: [
@@ -212,6 +226,7 @@ export const COURSE: Lesson[] = [
   {
     id: 15, section: 'symbols', title: 'crosses and stars', targets: ['V', 'W', 'X', 'Z'], contrast: ['U', 'Y'],
     review: false,
+    mix: [...range('M', 'U'), 'Y'], reads: 7,
     anchorWords: ['WAX', 'VIEW', 'ZIGZAG', 'FOX'],
     phrases: {
       easy: [
@@ -226,6 +241,7 @@ export const COURSE: Lesson[] = [
   },
   {
     id: 16, section: 'symbols', title: 'review: M–Z', targets: range('M', 'Z'), contrast: [], review: true,
+    mix: [], reads: 8,
     anchorWords: ['STORM', 'WINTER', 'QUEST', 'ZONE'],
     phrases: {
       easy: [],
@@ -238,6 +254,7 @@ export const COURSE: Lesson[] = [
   },
   {
     id: 17, section: 'final', title: 'everything', targets: [...LETTERS], contrast: [], review: true,
+    mix: [], reads: 10,
     anchorWords: ['QUICK', 'JUMP', 'LAZY', 'BROWN', 'FOX'],
     phrases: {
       easy: [],
@@ -273,7 +290,7 @@ export function lessonFromParam(param: string | undefined): Lesson | undefined {
 
 /** A drill only helps when there's more than one glyph to tell apart. */
 export function hasDrill(lesson: Lesson): boolean {
-  return lesson.targets.length > 1 || priorLetters(lesson.id).length > 0
+  return lesson.targets.length > 1 || lesson.mix.length > 0
 }
 
 /** The first non-review lesson that teaches each letter. */
@@ -283,9 +300,9 @@ function introducedIn(letter: Letter): number {
 
 const newestFirst = (a: Letter, b: Letter) => introducedIn(b) - introducedIn(a) || a.localeCompare(b)
 
-/** Letters learned before this lesson (excluding its own targets), most recently learned first. */
-export function priorByRecency(id: number): Letter[] {
-  return priorLetters(id).sort(newestFirst)
+/** The earlier glyphs this lesson mixes in, most recently learned first. */
+export function mixByRecency(lesson: Lesson): Letter[] {
+  return [...lesson.mix].sort(newestFirst)
 }
 
 /** Review lessons drill their targets newest-learned first; other lessons keep their order. */
@@ -293,21 +310,28 @@ export function targetsByRecency(lesson: Lesson): Letter[] {
   return lesson.review ? [...lesson.targets].sort(newestFirst) : lesson.targets
 }
 
+const PROMPTS_PER_NEW = 3
+const PROMPTS_PER_REVIEW = 2
+const MAX_DRILL = 39
+
+/** 3 prompts per new glyph plus 1 per earlier glyph; reviews get 2 per glyph, up to 39. */
+export function drillLength(lesson: Lesson): number {
+  return lesson.review
+    ? Math.min(PROMPTS_PER_REVIEW * lesson.targets.length, MAX_DRILL)
+    : PROMPTS_PER_NEW * lesson.targets.length + lesson.mix.length
+}
+
 export function drillPlan(lesson: Lesson): DrillPlan {
   return {
     targets: targetsByRecency(lesson),
-    prior: lesson.review ? [] : priorByRecency(lesson.id),
+    prior: lesson.review ? [] : mixByRecency(lesson),
     contrast: lesson.contrast,
     review: lesson.review,
+    length: drillLength(lesson),
   }
 }
 
-/** This lesson's targets followed by every earlier letter, newest first. */
+/** This lesson's targets followed by the glyphs it mixes in, newest first. */
 export function glyphsInPlay(lesson: Lesson): Letter[] {
-  return [...lesson.targets, ...priorByRecency(lesson.id)]
-}
-
-/** Phrases to read: grows with the number of glyphs in play (1 for lesson 1, 6 for lesson 17). */
-export function readCount(lesson: Lesson): number {
-  return Math.ceil(Math.sqrt(glyphsInPlay(lesson).length))
+  return [...lesson.targets, ...mixByRecency(lesson)]
 }

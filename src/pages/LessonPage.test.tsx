@@ -33,12 +33,13 @@ test('a wrong drill answer shows the correct letter', async () => {
 test('a wrong drill answer stays on the glyph until the right letter is typed', async () => {
   renderAt('/learn/2')
   await userEvent.keyboard('{Enter}')
+  expect(screen.getByText('4 left')).toBeInTheDocument()
   const letter = document.querySelector('.drill-glyph')!.getAttribute('data-letter')!
   await userEvent.keyboard('zq')
-  expect(screen.getByText(/^1 \/ 17$/)).toBeInTheDocument()
+  expect(screen.getByText('5 left')).toBeInTheDocument()
   expect(document.querySelector('.drill-glyph')!.getAttribute('data-letter')).toBe(letter)
   await userEvent.keyboard(letter.toLowerCase())
-  expect(screen.getByText(/^2 \/ 17$/)).toBeInTheDocument()
+  expect(screen.getByText('4 left')).toBeInTheDocument()
   expect(screen.queryByText(/it's [AE]/)).not.toBeInTheDocument()
 })
 
@@ -76,35 +77,38 @@ test('lesson 2 still has a drill', async () => {
   expect(screen.getByLabelText('type the letter')).toBeInTheDocument()
 })
 
-test('lesson 1 reads a single easy phrase', async () => {
+test('lesson 1 reads an easy phrase, then a hard one', async () => {
   renderAt('/learn/1')
   await userEvent.keyboard('{Enter}')
   const seen = await readAll()
-  expect(seen).toHaveLength(1)
+  expect(seen).toHaveLength(2)
   expect(getLesson(1)!.phrases.easy).toContain(seen[0])
+  expect(getLesson(1)!.phrases.hard).toContain(seen[1])
 })
 
-test('lesson 4 reads two phrases: O only, then with earlier glyphs', async () => {
+test('lesson 4 reads three phrases: O only first, every vowel so far by the last', async () => {
   renderAt('/learn/4')
   await userEvent.click(screen.getByRole('button', { name: 'read' }))
   const glyphsShown = () =>
     new Set([...document.querySelectorAll('[data-testid="typing-area"] [data-letter]')].map((el) => el.getAttribute('data-letter')))
-  const first = screen.getByTestId('typing-area').dataset.text!
-  expect(getLesson(4)!.phrases.easy).toContain(first)
-  expect(glyphsShown()).toEqual(new Set(['O']))
-  await userEvent.keyboard(first.toLowerCase())
-  const second = screen.getByTestId('typing-area').dataset.text!
-  expect(getLesson(4)!.phrases.hard).toContain(second)
-  expect(glyphsShown()).toEqual(new Set([...second].filter((c) => 'AEIO'.includes(c))))
-  await userEvent.keyboard(second.toLowerCase())
+  const texts: string[] = []
+  for (let i = 0; i < 3; i++) {
+    const text = screen.getByTestId('typing-area').dataset.text!
+    if (i === 0) expect(glyphsShown()).toEqual(new Set(['O']))
+    if (i === 2) expect(glyphsShown()).toEqual(new Set([...text].filter((c) => 'AEIO'.includes(c))))
+    texts.push(text)
+    await userEvent.keyboard(text.toLowerCase())
+  }
+  expect(getLesson(4)!.phrases.easy).toContain(texts[0])
+  expect(getLesson(4)!.phrases.hard).toContain(texts[2])
   expect(screen.getByText('lesson complete')).toBeInTheDocument()
 })
 
-test('review lesson 7 reads three hard phrases', async () => {
+test('review lesson 7 reads six hard phrases', async () => {
   renderAt('/learn/7')
   await userEvent.click(screen.getByRole('button', { name: 'read' }))
   const seen = await readAll()
-  expect(seen).toHaveLength(3)
+  expect(seen).toHaveLength(6)
   for (const p of seen) expect(getLesson(7)!.phrases.hard).toContain(p)
 })
 
@@ -137,11 +141,10 @@ test('done is disabled until reading is finished', async () => {
 test('clicking drill while drilling starts a fresh drill', async () => {
   renderAt('/learn/2')
   await userEvent.keyboard('{Enter}')
-  const first = screen.getByText(/^\d+ \/ \d+$/).textContent
   await userEvent.keyboard('e')
-  await userEvent.keyboard('a')
+  expect(screen.getByText('3 left')).toBeInTheDocument()
   await userEvent.click(screen.getByRole('button', { name: 'drill' }))
-  expect(screen.getByText(/^\d+ \/ \d+$/).textContent).toBe(first)
+  expect(screen.getByText('4 left')).toBeInTheDocument()
 })
 
 test('enter after clicking a step continues instead of re-clicking it', async () => {
@@ -178,7 +181,7 @@ test('the drill ends with a results screen', async () => {
   renderAt('/learn/2')
   await userEvent.keyboard('{Enter}')
   await finishDrill()
-  expect(screen.getByText('16 of 16 right · 100%')).toBeInTheDocument()
+  expect(screen.getByText('4 of 4 right · 100%')).toBeInTheDocument()
   await userEvent.keyboard('{Enter}')
   expect(screen.getByTestId('typing-area')).toBeInTheDocument()
 })
@@ -188,7 +191,7 @@ test('drill again from the results screen starts a fresh drill', async () => {
   await userEvent.keyboard('{Enter}')
   await finishDrill()
   await userEvent.click(screen.getByRole('button', { name: /drill again/ }))
-  expect(screen.getByText(/^1 \/ \d+$/)).toBeInTheDocument()
+  expect(screen.getByText('4 left')).toBeInTheDocument()
 })
 
 test('the done step is a recap without percentages', async () => {
@@ -216,7 +219,7 @@ test('misses from a drill you redo still show in the recap', async () => {
   renderAt('/learn/2')
   await userEvent.keyboard('{Enter}')
   await finishDrill(true)
-  expect(screen.getByText(/^\d+ of 17 right/)).toBeInTheDocument()
+  expect(screen.getByText(/^\d+ of 5 right/)).toBeInTheDocument()
   await userEvent.click(screen.getByRole('button', { name: /drill again/ }))
   await finishDrill()
   await userEvent.keyboard('{Enter}')

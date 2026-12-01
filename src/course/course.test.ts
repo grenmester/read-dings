@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 import { LETTERS, isLetter } from '../glyphs/glyphs'
-import { COURSE, getLesson, glyphsInPlay, priorByRecency, priorLetters, readCount, targetsByRecency } from './course'
+import { COURSE, drillLength, getLesson, glyphsInPlay, mixByRecency, priorLetters, targetsByRecency } from './course'
 import { TRICKS } from './tricks'
 
 test('17 lessons with ids 1..17 and every letter taught', () => {
@@ -66,11 +66,42 @@ test('getLesson', () => {
   expect(getLesson(18)).toBeUndefined()
 })
 
-test('priorByRecency lists earlier letters newest first', () => {
-  const prior = priorByRecency(9)
-  expect(prior.slice(0, 3)).toEqual(['B', 'C', 'D'])
-  expect(prior[prior.length - 1]).toBe('A')
-  expect(prior).not.toContain('F')
+test('mixByRecency lists the mixed-in glyphs newest first', () => {
+  expect(mixByRecency(getLesson(9)!)).toEqual(['B', 'C', 'D', 'E', 'A'])
+})
+
+test.each(COURSE.map((l) => l.id))('lesson %i mixes in only glyphs learned earlier, from its own section', (id) => {
+  const lesson = getLesson(id)!
+  const prior = new Set(priorLetters(id))
+  for (const l of lesson.mix) expect(prior.has(l), l).toBe(true)
+  if (lesson.review) expect(lesson.mix).toEqual([])
+})
+
+test('sections keep their glyphs to themselves', () => {
+  expect(getLesson(8)!.mix).toEqual(['A'])
+  expect(getLesson(9)!.mix).toEqual(['A', 'B', 'C', 'D', 'E'])
+  expect(getLesson(12)!.mix).toEqual(['O'])
+  expect(getLesson(13)!.mix).toEqual(['M', 'N', 'O'])
+  expect(getLesson(14)!.mix).toEqual(['M', 'N', 'O', 'P', 'Q', 'U'])
+  for (const id of [8, 9, 10]) expect(getLesson(id)!.mix.some((l) => 'OUY'.includes(l))).toBe(false)
+  for (const id of [12, 13, 14]) expect(getLesson(id)!.mix).not.toContain('Y')
+})
+
+test.each(COURSE.map((l) => l.id))('lesson %i has enough phrases for its reading', (id) => {
+  const { reads, review, phrases } = getLesson(id)!
+  const easy = review ? 0 : Math.ceil(reads / 2)
+  expect(phrases.easy.length).toBeGreaterThanOrEqual(easy)
+  expect(phrases.hard.length).toBeGreaterThanOrEqual(reads - easy)
+})
+
+test('drill length: 3 per new glyph plus 1 per earlier glyph; reviews 2 per glyph up to 39', () => {
+  const len = (id: number) => drillLength(getLesson(id)!)
+  expect(len(2)).toBe(4)
+  expect(len(8)).toBe(10)
+  expect(len(15)).toBe(22)
+  expect(len(7)).toBe(12)
+  expect(len(16)).toBe(28)
+  expect(len(17)).toBe(39)
 })
 
 test('targetsByRecency orders review targets newest first', () => {
@@ -78,9 +109,6 @@ test('targetsByRecency orders review targets newest first', () => {
   expect(targetsByRecency(getLesson(9)!)).toEqual(['F', 'G', 'H'])
 })
 
-test('readCount grows with the glyphs in play', () => {
-  expect(readCount(getLesson(1)!)).toBe(1)
-  expect(readCount(getLesson(2)!)).toBe(2)
-  expect(readCount(getLesson(17)!)).toBe(6)
+test('glyphsInPlay is the targets then the mix, newest first', () => {
   expect(glyphsInPlay(getLesson(4)!)).toEqual(['O', 'I', 'E', 'A'])
 })

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import TypingArea from '../../components/TypingArea'
-import { priorByRecency, readCount } from '../../course/course'
+import { mixByRecency } from '../../course/course'
 import type { Lesson } from '../../course/types'
 import { rampGlyphs } from '../../lib/dings'
 import { shuffle } from '../../lib/rng'
@@ -13,7 +13,7 @@ interface Props {
 
 /** Easy phrases first (context helps), then hard ones (you must know the glyph). */
 function pickPhrases(lesson: Lesson): string[] {
-  const count = readCount(lesson)
+  const count = lesson.reads
   const easyCount = lesson.review ? 0 : Math.ceil(count / 2)
   return [
     ...shuffle(lesson.phrases.easy, Math.random).slice(0, easyCount),
@@ -25,7 +25,7 @@ export default function ReadStep({ lesson, onDone }: Props) {
   const [phrases] = useState(() => pickPhrases(lesson))
   const [index, setIndex] = useState(0)
   const [tally, setTally] = useState<GlyphTally>({})
-  const prior = priorByRecency(lesson.id)
+  const prior = mixByRecency(lesson)
   // Earlier glyphs join phrase by phrase: the first shows only this lesson's, the last shows them all.
   const glyphs = rampGlyphs(lesson.targets, prior, phrases.length > 1 ? index / (phrases.length - 1) : 0)
 
