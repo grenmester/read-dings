@@ -1033,9 +1033,10 @@ button {
   overflow-x: auto;
 }
 
-/* A checkerboard shows where the image will be see-through. */
+/* A mid-grey checkerboard shows where the image is see-through; dark and light ink both read on it. */
 .convert-preview.transparent {
-  background-image: repeating-conic-gradient(rgba(128, 128, 128, 0.18) 0 25%, transparent 0 50%) !important;
+  background-color: #a3a3a3 !important;
+  background-image: repeating-conic-gradient(#8f8f8f 0 25%, transparent 0 50%) !important;
   background-size: 16px 16px !important;
 }
 

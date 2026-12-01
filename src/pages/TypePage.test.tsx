@@ -84,3 +84,9 @@ test('live wpm is off by default and can be turned on', async () => {
   await userEvent.keyboard(words()[0][0].toLowerCase())
   expect(screen.getByTestId('live-stats')).toHaveTextContent(/wpm/)
 })
+
+test('opening settings keeps the typing area focused', async () => {
+  renderAt('/type')
+  await openSettings()
+  expect(screen.getByLabelText('type the text')).toHaveFocus()
+})

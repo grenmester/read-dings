@@ -66,7 +66,7 @@ export default function TypePage() {
     <div className="mode">
       <BeginnerNote />
       <h1 className="mode-title">type</h1>
-      <SettingsPanel summary={`${letterSet.set === 'all' ? 'all A–Z' : letterSet.set} · ${length} words`}>
+      <SettingsPanel onToggle={refocus} summary={`${letterSet.set === 'all' ? 'all A–Z' : letterSet.set} · ${length} words`}>
         <SettingRow label="letters">
           <LetterSetToggle
             value={letterSet.set}
