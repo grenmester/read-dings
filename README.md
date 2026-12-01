@@ -93,6 +93,10 @@ Every mode is open from the start. Non-lesson modes point beginners to the lesso
 - [x] Convert background: site theme or transparent
 - [x] Timed type tests, challenge links and shareable result cards
 
+### Launch basics
+
+- [x] SEO: link preview image, per-page titles and canonical links, sitemap, robots.txt, app icons and manifest
+
 ### Phase 3: lowercase and depth
 
 - [ ] Lowercase glyph set and lessons (zodiac signs, shapes)
