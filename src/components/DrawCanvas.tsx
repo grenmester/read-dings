@@ -18,8 +18,10 @@ export default function DrawCanvas() {
     ctx.lineCap = 'round'
     ctx.lineJoin = 'round'
     ctx.lineWidth = Math.max(4, width / 40)
-    ctx.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue('--fg').trim() || '#888'
   }, [])
+
+  // Read the ink per stroke so a theme change mid-drawing is picked up.
+  const ink = () => getComputedStyle(document.documentElement).getPropertyValue('--fg').trim() || '#888'
 
   const point = (e: PointerEvent<HTMLCanvasElement>) => {
     const rect = e.currentTarget.getBoundingClientRect()
@@ -27,11 +29,14 @@ export default function DrawCanvas() {
   }
 
   const onDown = (e: PointerEvent<HTMLCanvasElement>) => {
+    // Only the main button (or a touch or pen) draws; right-click is for the browser.
+    if (e.button !== 0) return
     e.currentTarget.setPointerCapture?.(e.pointerId)
     last.current = point(e)
     // A tap with no movement still leaves a dot.
     const ctx = e.currentTarget.getContext('2d')
     if (!ctx) return
+    ctx.strokeStyle = ink()
     ctx.beginPath()
     ctx.moveTo(last.current.x, last.current.y)
     ctx.lineTo(last.current.x + 0.01, last.current.y)
