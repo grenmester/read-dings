@@ -100,3 +100,18 @@ test('the nav collapses behind a menu button that closes after picking a page', 
   await userEvent.click(screen.getByRole('link', { name: 'draw' }))
   expect(nav).not.toHaveClass('open')
 })
+
+test('the phone menu closes on escape, outside taps and the brand link', async () => {
+  renderAt('/type')
+  const menu = screen.getByRole('button', { name: 'menu' })
+  const nav = screen.getByRole('navigation', { name: 'site' })
+  await userEvent.click(menu)
+  await userEvent.keyboard('{Escape}')
+  expect(nav).not.toHaveClass('open')
+  await userEvent.click(menu)
+  await userEvent.click(document.querySelector('.site-footer')!)
+  expect(nav).not.toHaveClass('open')
+  await userEvent.click(menu)
+  await userEvent.click(screen.getByRole('link', { name: 'read-dings' }))
+  expect(nav).not.toHaveClass('open')
+})

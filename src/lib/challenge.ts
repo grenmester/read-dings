@@ -46,9 +46,13 @@ function decodeLetters(code: string): Letter[] | null {
   return LETTERS.filter((_, i) => Math.floor(mask / 2 ** i) % 2 === 1)
 }
 
+/** Scores above this are capped, so every link decodes. */
+const MAX_WPM = 400
+
 /** e.g. "t30.4h2.21i3v9.42.97": mode and amount, letters, seed, wpm, accuracy. */
 export function encodeChallenge(c: Challenge): string {
-  return [`${c.mode === 'time' ? 't' : 'w'}${c.amount}`, encodeLetters(c.letters), c.seed.toString(36), c.wpm, c.accuracy].join('.')
+  const wpm = Math.min(Math.max(0, Math.round(c.wpm)), MAX_WPM)
+  return [`${c.mode === 'time' ? 't' : 'w'}${c.amount}`, encodeLetters(c.letters), c.seed.toString(36), wpm, c.accuracy].join('.')
 }
 
 const wholeNumber = (s: string, max: number) => (/^\d+$/.test(s) && Number(s) <= max ? Number(s) : null)
@@ -63,7 +67,7 @@ export function decodeChallenge(code: string): Challenge | null {
   const allowed: readonly number[] = mode === 'time' ? SECONDS : WORD_COUNTS
   const letters = decodeLetters(letterCode)
   const seed = /^[0-9a-z]+$/.test(seedCode) ? parseInt(seedCode, 36) : NaN
-  const wpm = wholeNumber(wpmText, 400)
+  const wpm = wholeNumber(wpmText, MAX_WPM)
   const accuracy = wholeNumber(accText, 100)
   if (!mode || amount === null || !allowed.includes(amount) || !letters) return null
   if (!(seed >= 0 && seed < 2 ** 32) || wpm === null || accuracy === null) return null

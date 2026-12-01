@@ -41,20 +41,39 @@ export default function TypingTest({ text, segments, onRestart, revealTyped, sho
   const showStats = !!(showTimer || showWpm || limitMs)
   const running = startedAt !== null && !result
 
+  const done = useRef(false)
   const finish = (value: string, ms: number) => {
+    // Only the first ending counts (time running out and the last word can land together).
+    if (done.current) return
+    done.current = true
     const correct = charStates(text, value).filter((s) => s === 'correct').length
     setResult({ wpm: wpm(correct, ms), accuracy: accuracy(text, value) })
   }
-
+  const finishRef = useRef(finish)
   useEffect(() => {
-    if (!running || !(showStats || limitMs)) return
+    finishRef.current = finish
+  })
+  /** Ends a timed test once its time is up; true if it did. */
+  const timeUp = (at: number) => {
+    if (!limitMs || at - started.current < limitMs) return false
+    finishRef.current(typedRef.current, limitMs)
+    return true
+  }
+  const timeUpRef = useRef(timeUp)
+  useEffect(() => {
+    timeUpRef.current = timeUp
+  })
+
+  // One steady clock for the whole run: keystrokes must not restart it, or it never ticks.
+  useEffect(() => {
+    if (!running) return
     const t = setInterval(() => {
       const at = Date.now()
       setNow(at)
-      if (limitMs && at - started.current >= limitMs) finish(typedRef.current, limitMs)
+      timeUpRef.current(at)
     }, TICK_MS)
     return () => clearInterval(t)
-  })
+  }, [running])
 
   useKey('Tab', (e) => {
     // Only hijack Tab while typing or on the results, so keyboard navigation still works elsewhere.
@@ -105,13 +124,17 @@ export default function TypingTest({ text, segments, onRestart, revealTyped, sho
         targets={new Set()}
         segments={segments}
         revealTyped={revealTyped}
-        onComplete={(value) => finish(value, Date.now() - started.current)}
+        onComplete={(value) => {
+          if (!timeUp(Date.now())) finish(value, Date.now() - started.current)
+        }}
         onFirstKey={() => {
           started.current = Date.now()
           setStartedAt(started.current)
           setNow(started.current)
         }}
         onType={(value) => {
+          // Keys after the deadline don't count, even if the clock hasn't ticked yet.
+          if (timeUp(Date.now())) return
           typedRef.current = value
           setTyped(value)
         }}

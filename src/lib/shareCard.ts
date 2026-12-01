@@ -36,6 +36,8 @@ const FONT = '"JetBrains Mono", ui-monospace, monospace'
  * opening words as they looked (glyphs for letters in the set), and the site address.
  */
 export async function renderShareCard({ config, text, wpm, accuracy, learned, colors }: CardInput): Promise<Blob> {
+  // Canvas text needs the web font loaded, or it falls back to the system font.
+  await document.fonts?.ready
   const canvas = document.createElement('canvas')
   canvas.width = W
   canvas.height = H

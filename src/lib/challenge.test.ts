@@ -39,3 +39,7 @@ test('words only use letters from the set where possible', () => {
 test('challenge links point at the type page', () => {
   expect(challengeUrl(sample)).toBe(`https://read-dings.vercel.app/type?c=${encodeChallenge(sample)}`)
 })
+
+test('an out-of-range score is capped so the link still opens', () => {
+  expect(decodeChallenge(encodeChallenge({ ...sample, wpm: 612 }))?.wpm).toBe(400)
+})

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router'
 import ThemeMenu from './ThemeMenu'
 
@@ -20,12 +20,42 @@ export default function Layout() {
   // Phones show the nav behind a menu button.
   const [menuOpen, setMenuOpen] = useState(false)
   const close = () => setMenuOpen(false)
+  const header = useRef<HTMLElement>(null)
+
+  // Close the phone menu on Escape or a tap anywhere outside the header.
+  useEffect(() => {
+    if (!menuOpen) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      // Keep page shortcuts (Escape leaves a lesson) from also firing.
+      e.stopImmediatePropagation()
+      setMenuOpen(false)
+    }
+    const onPointer = (e: PointerEvent) => {
+      if (!header.current?.contains(e.target as Node)) setMenuOpen(false)
+    }
+    window.addEventListener('keydown', onKey, true)
+    document.addEventListener('pointerdown', onPointer)
+    return () => {
+      window.removeEventListener('keydown', onKey, true)
+      document.removeEventListener('pointerdown', onPointer)
+    }
+  }, [menuOpen])
+
+  // Any navigation (links, back and forward) closes it too.
+  const [lastPath, setLastPath] = useState(pathname)
+  if (lastPath !== pathname) {
+    setLastPath(pathname)
+    setMenuOpen(false)
+  }
   // "learn" covers the home page and every lesson.
   const learnActive = pathname === '/' || pathname.startsWith('/learn/')
   return (
     <>
-      <header className="site-header">
-        <Link to="/" className="brand">read-dings</Link>
+      <header className="site-header" ref={header}>
+        <Link to="/" className="brand" onClick={close}>
+          read-dings
+        </Link>
         <button
           type="button"
           className="menu-toggle"

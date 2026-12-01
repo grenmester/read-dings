@@ -180,3 +180,25 @@ test('results can save a result card of the test', async () => {
     expect.objectContaining({ text, accuracy: 100, config: expect.objectContaining({ seed: 99, amount: 10 }) }),
   )
 })
+
+test('the result card is ready before share is tapped, and the link goes in its own field', async () => {
+  const share = vi.fn(async () => {})
+  Object.defineProperty(navigator, 'share', { value: share, configurable: true })
+  Object.defineProperty(navigator, 'canShare', { value: () => true, configurable: true })
+  vi.mocked(renderShareCard).mockClear()
+  try {
+    renderAt(`/type?c=${encodeChallenge(challenge)}`)
+    screen.getByLabelText('type the text').focus()
+    await userEvent.keyboard(testWords(challenge).join(' ').toLowerCase())
+    // Drawn as soon as the results show, so share() can open the sheet straight away.
+    expect(renderShareCard).toHaveBeenCalledTimes(1)
+    await userEvent.click(screen.getByRole('button', { name: 'share' }))
+    const data = (share.mock.calls[0] as unknown as [ShareData])[0]
+    expect(data.files).toHaveLength(1)
+    expect(data.url).toMatch(/^https:\/\/read-dings\.vercel\.app\/type\?c=/)
+    expect(data.text).not.toContain('https://')
+  } finally {
+    delete (navigator as { share?: unknown }).share
+    delete (navigator as { canShare?: unknown }).canShare
+  }
+})

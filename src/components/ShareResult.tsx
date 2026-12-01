@@ -25,15 +25,22 @@ export default function ShareResult({ config, text, result, against }: Props) {
   const [status, setStatus] = useState('')
   const accuracy = Math.round(result.accuracy * 100)
   const url = challengeUrl({ ...config, wpm: result.wpm, accuracy })
-  const message = `I read dings at ${result.wpm} wpm with ${accuracy}% accuracy (${testLabel(config)}). Can you beat it? ${url}`
-  const card = () =>
-    renderShareCard({ config, text, wpm: result.wpm, accuracy, learned: learnedLetters().length, colors: themeColors() })
+  const pitch = `I read dings at ${result.wpm} wpm with ${accuracy}% accuracy (${testLabel(config)}). Can you beat it?`
+  const message = `${pitch} ${url}`
+  // Draw the card as soon as the results show: share() must reach navigator.share quickly,
+  // or Safari drops the tap's permission to open the share sheet.
+  const [card] = useState(() => {
+    const drawing = renderShareCard({ config, text, wpm: result.wpm, accuracy, learned: learnedLetters().length, colors: themeColors() })
+    drawing.catch(() => {})
+    return drawing
+  })
 
   const share = async () => {
     try {
-      const file = new File([await card()], 'read-dings.png', { type: 'image/png' })
+      const file = new File([await card], 'read-dings.png', { type: 'image/png' })
       const withImage = navigator.canShare?.({ files: [file] })
-      await navigator.share(withImage ? { files: [file], text: message } : { text: message })
+      // Some apps drop the text when files are attached, so the link also goes in `url`.
+      await navigator.share(withImage ? { files: [file], text: pitch, url } : { text: pitch, url })
     } catch (e) {
       // Closing the share sheet isn't an error worth showing.
       if ((e as Error).name !== 'AbortError') setStatus("couldn't share; try copy link")
@@ -51,7 +58,7 @@ export default function ShareResult({ config, text, result, against }: Props) {
 
   const save = async () => {
     try {
-      const href = URL.createObjectURL(await card())
+      const href = URL.createObjectURL(await card)
       const a = document.createElement('a')
       a.href = href
       a.download = 'read-dings.png'
