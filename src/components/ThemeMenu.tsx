@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { applyTheme, getTheme, loadTheme, saveTheme, THEMES, type Theme } from '../lib/theme'
+import UiIcon from './UiIcon'
 
 /** Header theme controls: the icon flips light and dark; the name opens every theme, with swatches. */
 export default function ThemeMenu() {
@@ -42,7 +43,7 @@ export default function ThemeMenu() {
         aria-label="switch light and dark"
         onClick={() => choose(getTheme(theme).scheme === 'dark' ? 'light' : 'dark')}
       >
-        ◐
+        <UiIcon name="contrast" />
       </button>
       <button
         type="button"

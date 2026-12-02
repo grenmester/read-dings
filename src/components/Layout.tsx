@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router'
 import SocialLinks from './SocialLinks'
 import ThemeMenu from './ThemeMenu'
+import UiIcon from './UiIcon'
 
 const NAV = [
   ['/learn', 'learn'],
@@ -62,7 +63,7 @@ export default function Layout() {
           aria-expanded={menuOpen}
           onClick={() => setMenuOpen(!menuOpen)}
         >
-          {menuOpen ? '×' : '☰'}
+          <UiIcon name={menuOpen ? 'close' : 'menu'} />
         </button>
         <nav className={menuOpen ? 'site-nav open' : 'site-nav'} aria-label="site">
           {NAV.map(([to, label]) =>

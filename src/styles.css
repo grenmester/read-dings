@@ -140,14 +140,35 @@ button {
   gap: 6px;
 }
 
-.theme-toggle {
+.theme-toggle,
+.theme-name,
+.menu-toggle {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  line-height: 1;
+}
+
+.theme-toggle,
+.menu-toggle {
+  justify-content: center;
+  width: 32px;
   color: var(--muted);
-  font-size: 1.1rem;
+}
+
+.theme-toggle:hover {
+  color: var(--accent);
+}
+
+/* The text's visible middle sits about 1px above its box's middle (measured from 6x screenshots),
+   so the 22px icons are nudged up to match. Their bottom edge then meets the hover underline. */
+.site-header .ui-icon {
+  transform: translateY(-1px);
 }
 
 .theme-name {
   color: var(--muted);
-  font-size: 0.75rem;
+  font-size: 0.8rem;
 }
 
 .theme-name:hover,
@@ -161,9 +182,6 @@ button {
 
 .menu-toggle {
   display: none;
-  color: var(--muted);
-  font-size: 1.2rem;
-  line-height: 1;
 }
 
 .menu-toggle:hover {
@@ -176,7 +194,7 @@ button {
   }
 
   .menu-toggle {
-    display: inline-block;
+    display: inline-flex;
     order: 3;
   }
 
