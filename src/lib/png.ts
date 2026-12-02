@@ -27,12 +27,21 @@ export function glyphImage(letter: Letter, color: string, scale: number): Promis
   })
 }
 
+/** The image's size in pixels for these lines at this scale. */
+export function imageSize(lines: string[], scale: number): { width: number; height: number } {
+  const cols = Math.max(1, ...lines.map((l) => [...l].length))
+  return {
+    width: (cols * CELL + PAD * 2) * scale,
+    height: (Math.max(1, lines.length) * LINE + PAD * 2 - (LINE - CELL)) * scale,
+  }
+}
+
 /** Draws laid-out lines as an image: letters as glyphs, everything else as text. */
 export async function renderPng(lines: string[], { bg, fg, scale }: PngOptions): Promise<Blob> {
-  const cols = Math.max(1, ...lines.map((l) => [...l].length))
   const canvas = document.createElement('canvas')
-  canvas.width = (cols * CELL + PAD * 2) * scale
-  canvas.height = (Math.max(1, lines.length) * LINE + PAD * 2 - (LINE - CELL)) * scale
+  const size = imageSize(lines, scale)
+  canvas.width = size.width
+  canvas.height = size.height
   const ctx = canvas.getContext('2d')
   if (!ctx) throw new Error('canvas unavailable')
   ctx.scale(scale, scale)

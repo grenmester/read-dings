@@ -3,7 +3,8 @@ import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import { renderAt } from '../test/render'
 
-vi.mock('../lib/png', () => ({
+vi.mock('../lib/png', async (original) => ({
+  ...(await original<typeof import('../lib/png')>()),
   renderPng: vi.fn(async () => new Blob(['png'], { type: 'image/png' })),
 }))
 const { renderPng } = await import('../lib/png')
@@ -102,4 +103,18 @@ test('the preview uses the chosen colors', async () => {
   await openSettings()
   await userEvent.click(screen.getByRole('button', { name: 'light' }))
   expect(screen.getByTestId('convert-preview')).toHaveStyle({ color: '#ffffff' })
+})
+
+test('size changes the preview and shows the image size in pixels', async () => {
+  renderAt('/convert')
+  await userEvent.type(screen.getByLabelText('your message'), 'hi')
+  const preview = screen.getByTestId('convert-preview')
+  expect(screen.getByText(/^image: \d+ × \d+ px$/)).toBeInTheDocument()
+  const before = screen.getByText(/^image: /).textContent
+  const scale = () => preview.style.getPropertyValue('--preview-scale')
+  const medium = scale()
+  await openSettings()
+  await userEvent.click(screen.getByRole('button', { name: 'large' }))
+  expect(Number(scale())).toBeGreaterThan(Number(medium))
+  expect(screen.getByText(/^image: /).textContent).not.toBe(before)
 })

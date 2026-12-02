@@ -1144,7 +1144,7 @@ button {
 }
 
 .convert-preview {
-  font-size: clamp(1.2rem, 4vw, 1.6rem);
+  font-size: calc(clamp(1.2rem, 4vw, 1.6rem) * var(--preview-scale, 1));
   min-height: 2em;
   display: flex;
   flex-direction: column;
@@ -1568,6 +1568,12 @@ button:disabled {
   height: 18px;
   background: var(--muted);
   opacity: 0.5;
+}
+
+.image-size {
+  margin: -12px 0 0;
+  color: var(--muted);
+  font-size: 0.75rem;
 }
 
 /* type: show the test a few lines at a time */

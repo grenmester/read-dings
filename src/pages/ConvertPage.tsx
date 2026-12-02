@@ -1,11 +1,11 @@
-import { useState, type MouseEvent } from 'react'
+import { useState, type CSSProperties, type MouseEvent } from 'react'
 import BeginnerNote from '../components/BeginnerNote'
 import DingsText from '../components/DingsText'
 import SettingsPanel, { SettingRow } from '../components/SettingsPanel'
 import { LETTERS } from '../glyphs/glyphs'
 import { layoutLines } from '../lib/convert'
 import { toSegments } from '../lib/dings'
-import { renderPng, type PngOptions } from '../lib/png'
+import { imageSize, renderPng, type PngOptions } from '../lib/png'
 import { readJson, writeJson } from '../lib/storage'
 import { usePageTitle } from '../lib/usePageTitle'
 
@@ -16,6 +16,8 @@ const SETTINGS_KEY = 'read-dings:convert:settings'
 const BACKGROUNDS = ['site theme', 'transparent'] as const
 const INKS = ['auto', 'dark', 'light'] as const
 const SIZES = { small: 1, medium: 2, large: 4 } as const
+/** Preview text size per image size, so the setting visibly does something before you download. */
+const PREVIEW_SCALE = { small: 0.75, medium: 1, large: 1.4 } as const
 const WIDTHS = [8, 16, 24, 32] as const
 const DARK = '#111111'
 const LIGHT = '#ffffff'
@@ -157,7 +159,7 @@ export default function ConvertPage() {
         data-testid="convert-preview"
         role="img"
         aria-label={`preview: ${lines.join(' ')}`}
-        style={{ background: preview.bg, color: preview.fg }}
+        style={{ background: preview.bg, color: preview.fg, '--preview-scale': PREVIEW_SCALE[settings.size] } as CSSProperties}
       >
         {lines.map((line, i) => (
           <div key={i} className="convert-line">
@@ -165,6 +167,11 @@ export default function ConvertPage() {
           </div>
         ))}
       </div>
+      {!empty && (
+        <p className="image-size">
+          image: {imageSize(lines, SIZES[settings.size]).width} × {imageSize(lines, SIZES[settings.size]).height} px
+        </p>
+      )}
       <div className="done-actions">
         {canCopyImages() && (
           <button type="button" className="secondary-button" disabled={empty} onClick={copy}>
