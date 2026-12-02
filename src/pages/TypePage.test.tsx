@@ -160,46 +160,40 @@ test('results can copy a challenge link with the same words and the new score', 
   await userEvent.keyboard(testWords(challenge).join(' ').toLowerCase())
   await userEvent.click(screen.getByRole('button', { name: 'copy link' }))
   const text = (writeText.mock.calls[0] as unknown as [string])[0]
-  expect(text).toMatch(/^I read dings at \d+ wpm with 100% accuracy \(10 words · all A–Z\)\. Can you beat it\? /)
-  const url = text.split(' ').pop()!
+  expect(text).toMatch(/^I read dings at \d+ wpm with 100% accuracy \(10 words · all A–Z\)\. Can you beat it\?\nhttps:/)
+  const url = text.split('\n')[1]
   expect(url.startsWith(challengeUrl({ ...challenge, wpm: 0 }).split('?')[0])).toBe(true)
   expect(await screen.findByText('link copied')).toBeInTheDocument()
 })
 
-test('results can save a result card of the test', async () => {
-  URL.createObjectURL = vi.fn(() => 'blob:x')
-  URL.revokeObjectURL = vi.fn()
+test('results can copy a result card of the test as an image', async () => {
+  const write = vi.fn(async () => {})
+  vi.stubGlobal(
+    'ClipboardItem',
+    class {
+      items: Record<string, unknown>
+      constructor(items: Record<string, unknown>) {
+        this.items = items
+      }
+    },
+  )
+  Object.defineProperty(navigator, 'clipboard', { value: { write, writeText: vi.fn() }, configurable: true })
+  vi.mocked(renderShareCard).mockClear()
   renderAt(`/type?c=${encodeChallenge(challenge)}`)
   screen.getByLabelText('type the text').focus()
   const text = testWords(challenge).join(' ')
   await userEvent.keyboard(text.toLowerCase())
-  await userEvent.click(screen.getByRole('button', { name: 'save image' }))
+  expect(screen.queryByRole('button', { name: 'share' })).not.toBeInTheDocument()
+  expect(screen.queryByRole('button', { name: 'save image' })).not.toBeInTheDocument()
+  await userEvent.click(screen.getByRole('button', { name: 'copy image' }))
+  expect(write).toHaveBeenCalled()
   expect(renderShareCard).toHaveBeenCalledWith(
     expect.objectContaining({ text, accuracy: 100, config: expect.objectContaining({ seed: 99, amount: 10 }) }),
   )
+  expect(await screen.findByText('image copied')).toBeInTheDocument()
+  vi.unstubAllGlobals()
 })
 
-test('the result card is ready before share is tapped, and the link goes in its own field', async () => {
-  const share = vi.fn(async () => {})
-  Object.defineProperty(navigator, 'share', { value: share, configurable: true })
-  Object.defineProperty(navigator, 'canShare', { value: () => true, configurable: true })
-  vi.mocked(renderShareCard).mockClear()
-  try {
-    renderAt(`/type?c=${encodeChallenge(challenge)}`)
-    screen.getByLabelText('type the text').focus()
-    await userEvent.keyboard(testWords(challenge).join(' ').toLowerCase())
-    // Drawn as soon as the results show, so share() can open the sheet straight away.
-    expect(renderShareCard).toHaveBeenCalledTimes(1)
-    await userEvent.click(screen.getByRole('button', { name: 'share' }))
-    const data = (share.mock.calls[0] as unknown as [ShareData])[0]
-    expect(data.files).toHaveLength(1)
-    expect(data.url).toMatch(/^https:\/\/read-dings\.vercel\.app\/type\?c=/)
-    expect(data.text).not.toContain('https://')
-  } finally {
-    delete (navigator as { share?: unknown }).share
-    delete (navigator as { canShare?: unknown }).canShare
-  }
-})
 
 test('test length sits above the text; letters and display live under settings', async () => {
   renderAt('/type')

@@ -13,7 +13,8 @@ export function cardSample(text: string, max = 22): string {
 /** e.g. "30s · all A–Z" or "25 words · 12 letters". */
 export function testLabel({ mode, amount, letters }: TestConfig): string {
   const length = mode === 'time' ? `${amount}s` : `${amount} words`
-  return `${length} · ${letters.length === LETTERS.length ? 'all A–Z' : `${letters.length} letters`}`
+  const count = letters.length === 1 ? '1 letter' : `${letters.length} letters`
+  return `${length} · ${letters.length === LETTERS.length ? 'all A–Z' : count}`
 }
 
 export interface CardInput {
