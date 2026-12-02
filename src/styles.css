@@ -1526,3 +1526,22 @@ button:disabled {
   overflow: hidden;
 }
 
+/* type: test length picker above the text */
+
+.test-picker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 6px 16px;
+  border-radius: 8px;
+  background: var(--faint);
+}
+
+.test-picker-rule {
+  width: 1px;
+  height: 18px;
+  background: var(--muted);
+  opacity: 0.5;
+}
+

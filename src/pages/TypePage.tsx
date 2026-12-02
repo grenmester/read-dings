@@ -95,24 +95,23 @@ export default function TypePage() {
     { label: 'timer', on: timer, toggle: toggleTimer },
     { label: 'live wpm', on: liveWpm, toggle: toggleLiveWpm },
   ]
-  const choiceRow = <T extends string | number>(label: string, values: readonly T[], current: T, onPick: (v: T) => void) => (
-    <SettingRow label={label}>
-      <div className="letter-set" role="group" aria-label={label}>
-        {values.map((v) => (
-          <button
-            key={v}
-            type="button"
-            aria-pressed={current === v}
-            onClick={(e) => {
-              noBlur(e)
-              onPick(v)
-            }}
-          >
-            {v}
-          </button>
-        ))}
-      </div>
-    </SettingRow>
+  const choices = <T extends string | number>(label: string, values: readonly T[], current: T, onPick: (v: T) => void) => (
+    <div className="letter-set" role="group" aria-label={label}>
+      {values.map((v) => (
+        <button
+          key={v}
+          type="button"
+          aria-pressed={current === v}
+          onClick={(e) => {
+            noBlur(e)
+            onPick(v)
+            refocus()
+          }}
+        >
+          {v}
+        </button>
+      ))}
+    </div>
   )
 
   return (
@@ -126,13 +125,19 @@ export default function TypePage() {
           <Link to="/type">leave challenge</Link>
         </p>
       )}
-      <SettingsPanel onToggle={refocus} summary={challenge ? 'display' : testLabel(config)}>
+      {!challenge && (
+        // Like typings.gg: the test's length sits right above the text.
+        <div className="test-picker">
+          {choices('test', ['time', 'words'] as const, mode, pick(TEST_MODE_KEY, setMode))}
+          <span className="test-picker-rule" aria-hidden="true" />
+          {mode === 'time'
+            ? choices('seconds', SECONDS, seconds as (typeof SECONDS)[number], pick(SECONDS_KEY, setSeconds))
+            : choices('words', WORD_COUNTS, length as (typeof WORD_COUNTS)[number], pick(LENGTH_KEY, setLength))}
+        </div>
+      )}
+      <SettingsPanel onToggle={refocus}>
         {!challenge && (
           <>
-            {choiceRow('test', ['time', 'words'] as const, mode, pick(TEST_MODE_KEY, setMode))}
-            {mode === 'time'
-              ? choiceRow('seconds', SECONDS, seconds as (typeof SECONDS)[number], pick(SECONDS_KEY, setSeconds))
-              : choiceRow('words', WORD_COUNTS, length as (typeof WORD_COUNTS)[number], pick(LENGTH_KEY, setLength))}
             <SettingRow label="letters">
               <LetterSetToggle
                 value={letterSet.set}

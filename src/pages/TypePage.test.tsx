@@ -14,15 +14,15 @@ const { renderShareCard } = await import('../lib/shareCard')
 const words = () => screen.getByTestId('typing-area').dataset.text!.split(' ')
 const openSettings = () => userEvent.click(screen.getByRole('button', { name: /settings/ }))
 
-test('defaults to a 30 second test', () => {
+test('defaults to a 30 second test, and the settings button just says settings', async () => {
   renderAt('/type')
-  expect(screen.getByRole('button', { name: /settings/ })).toHaveTextContent('30s')
   expect(words()).toHaveLength(60)
+  expect(screen.getByRole('button', { name: /settings/ })).toHaveTextContent(/^⚙ settings ▾$/)
+  expect(screen.getByRole('button', { name: '30' })).toHaveAttribute('aria-pressed', 'true')
 })
 
 test('words mode picks a word count', async () => {
   renderAt('/type')
-  await openSettings()
   await userEvent.click(screen.getByRole('button', { name: 'words' }))
   expect(words()).toHaveLength(25)
   await userEvent.click(screen.getByRole('button', { name: '10' }))
@@ -33,7 +33,6 @@ test('words mode picks a word count', async () => {
 
 test('the length is remembered', async () => {
   const { unmount } = renderAt('/type')
-  await openSettings()
   await userEvent.click(screen.getByRole('button', { name: 'words' }))
   await userEvent.click(screen.getByRole('button', { name: '10' }))
   unmount()
@@ -62,7 +61,6 @@ test('reveal as you type turns typed glyphs back into letters', async () => {
 
 test('shows results when done and restarts with tab', async () => {
   renderAt('/type')
-  await openSettings()
   await userEvent.click(screen.getByRole('button', { name: 'words' }))
   await userEvent.click(screen.getByRole('button', { name: '10' }))
   const text = screen.getByTestId('typing-area').dataset.text!
@@ -202,3 +200,21 @@ test('the result card is ready before share is tapped, and the link goes in its 
     delete (navigator as { canShare?: unknown }).canShare
   }
 })
+
+test('test length sits above the text; letters and display live under settings', async () => {
+  renderAt('/type')
+  const quick = screen.getByRole('group', { name: 'test' })
+  expect(quick.closest('.settings')).toBeNull()
+  await userEvent.click(screen.getByRole('button', { name: 'words' }))
+  await userEvent.click(screen.getByRole('button', { name: '10' }))
+  expect(words()).toHaveLength(10)
+  expect(screen.queryByRole('group', { name: 'letters' })).not.toBeInTheDocument()
+  await openSettings()
+  expect(screen.getByRole('group', { name: 'letters' })).toBeInTheDocument()
+})
+
+test('a challenge hides the length picker, since the test is fixed', () => {
+  renderAt(`/type?c=${encodeChallenge(challenge)}`)
+  expect(screen.queryByRole('group', { name: 'test' })).not.toBeInTheDocument()
+})
+
