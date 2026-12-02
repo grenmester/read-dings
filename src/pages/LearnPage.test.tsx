@@ -4,30 +4,18 @@ import { expect, test } from 'vitest'
 import { renderAt } from '../test/render'
 
 test('fresh visitor sees start lesson 1 and all 17 lessons', () => {
-  renderAt('/')
+  renderAt('/learn')
   expect(screen.getByRole('link', { name: /start lesson 1/ })).toHaveAttribute('href', '/learn/1')
   expect(screen.getAllByRole('link', { name: /^lesson \d+/ })).toHaveLength(17)
 })
 
 test('returning visitor sees continue at the first incomplete lesson', () => {
   localStorage.setItem('read-dings:progress', JSON.stringify({ completed: [1, 2] }))
-  renderAt('/')
+  renderAt('/learn')
   expect(screen.getByRole('link', { name: /continue lesson 3/ })).toHaveAttribute('href', '/learn/3')
   expect(screen.getByRole('link', { name: /^lesson 1:.*done/ })).toBeInTheDocument()
 })
 
-test('headline reveals English when activated, without changing size', async () => {
-  renderAt('/')
-  const headline = screen.getByRole('button', { name: 'LEARN TO READ' })
-  const english = headline.querySelector('.headline-english')!
-  const glyphs = headline.querySelector('.headline-glyphs')!
-  // Both versions are always laid out on top of each other; only visibility changes.
-  expect(english).toHaveClass('hidden')
-  expect(glyphs).not.toHaveClass('hidden')
-  await userEvent.click(headline)
-  expect(english).not.toHaveClass('hidden')
-  expect(glyphs).toHaveClass('hidden')
-})
 
 test('the theme menu switches themes and remembers the choice', async () => {
   renderAt('/')
@@ -60,9 +48,16 @@ test('the footer credits the author with links', () => {
   expect(screen.getByRole('link', { name: 'twitter' })).toHaveAttribute('href', 'https://x.com/grenmester')
 })
 
-test('the learn link stays highlighted inside a lesson', () => {
+test('the learn link points at /learn and stays highlighted inside a lesson', () => {
   renderAt('/learn/3')
-  expect(screen.getByRole('link', { name: 'learn' })).toHaveAttribute('aria-current', 'page')
+  const learn = screen.getByRole('link', { name: 'learn' })
+  expect(learn).toHaveAttribute('href', '/learn')
+  expect(learn).toHaveAttribute('aria-current', 'page')
+})
+
+test('the learn link is not highlighted on the landing page', () => {
+  renderAt('/')
+  expect(screen.getByRole('link', { name: 'learn' })).not.toHaveAttribute('aria-current')
 })
 
 test('the theme icon flips between light and dark', async () => {
@@ -76,9 +71,9 @@ test('the theme icon flips between light and dark', async () => {
   expect(document.documentElement.style.colorScheme).toBe(before)
 })
 
-test('reset all progress lives on the home page and asks first', async () => {
+test('reset all progress lives on the learn page and asks first', async () => {
   localStorage.setItem('read-dings:progress', JSON.stringify({ completed: [1, 2] }))
-  renderAt('/')
+  renderAt('/learn')
   await userEvent.click(screen.getByRole('button', { name: 'reset all progress' }))
   await userEvent.click(screen.getByRole('button', { name: 'cancel' }))
   expect(screen.getByRole('link', { name: /continue lesson 3/ })).toBeInTheDocument()

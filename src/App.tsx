@@ -6,7 +6,8 @@ import DrawPage from './pages/DrawPage'
 import FlashcardsPage from './pages/FlashcardsPage'
 import { AppIcon, OgImage } from './pages/DevArt'
 import GlyphSheet from './pages/GlyphSheet'
-import Home from './pages/Home'
+import Landing from './pages/Landing'
+import LearnPage from './pages/LearnPage'
 import LessonPage from './pages/LessonPage'
 import TypePage from './pages/TypePage'
 import { withoutQuery } from './lib/analytics'
@@ -17,7 +18,8 @@ export function AppRoutes() {
       {import.meta.env.DEV && <Route path="/dev/og" element={<OgImage />} />}
       {import.meta.env.DEV && <Route path="/dev/icon" element={<AppIcon />} />}
       <Route element={<Layout />}>
-        <Route path="/" element={<Home />} />
+        <Route path="/" element={<Landing />} />
+        <Route path="/learn" element={<LearnPage />} />
         <Route path="/learn/:id" element={<LessonPage />} />
         <Route path="/learn/:id/practice" element={<LessonPage initialStep="practice" />} />
         <Route path="/flashcards" element={<FlashcardsPage />} />

@@ -31,7 +31,7 @@ function learnedCount(lesson: Lesson): number {
 export default function ReadResults({ lesson, readTally, tally, onPractice, onProgress }: Props) {
   const navigate = useNavigate()
   const isLast = lesson.id === COURSE[COURSE.length - 1].id
-  const nextHref = isLast ? '/' : `/learn/${lesson.id + 1}`
+  const nextHref = isLast ? '/learn' : `/learn/${lesson.id + 1}`
   const counts = Object.values(readTally)
   const right = counts.reduce((n, c) => n + c.right, 0)
   const total = counts.reduce((n, c) => n + c.right + c.wrong, 0)

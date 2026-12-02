@@ -11,7 +11,7 @@ export default function BeginnerNote() {
   if (hidden) return null
   return (
     <p className="beginner-note">
-      New to dings? <Link to="/">Start with the lessons →</Link>
+      New to dings? <Link to="/learn">Start with the lessons →</Link>
       <button
         type="button"
         aria-label="dismiss"

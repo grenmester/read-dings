@@ -34,5 +34,5 @@ test('the beginner note is hidden once a lesson is done', () => {
 
 test('the beginner note links to the lessons', () => {
   renderAt('/convert')
-  expect(screen.getByRole('link', { name: /start with the lessons/i })).toHaveAttribute('href', '/')
+  expect(screen.getByRole('link', { name: /start with the lessons/i })).toHaveAttribute('href', '/learn')
 })

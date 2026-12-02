@@ -97,6 +97,7 @@ Every mode is open from the start. Non-lesson modes point beginners to the lesso
 
 - [x] SEO: link preview image, per-page titles and canonical links, sitemap, robots.txt, app icons and manifest
 - [x] Vercel Web Analytics (cookie-free page views)
+- [x] Landing page; lessons move to /learn
 
 ### Phase 3: lowercase and depth
 

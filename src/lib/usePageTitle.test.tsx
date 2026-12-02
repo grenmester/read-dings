@@ -3,6 +3,7 @@ import { renderAt } from '../test/render'
 
 test.each([
   ['/', 'read-dings · learn to read dings'],
+  ['/learn', 'lessons · read-dings'],
   ['/learn/3', 'lesson 3: I · read-dings'],
   ['/learn/3/practice', 'lesson 3: I · read-dings'],
   ['/flashcards', 'flashcards · read-dings'],

@@ -3,7 +3,7 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router'
 import ThemeMenu from './ThemeMenu'
 
 const NAV = [
-  ['/', 'learn'],
+  ['/learn', 'learn'],
   ['/flashcards', 'flashcards'],
   ['/draw', 'draw'],
   ['/type', 'type'],
@@ -48,8 +48,8 @@ export default function Layout() {
     setLastPath(pathname)
     setMenuOpen(false)
   }
-  // "learn" covers the home page and every lesson.
-  const learnActive = pathname === '/' || pathname.startsWith('/learn/')
+  // "learn" covers the lesson list and every lesson.
+  const learnActive = pathname === '/learn' || pathname.startsWith('/learn/')
   return (
     <>
       <header className="site-header" ref={header}>
@@ -67,7 +67,7 @@ export default function Layout() {
         </button>
         <nav className={menuOpen ? 'site-nav open' : 'site-nav'} aria-label="site">
           {NAV.map(([to, label]) =>
-            to === '/' ? (
+            to === '/learn' ? (
               <Link
                 key={to}
                 to={to}

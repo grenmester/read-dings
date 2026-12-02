@@ -13,6 +13,6 @@ test('index.html has the tags link previews and search engines need', () => {
 })
 
 test('the sitemap lists every mode and lesson', () => {
-  for (const path of ['/type', '/flashcards', '/draw', '/convert']) expect(sitemap).toContain(`vercel.app${path}<`)
+  for (const path of ['/learn', '/type', '/flashcards', '/draw', '/convert']) expect(sitemap).toContain(`vercel.app${path}<`)
   for (const lesson of COURSE) expect(sitemap).toContain(`/learn/${lesson.id}<`)
 })

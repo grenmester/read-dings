@@ -17,7 +17,7 @@ type Step = (typeof STEPS)[number]
 
 export default function LessonPage({ initialStep = 'meet' }: { initialStep?: Step }) {
   const lesson = lessonFromParam(useParams().id)
-  if (!lesson) return <Navigate to="/" replace />
+  if (!lesson) return <Navigate to="/learn" replace />
   // Remount per lesson (and per entry point) so "next lesson" starts fresh.
   return <LessonFlow key={`${lesson.id}:${initialStep}`} lesson={lesson} initialStep={initialStep} />
 }
@@ -41,7 +41,7 @@ function LessonFlow({ lesson, initialStep }: { lesson: Lesson; initialStep: Step
     setStep(next)
   }
 
-  useKey('Escape', () => navigate('/'))
+  useKey('Escape', () => navigate('/learn'))
 
   return (
     <div className="lesson">
