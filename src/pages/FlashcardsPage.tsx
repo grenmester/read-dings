@@ -40,6 +40,7 @@ export default function FlashcardsPage() {
     <div className="mode">
       <BeginnerNote />
       <h1 className="mode-title">flashcards</h1>
+      <p className="tagline">see a glyph, type its letter</p>
       <LetterSetToggle
         value={letterSet.set}
         onChange={(set) => switchLetters(letterSet.changeSet(set))}

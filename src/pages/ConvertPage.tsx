@@ -133,6 +133,7 @@ export default function ConvertPage() {
     <div className="mode">
       <BeginnerNote />
       <h1 className="mode-title">convert</h1>
+      <p className="tagline">turn a message into dings</p>
       <textarea
         className="convert-input"
         aria-label="your message"

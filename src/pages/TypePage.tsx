@@ -119,6 +119,7 @@ export default function TypePage() {
     <div className="mode">
       <BeginnerNote />
       <h1 className="mode-title">type</h1>
+      <p className="tagline">a typing test written in dings</p>
       {challenge && (
         <p className="challenge-banner">
           challenge · {testLabel(challenge)} · beat {challenge.wpm} wpm at {challenge.accuracy}% ·{' '}

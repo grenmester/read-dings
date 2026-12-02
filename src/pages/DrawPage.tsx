@@ -63,6 +63,7 @@ export default function DrawPage() {
     <div className="mode">
       <BeginnerNote />
       <h1 className="mode-title">draw</h1>
+      <p className="tagline">draw the glyph for each letter from memory</p>
       <LetterSetToggle
         value={letterSet.set}
         onChange={(set) => switchLetters(letterSet.changeSet(set))}
