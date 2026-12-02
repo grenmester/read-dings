@@ -37,7 +37,7 @@ const NAMES: Record<Letter, string> = {
   S: 'droplet',
   T: 'snowflake',
   U: 'cross',
-  V: 'solid cross',
+  V: 'shadowed cross',
   W: 'celtic cross',
   X: 'maltese cross',
   Y: 'six-pointed star',

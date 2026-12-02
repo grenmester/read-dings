@@ -23,7 +23,7 @@ export const TRICKS: Record<Letter, string> = {
   S: 'Splash: a droplet',
   T: 'Tundra: a snowflake',
   U: 'Unadorned: the plain outlined cross',
-  V: 'Very bold: the same cross, filled in solid',
+  V: 'Very bold: the same cross, with a heavy shadow behind it',
   W: 'Wheel: a cross with a ring around it',
   X: 'X-shaped: four arrowheads meet in the middle',
   Y: 'Why so many points? Six of them',

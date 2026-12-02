@@ -3,14 +3,12 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 
 const ICONS = {
-  A: 'hand-two-fingers',
   C: 'thumb-up',
   D: 'thumb-down',
   E: 'hand-finger-left',
   F: 'hand-finger-right',
   G: 'hand-finger',
   H: 'hand-finger-down',
-  I: 'hand-stop',
   J: 'mood-smile',
   K: 'mood-empty',
   L: 'mood-sad',
@@ -23,7 +21,6 @@ const ICONS = {
   S: 'droplet',
   T: 'snowflake',
   U: 'cross',
-  Y: 'jewish-star',
 }
 
 const FRAME = /<path stroke="none" d="M0 0h24v24H0z" fill="none" ?\/>/
