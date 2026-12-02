@@ -3,6 +3,7 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router'
 import Layout from './components/Layout'
 import ConvertPage from './pages/ConvertPage'
 import DrawPage from './pages/DrawPage'
+import FeedbackPage from './pages/FeedbackPage'
 import FlashcardsPage from './pages/FlashcardsPage'
 import { AppIcon, OgImage } from './pages/DevArt'
 import GlyphSheet from './pages/GlyphSheet'
@@ -26,6 +27,7 @@ export function AppRoutes() {
         <Route path="/draw" element={<DrawPage />} />
         <Route path="/type" element={<TypePage />} />
         <Route path="/convert" element={<ConvertPage />} />
+        <Route path="/feedback" element={<FeedbackPage />} />
         {import.meta.env.DEV && <Route path="/dev/glyphs" element={<GlyphSheet />} />}
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>

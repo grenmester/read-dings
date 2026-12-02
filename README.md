@@ -99,6 +99,7 @@ Every mode is open from the start. Non-lesson modes point beginners to the lesso
 - [x] Vercel Web Analytics (cookie-free page views)
 - [x] Accessibility: WCAG AA contrast in every theme, skip link, headings, glyph descriptions, keyboard menus, axe checks in tests
 - [x] Landing page; lessons move to /learn
+- [x] Feedback form (anonymous by default) filed as private GitHub issues
 
 ### Phase 3: lowercase and depth
 

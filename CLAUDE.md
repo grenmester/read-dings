@@ -35,6 +35,17 @@ the checklist in `README.md`. Keep both current when scope changes.
   they're easy to edit. The owner tunes them after testing, so don't hardcode lesson
   content in components.
 
+## Feedback
+
+- The site's feedback form (`/feedback`) posts to `api/feedback.ts`, a Vercel Function that
+  files each submission as an issue in the private `grenmester/feedback` repo, labelled
+  `project:read-dings` and `type:<bug|feature|other>`. It needs the
+  `FEEDBACK_GITHUB_TOKEN` env var in Vercel.
+- To plan a round from feedback: `gh issue list --repo grenmester/feedback --label
+  project:read-dings --state open`, group the issues by theme, propose a ranked list, and close
+  each issue with a link to the fixing commit once it ships.
+- Files in `api/` become routes unless they start with `_` (tests live in `api/_*.test.ts`).
+
 ## Commits
 
 - Follow [Conventional Commits](https://www.conventionalcommits.org/):

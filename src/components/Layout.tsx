@@ -98,7 +98,7 @@ export default function Layout() {
           made by Jacky Lee (grenmester) · <SocialLinks />
         </p>
         <p>
-          © 2026 · <a href={REPO_URL}>source</a> (MIT) · glyphs from{' '}
+          <Link to={`/feedback?from=${encodeURIComponent(pathname)}`}>send feedback</Link> · © 2026 · <a href={REPO_URL}>source</a> (MIT) · glyphs from{' '}
           <a href={NOTICES_URL}>Tabler Icons</a>
         </p>
       </footer>
