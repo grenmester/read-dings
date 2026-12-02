@@ -2,7 +2,7 @@
 
 ## Tabler Icons
 
-Most glyphs are adapted from [Tabler Icons](https://tabler.io/icons), used under the MIT License:
+Most glyphs, and the GitHub, X and LinkedIn icons in the footer, are adapted from [Tabler Icons](https://tabler.io/icons), used under the MIT License:
 
 ```
 MIT License

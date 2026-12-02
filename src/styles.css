@@ -1378,6 +1378,27 @@ button:disabled {
   line-height: 1.5;
 }
 
+/* footer icons */
+
+.social-links {
+  display: inline-flex;
+  gap: 10px;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+
+.social-links a {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 4px;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.social-links a:hover {
+  color: var(--accent);
+}
+
 @media (max-width: 560px) {
   .landing-alphabet {
     grid-template-columns: repeat(7, minmax(0, 1fr));

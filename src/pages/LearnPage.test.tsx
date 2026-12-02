@@ -39,13 +39,15 @@ test('escape closes the theme menu', async () => {
   expect(screen.queryByRole('menu', { name: 'themes' })).not.toBeInTheDocument()
 })
 
-test('the footer credits the author with links', () => {
+test('the footer credits the author with icon links', () => {
   renderAt('/')
   const footer = screen.getByRole('contentinfo')
-  expect(footer).toHaveTextContent(/made by Jacky Lee/)
-  expect(footer).toHaveTextContent("© 2026")
-  expect(screen.getByRole('link', { name: 'github' })).toHaveAttribute('href', 'https://github.com/grenmester')
-  expect(screen.getByRole('link', { name: 'twitter' })).toHaveAttribute('href', 'https://x.com/grenmester')
+  expect(footer).toHaveTextContent(/made by Jacky Lee \(grenmester\) ·/)
+  expect(footer).toHaveTextContent('© 2026')
+  expect(screen.getByRole('link', { name: 'GitHub' })).toHaveAttribute('href', 'https://github.com/grenmester')
+  expect(screen.getByRole('link', { name: 'X (Twitter)' })).toHaveAttribute('href', 'https://x.com/grenmester')
+  expect(screen.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute('href', 'https://www.linkedin.com/in/grenmester')
+  for (const name of ['GitHub', 'X (Twitter)', 'LinkedIn']) expect(screen.getByRole('link', { name }).querySelector('svg')).not.toBeNull()
 })
 
 test('the learn link points at /learn and stays highlighted inside a lesson', () => {

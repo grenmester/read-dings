@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router'
+import SocialLinks from './SocialLinks'
 import ThemeMenu from './ThemeMenu'
 
 const NAV = [
@@ -12,8 +13,6 @@ const NAV = [
 
 const REPO_URL = 'https://github.com/grenmester/read-dings'
 const NOTICES_URL = `${REPO_URL}/blob/main/THIRD_PARTY_NOTICES.md`
-const GITHUB_URL = 'https://github.com/grenmester'
-const TWITTER_URL = 'https://x.com/grenmester'
 
 export default function Layout() {
   const { pathname } = useLocation()
@@ -91,7 +90,7 @@ export default function Layout() {
       </main>
       <footer className="site-footer">
         <p>
-          made by Jacky Lee · <a href={GITHUB_URL}>github</a> · <a href={TWITTER_URL}>twitter</a>
+          made by Jacky Lee (grenmester) · <SocialLinks />
         </p>
         <p>
           © 2026 · <a href={REPO_URL}>source</a> (MIT) · glyphs from{' '}
