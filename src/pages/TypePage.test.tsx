@@ -218,3 +218,7 @@ test('a challenge hides the length picker, since the test is fixed', () => {
   expect(screen.queryByRole('group', { name: 'test' })).not.toBeInTheDocument()
 })
 
+test('the type tab shows the test eight lines at a time', () => {
+  renderAt('/type')
+  expect((document.querySelector('.typing-window') as HTMLElement).style.getPropertyValue('--lines')).toBe('8')
+})

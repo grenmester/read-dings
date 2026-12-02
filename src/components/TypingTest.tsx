@@ -22,6 +22,8 @@ interface Props {
   showWpm?: boolean
   /** Seconds: the test ends when time runs out, scoring what was typed so far. */
   timeLimit?: number
+  /** Show the text this many lines at a time while typing. */
+  lines?: number
   /** Extra controls under the results, e.g. sharing. */
   resultActions?: (result: TestResult) => ReactNode
 }
@@ -29,7 +31,7 @@ interface Props {
 const TICK_MS = 250
 
 /** A forgiving, scored typing run with WPM/accuracy results and Tab to restart. */
-export default function TypingTest({ text, segments, onRestart, revealTyped, showTimer, showWpm, timeLimit, resultActions }: Props) {
+export default function TypingTest({ text, segments, onRestart, revealTyped, showTimer, showWpm, timeLimit, resultActions, lines }: Props) {
   const [result, setResult] = useState<TestResult | null>(null)
   const started = useRef(0)
   const [typed, setTyped] = useState('')
@@ -83,27 +85,6 @@ export default function TypingTest({ text, segments, onRestart, revealTyped, sho
     onRestart()
   })
 
-  if (result) {
-    return (
-      <div className="results-wrap">
-        <div className="results" aria-live="polite">
-          <div>
-            <strong>{result.wpm}</strong>
-            <span>wpm</span>
-          </div>
-          <div>
-            <strong>{Math.round(result.accuracy * 100)}%</strong>
-            <span>accuracy</span>
-          </div>
-          <button type="button" className="primary-button" onClick={onRestart}>
-            restart ⇥
-          </button>
-        </div>
-        {resultActions?.(result)}
-      </div>
-    )
-  }
-
   const elapsed = Math.max(0, now - (startedAt ?? now))
   const correct = charStates(text, typed).filter((s) => s === 'correct').length
   const stats = [
@@ -113,10 +94,10 @@ export default function TypingTest({ text, segments, onRestart, revealTyped, sho
 
   return (
     <>
-      {/* Always present when enabled, so the text doesn't shift down on the first key. */}
+      {/* Always present when enabled, so the text never moves: not on the first key, not at the end. */}
       {showStats && (
         <p className="live-stats" data-testid="live-stats">
-          {startedAt !== null && stats.join(' · ')}
+          {startedAt !== null && !result && stats.join(' · ')}
         </p>
       )}
       <TypingArea
@@ -132,6 +113,8 @@ export default function TypingTest({ text, segments, onRestart, revealTyped, sho
           setStartedAt(started.current)
           setNow(started.current)
         }}
+        lines={lines}
+        locked={result !== null}
         onType={(value) => {
           // Keys after the deadline don't count, even if the clock hasn't ticked yet.
           if (timeUp(Date.now())) return
@@ -140,6 +123,24 @@ export default function TypingTest({ text, segments, onRestart, revealTyped, sho
         }}
         autoFocus
       />
+      {result && (
+        <div className="results-wrap">
+          <div className="results" aria-live="polite">
+            <div>
+              <strong>{result.wpm}</strong>
+              <span>wpm</span>
+            </div>
+            <div>
+              <strong>{Math.round(result.accuracy * 100)}%</strong>
+              <span>accuracy</span>
+            </div>
+            <button type="button" className="primary-button" onClick={onRestart}>
+              restart ⇥
+            </button>
+          </div>
+          {resultActions?.(result)}
+        </div>
+      )}
     </>
   )
 }

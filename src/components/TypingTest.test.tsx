@@ -47,3 +47,38 @@ test('a timed test ends on time even while typing keeps going, and scores only w
     vi.useRealTimers()
   }
 })
+
+test('a lines limit shows the text through a window of that many lines', () => {
+  render(<TypingTest text={TEXT} segments={toSegments(TEXT, new Set())} onRestart={() => {}} lines={3} />)
+  const win = document.querySelector('.typing-window') as HTMLElement
+  expect(win).not.toBeNull()
+  expect(win.style.getPropertyValue('--lines')).toBe('3')
+})
+
+test('after a test, the text stays where it was, mistakes marked, and takes no more typing', async () => {
+  render(<TypingTest text={TEXT} segments={toSegments(TEXT, new Set(['A']))} onRestart={() => {}} timeLimit={30} />)
+  await userEvent.keyboard('cxb dab fab gab hab jab')
+  expect(screen.getByText('accuracy')).toBeInTheDocument()
+  const area = screen.getByTestId('typing-area')
+  expect(area.querySelectorAll('.cell.wrong')).toHaveLength(1)
+  const input = screen.getByLabelText('type the text')
+  expect(input).toHaveAttribute('readonly')
+  expect(screen.queryByText(/click or tap here to type/)).not.toBeInTheDocument()
+})
+
+test('a timed test that ends early still shows the words that were not reached', () => {
+  vi.useFakeTimers()
+  try {
+    render(<TypingTest text={TEXT} segments={toSegments(TEXT, new Set())} onRestart={() => {}} timeLimit={1} />)
+    fireEvent.change(screen.getByLabelText('type the text'), { target: { value: 'cab da' } })
+    act(() => vi.advanceTimersByTime(1100))
+    expect(screen.getByText('accuracy')).toBeInTheDocument()
+    const area = screen.getByTestId('typing-area')
+    expect(area.querySelectorAll('.cell')).toHaveLength(TEXT.length)
+    expect(area.querySelectorAll('.cell.correct')).toHaveLength(6)
+    fireEvent.change(screen.getByLabelText('type the text'), { target: { value: 'cab dab' } })
+    expect(area.querySelectorAll('.cell.correct')).toHaveLength(6)
+  } finally {
+    vi.useRealTimers()
+  }
+})

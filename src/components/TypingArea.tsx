@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ChangeEvent, type KeyboardEvent } from 'react'
+import { useEffect, useRef, useState, type ChangeEvent, type CSSProperties, type KeyboardEvent } from 'react'
 import type { Letter } from '../glyphs/glyphs'
 import { toSegments, type Segment } from '../lib/dings'
 import { charStates } from '../lib/typing'
@@ -20,6 +20,10 @@ interface Props {
   /** Turn each correctly typed glyph back into its English letter. */
   revealTyped?: boolean
   autoFocus?: boolean
+  /** Show only this many lines, scrolling so the current line is always the top one. */
+  lines?: number
+  /** The test is over: keep the text as it is, take no more typing, and let it scroll freely. */
+  locked?: boolean
 }
 
 /** How far past the end of the text the learner may type before input is ignored. */
@@ -34,12 +38,13 @@ const same = (a: string, b: string) => a.toUpperCase() === b.toUpperCase()
  * typings.gg-style typing: the text itself shows progress. A visually hidden input holds what's
  * typed, so the on-screen keyboard opens on phones. Remount (via `key`) to start a new text.
  */
-export default function TypingArea({ text, targets, onComplete, onFirstKey, onType, strict, segments: given, revealTyped, autoFocus }: Props) {
+export default function TypingArea({ text, targets, onComplete, onFirstKey, onType, strict, segments: given, revealTyped, autoFocus, lines, locked }: Props) {
   const [typed, setTyped] = useState('')
   const [misses, setMisses] = useState<number[]>(() => Array(text.length).fill(0))
   const [flash, setFlash] = useState<number | undefined>()
   const [focused, setFocused] = useState(false)
   const input = useRef<HTMLInputElement>(null)
+  const frame = useRef<HTMLDivElement>(null)
   const finished = useRef(false)
   const started = useRef(false)
 
@@ -89,12 +94,24 @@ export default function TypingArea({ text, targets, onComplete, onFirstKey, onTy
     if (next.length === text.length) finish(next, missed)
   }
 
-  const onChange = (e: ChangeEvent<HTMLInputElement>) =>
-    strict ? onChangeStrict(e.target.value) : onChangeForgiving(e.target.value)
+  const onChange = (e: ChangeEvent<HTMLInputElement>) => {
+    if (locked) return
+    if (strict) onChangeStrict(e.target.value)
+    else onChangeForgiving(e.target.value)
+  }
 
   const onKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === 'Enter' && typed && !strict) finish(typed, [])
+    if (e.key === 'Enter' && typed && !strict && !locked) finish(typed, [])
   }
+
+  // Keep the line being typed at the top of the window; finished lines scroll away.
+  useEffect(() => {
+    const win = frame.current
+    if (!win || locked) return
+    const cells = win.querySelectorAll<HTMLElement>('.cell')
+    const current = cells[Math.min(typed.length, cells.length - 1)]
+    if (current && cells[0]) win.scrollTop = current.offsetTop - cells[0].offsetTop
+  }, [typed, locked])
 
   const states = charStates(text, typed)
   const base = given ?? toSegments(text, targets)
@@ -106,25 +123,36 @@ export default function TypingArea({ text, targets, onComplete, onFirstKey, onTy
     ? segments.map((seg, i) => seg.kind === 'glyph' && i >= typed.length && misses[i] >= HINT_AFTER)
     : undefined
 
+  const dings = (
+    <DingsText
+      segments={segments}
+      states={states}
+      caret={focused ? Math.min(typed.length, text.length) : undefined}
+      hints={hints}
+      flash={flash}
+    />
+  )
+
   return (
     <div
-      className={focused ? 'typing-area focused' : 'typing-area'}
+      className={['typing-area', focused && 'focused', locked && 'locked'].filter(Boolean).join(' ')}
       data-testid="typing-area"
       data-text={text}
       onClick={() => input.current?.focus()}
     >
-      <DingsText
-        segments={segments}
-        states={states}
-        caret={focused ? Math.min(typed.length, text.length) : undefined}
-        hints={hints}
-        flash={flash}
-      />
+      {lines ? (
+        <div className="typing-window" ref={frame} style={{ '--lines': lines } as CSSProperties}>
+          {dings}
+        </div>
+      ) : (
+        dings
+      )}
       <input
         ref={input}
         className="typing-input"
         aria-label="type the text"
         value={typed}
+        readOnly={locked}
         onChange={onChange}
         onKeyDown={onKeyDown}
         onFocus={() => setFocused(true)}
@@ -135,7 +163,7 @@ export default function TypingArea({ text, targets, onComplete, onFirstKey, onTy
         autoCapitalize="off"
         spellCheck={false}
       />
-      {!focused && <p className="typing-hint">click or tap here to type</p>}
+      {!focused && !locked && <p className="typing-hint">click or tap here to type</p>}
     </div>
   )
 }

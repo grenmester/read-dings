@@ -15,6 +15,8 @@ import { useLetterSet } from '../lib/useLetterSet'
 import { usePageTitle } from '../lib/usePageTitle'
 
 const MODE = 'type'
+/** Lines of the test shown at once; the current line stays on top. */
+const VISIBLE_LINES = 8
 const TEST_MODE_KEY = 'read-dings:type:mode'
 const LENGTH_KEY = 'read-dings:type:length'
 const SECONDS_KEY = 'read-dings:type:seconds'
@@ -177,6 +179,7 @@ export default function TypePage() {
         showTimer={timer}
         showWpm={liveWpm}
         timeLimit={config.mode === 'time' ? config.amount : undefined}
+        lines={VISIBLE_LINES}
         onRestart={restart}
         resultActions={(result) => <ShareResult config={config} text={text} result={result} against={challenge} />}
       />

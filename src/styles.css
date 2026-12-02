@@ -1116,7 +1116,8 @@ button {
 
 .live-stats {
   margin: 0;
-  min-height: 1.2em;
+  /* One full line, so the text doesn't move when the timer appears. */
+  min-height: 1.6em;
   color: var(--accent);
   font-size: 0.9rem;
 }
@@ -1569,3 +1570,25 @@ button:disabled {
   opacity: 0.5;
 }
 
+/* type: show the test a few lines at a time */
+
+/* Once the test is over the text stays put, unblurred, and can be scrolled back through. */
+.typing-area.locked {
+  cursor: default;
+}
+
+.typing-area.locked .dings {
+  filter: none;
+  opacity: 1;
+}
+
+.typing-area.locked .typing-window {
+  overflow-y: auto;
+}
+
+.typing-window {
+  position: relative;
+  /* .dings lines are 1.8em tall */
+  height: calc(var(--lines) * 1.8em);
+  overflow: hidden;
+}
