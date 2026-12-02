@@ -1,3 +1,4 @@
+import { Analytics } from '@vercel/analytics/react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router'
 import Layout from './components/Layout'
 import ConvertPage from './pages/ConvertPage'
@@ -8,6 +9,7 @@ import GlyphSheet from './pages/GlyphSheet'
 import Home from './pages/Home'
 import LessonPage from './pages/LessonPage'
 import TypePage from './pages/TypePage'
+import { withoutQuery } from './lib/analytics'
 
 export function AppRoutes() {
   return (
@@ -33,6 +35,8 @@ export default function App() {
   return (
     <BrowserRouter>
       <AppRoutes />
+      {/* Cookie-free page views; only sends data on the deployed site. */}
+      <Analytics beforeSend={withoutQuery} />
     </BrowserRouter>
   )
 }
