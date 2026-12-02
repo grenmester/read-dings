@@ -154,6 +154,8 @@ export default function ConvertPage() {
       <div
         className={settings.background === 'transparent' ? 'convert-preview transparent' : 'convert-preview'}
         data-testid="convert-preview"
+        role="img"
+        aria-label={`preview: ${lines.join(' ')}`}
         style={{ background: preview.bg, color: preview.fg }}
       >
         {lines.map((line, i) => (

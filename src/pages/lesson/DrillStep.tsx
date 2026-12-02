@@ -2,6 +2,7 @@ import { useRef, useState, type ChangeEvent } from 'react'
 import { drillPlan } from '../../course/course'
 import type { Lesson } from '../../course/types'
 import Glyph from '../../glyphs/Glyph'
+import { GLYPHS } from '../../glyphs/glyphs'
 import { answerDrill, createDrill, drillLeft, isDrillDone } from '../../lib/drill'
 import type { GlyphTally } from '../../lib/typing'
 import { useKey } from '../../lib/useKey'
@@ -56,7 +57,7 @@ export default function DrillStep({ lesson, onDone, onAgain }: Props) {
     <section className="drill" onClick={() => input.current?.focus()}>
       <p className="step-intro">type the letter for each glyph</p>
       <div className={missed ? 'drill-glyph miss' : 'drill-glyph'} key={drill.index} data-letter={shown ?? undefined}>
-        {shown && <Glyph letter={shown} size={128} />}
+        {shown && <Glyph letter={shown} size={128} label={GLYPHS[shown].name} />}
       </div>
       <p className="drill-feedback" aria-live="polite">
         {missed ? `it's ${drill.lastMiss}, type it to continue` : ' '}

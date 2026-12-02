@@ -52,6 +52,9 @@ export default function Layout() {
   const learnActive = pathname === '/learn' || pathname.startsWith('/learn/')
   return (
     <>
+      <a className="skip-link" href="#main">
+        skip to content
+      </a>
       <header className="site-header" ref={header}>
         <Link to="/" className="brand" onClick={close}>
           read-dings
@@ -60,12 +63,13 @@ export default function Layout() {
           type="button"
           className="menu-toggle"
           aria-label="menu"
+          aria-controls="site-nav"
           aria-expanded={menuOpen}
           onClick={() => setMenuOpen(!menuOpen)}
         >
           <UiIcon name={menuOpen ? 'close' : 'menu'} />
         </button>
-        <nav className={menuOpen ? 'site-nav open' : 'site-nav'} aria-label="site">
+        <nav id="site-nav" className={menuOpen ? 'site-nav open' : 'site-nav'} aria-label="site">
           {NAV.map(([to, label]) =>
             to === '/learn' ? (
               <Link
@@ -86,7 +90,7 @@ export default function Layout() {
         </nav>
         <ThemeMenu />
       </header>
-      <main className="site-main">
+      <main className="site-main" id="main" tabIndex={-1}>
         <Outlet />
       </main>
       <footer className="site-footer">

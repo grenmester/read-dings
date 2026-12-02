@@ -2,7 +2,7 @@ import { useRef, useState, type ChangeEvent } from 'react'
 import BeginnerNote from '../components/BeginnerNote'
 import LetterSetToggle from '../components/LetterSetToggle'
 import Glyph from '../glyphs/Glyph'
-import type { Letter } from '../glyphs/glyphs'
+import { GLYPHS, type Letter } from '../glyphs/glyphs'
 import { answerCard, createDeck, currentCard, type Deck } from '../lib/deck'
 import { coarsePointer } from '../lib/sidebar'
 import { useLetterSet } from '../lib/useLetterSet'
@@ -54,7 +54,7 @@ export default function FlashcardsPage() {
           data-letter={shown}
           key={deck.missed ? `miss-${answered}` : answered}
         >
-          <Glyph letter={shown} size={128} />
+          <Glyph letter={shown} size={128} label={GLYPHS[shown].name} />
         </div>
         <p className="drill-feedback" aria-live="polite">
           {deck.missed ? `it's ${shown}, type it to continue` : focused ? 'type its letter' : 'tap here to type'}

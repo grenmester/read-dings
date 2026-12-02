@@ -30,11 +30,22 @@ export default function ThemeMenu() {
       className="theme-menu"
       ref={root}
       onKeyDown={(e) => {
-        if (e.key !== 'Escape' || !open) return
-        // Keep page shortcuts (Escape leaves a lesson) from also firing.
-        e.stopPropagation()
-        e.nativeEvent.stopImmediatePropagation()
-        setOpen(false)
+        if (!open) return
+        if (e.key === 'Escape') {
+          // Keep page shortcuts (Escape leaves a lesson) from also firing.
+          e.stopPropagation()
+          e.nativeEvent.stopImmediatePropagation()
+          setOpen(false)
+          return
+        }
+        if (e.key === 'Tab') return setOpen(false)
+        // Arrow keys, Home and End move between themes, as in any menu.
+        const items = [...(root.current?.querySelectorAll<HTMLElement>('[role="menuitemradio"]') ?? [])]
+        const at = items.indexOf(document.activeElement as HTMLElement)
+        const next = { ArrowDown: at + 1, ArrowUp: at - 1, Home: 0, End: items.length - 1 }[e.key]
+        if (next === undefined || !items.length) return
+        e.preventDefault()
+        items[(next + items.length) % items.length].focus()
       }}
     >
       <button
@@ -50,13 +61,14 @@ export default function ThemeMenu() {
         className="theme-name"
         aria-label={`theme: ${theme}`}
         aria-haspopup="menu"
+        aria-controls={open ? 'theme-list' : undefined}
         aria-expanded={open}
         onClick={() => setOpen(!open)}
       >
         {theme} {open ? '▴' : '▾'}
       </button>
       {open && (
-        <div className="theme-list" role="menu" aria-label="themes">
+        <div className="theme-list" id="theme-list" role="menu" aria-label="themes">
           {THEMES.map((t) => (
             <button
               key={t.id}

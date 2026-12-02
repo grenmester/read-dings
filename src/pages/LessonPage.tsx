@@ -48,9 +48,9 @@ function LessonFlow({ lesson, initialStep }: { lesson: Lesson; initialStep: Step
       <header className="lesson-header">
         <span className="lesson-title-row">
           <LessonSidebar currentId={lesson.id} />
-          <span>
+          <h1 className="lesson-heading">
             lesson {lesson.id} · {lesson.title}
-          </span>
+          </h1>
         </span>
         <ol className="steps" aria-label="steps">
           {steps.map((s) => (

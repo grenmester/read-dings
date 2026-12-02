@@ -3,7 +3,7 @@ import BeginnerNote from '../components/BeginnerNote'
 import DrawCanvas from '../components/DrawCanvas'
 import LetterSetToggle from '../components/LetterSetToggle'
 import Glyph from '../glyphs/Glyph'
-import type { Letter } from '../glyphs/glyphs'
+import { GLYPHS, type Letter } from '../glyphs/glyphs'
 import { createDeck, currentCard, markCard } from '../lib/deck'
 import { useKeydown } from '../lib/useKey'
 import { useLetterSet } from '../lib/useLetterSet'
@@ -78,7 +78,7 @@ export default function DrawPage() {
         <DrawCanvas key={sheet} onStroke={() => setDrawn(true)} />
         {revealed && (
           <div className="reveal" data-testid="reveal-glyph" data-letter={card}>
-            <Glyph letter={card} size={160} />
+            <Glyph letter={card} size={160} label={GLYPHS[card].name} />
           </div>
         )}
       </div>

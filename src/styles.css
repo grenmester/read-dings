@@ -1,7 +1,7 @@
 :root {
   --bg: #16181d;
   --fg: #d9d6cf;
-  --muted: #6b6f78;
+  --muted: #7f8288;
   --faint: #2a2d34;
   --accent: #e2b86b;
   --error: #e06c6c;
@@ -1296,6 +1296,47 @@ button:disabled {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+/* accessibility */
+
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -48px;
+  z-index: 50;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+.site-main:focus {
+  outline: none;
+}
+
+.lesson-heading {
+  margin: 0;
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+/* Small text controls still get a comfortable tap target (WCAG 2.2: at least 24px). */
+.letter-set button,
+.steps button,
+.text-button,
+.settings-toggle,
+.theme-name,
+.theme-toggle,
+.menu-toggle,
+.sidebar-toggle {
+  min-height: 28px;
+  min-width: 24px;
+}
+
 /* landing page */
 
 .landing {
