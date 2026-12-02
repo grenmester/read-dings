@@ -33,8 +33,8 @@ export default function LetterSetToggle({ value, onChange, fellBack, custom, onT
             {LABELS[set]}
           </button>
         ))}
-        {value === 'custom' && fellBack && <span className="letter-set-note">pick letters below (using all for now)</span>}
       </div>
+      {value === 'custom' && fellBack && <p className="letter-set-note">pick letters below (using all for now)</p>}
       {value === 'custom' && (
         <div className="letter-picker" role="group" aria-label="custom letters">
           {LETTERS.map((l) => (

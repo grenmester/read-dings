@@ -2,13 +2,12 @@ import { useState, type ReactNode } from 'react'
 
 /** A "settings" toggle that shows a mode's options only when asked for. */
 interface Props {
-  summary?: string
   /** Runs after the panel opens or closes, e.g. to put focus back on a typing area. */
   onToggle?: () => void
   children: ReactNode
 }
 
-export default function SettingsPanel({ summary, onToggle, children }: Props) {
+export default function SettingsPanel({ onToggle, children }: Props) {
   const [open, setOpen] = useState(false)
 
   return (
@@ -23,7 +22,7 @@ export default function SettingsPanel({ summary, onToggle, children }: Props) {
           onToggle?.()
         }}
       >
-        ⚙ settings{summary ? ` · ${summary}` : ''} {open ? '▴' : '▾'}
+        ⚙ settings {open ? '▴' : '▾'}
       </button>
       {open && <div className="settings">{children}</div>}
     </div>

@@ -14,3 +14,11 @@ test.each([
   expect(screen.getByText(intro)).toHaveClass('tagline')
 })
 
+test('the custom letters note sits on its own line below the options', async () => {
+  const { default: userEvent } = await import('@testing-library/user-event')
+  renderAt('/flashcards')
+  await userEvent.click(screen.getByRole('button', { name: 'custom' }))
+  const note = screen.getByText(/pick letters below/)
+  expect(note.tagName).toBe('P')
+  expect(note.closest('[role="group"]')).toBeNull()
+})

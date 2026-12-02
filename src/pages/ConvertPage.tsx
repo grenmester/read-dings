@@ -146,7 +146,7 @@ export default function ConvertPage() {
         }}
         rows={3}
       />
-      <SettingsPanel summary={`${settings.background} · ${settings.size}`}>
+      <SettingsPanel>
         {choices('background', BACKGROUNDS, settings.background, (background) => change({ background }))}
         {choices('ink', INKS, settings.ink, (ink) => change({ ink }))}
         {choices('size', Object.keys(SIZES) as Settings['size'][], settings.size, (size) => change({ size }))}

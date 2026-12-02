@@ -974,8 +974,10 @@ button {
 }
 
 .letter-set-note {
+  margin: 0;
   color: var(--muted);
   font-size: 0.75rem;
+  font-style: italic;
 }
 
 .flashcard {
@@ -1065,9 +1067,10 @@ button {
 
 .setting-row {
   display: grid;
-  grid-template-columns: 72px 1fr;
-  align-items: start;
-  gap: 12px;
+  grid-template-columns: 84px 1fr;
+  /* Line labels up with the text of their options, not with the buttons' boxes. */
+  align-items: baseline;
+  gap: 14px;
   text-align: left;
 }
 
@@ -1079,14 +1082,35 @@ button {
 
 .setting-label {
   color: var(--muted);
-  font-size: 0.75rem;
-  padding-top: 2px;
+  font-size: 0.8rem;
+  font-style: italic;
+  text-align: right;
+}
+
+/* A thin rule between each label and its options. */
+.setting-row > :last-child {
+  padding-left: 14px;
+  border-left: 1px solid var(--faint);
+}
+
+.setting-row .letter-set button {
+  display: inline-flex;
+  align-items: center;
 }
 
 @media (max-width: 560px) {
   .setting-row {
     grid-template-columns: 1fr;
     gap: 6px;
+  }
+
+  .setting-label {
+    text-align: left;
+  }
+
+  .setting-row > :last-child {
+    padding-left: 0;
+    border-left: 0;
   }
 }
 
