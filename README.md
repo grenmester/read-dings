@@ -60,7 +60,9 @@ Everything specific to this alphabet (the glyphs, lessons, memory tricks, word l
 name and wording) lives in `src/content/`; `pnpm test` checks that edits still follow the
 content rules.
 
-What's been built so far and what's next is in [`docs/ROADMAP.md`](docs/ROADMAP.md).
+How the code is organized, and how to adapt it for another picture alphabet, is in
+[`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md). What's been built so far and what's next is in
+[`docs/ROADMAP.md`](docs/ROADMAP.md).
 
 ## Credits
 
