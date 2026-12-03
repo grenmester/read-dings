@@ -3,6 +3,7 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router'
 import SocialLinks from './SocialLinks'
 import ThemeMenu from './ThemeMenu'
 import UiIcon from './UiIcon'
+import { SITE } from '../lib/site'
 
 const NAV = [
   ['/learn', 'learn'],
@@ -12,8 +13,7 @@ const NAV = [
   ['/convert', 'convert'],
 ] as const
 
-const REPO_URL = 'https://github.com/grenmester/read-dings'
-const NOTICES_URL = `${REPO_URL}/blob/main/THIRD_PARTY_NOTICES.md`
+const NOTICES_URL = `${SITE.repo}/blob/main/THIRD_PARTY_NOTICES.md`
 
 export default function Layout() {
   const { pathname } = useLocation()
@@ -57,7 +57,7 @@ export default function Layout() {
       </a>
       <header className="site-header" ref={header}>
         <Link to="/" className="brand" onClick={close}>
-          read-dings
+          {SITE.name}
         </Link>
         <button
           type="button"
@@ -95,10 +95,10 @@ export default function Layout() {
       </main>
       <footer className="site-footer">
         <p>
-          made by Jacky Lee (grenmester) · <SocialLinks />
+          made by {SITE.author.name} ({SITE.author.handle}) · <SocialLinks />
         </p>
         <p>
-          <Link to={`/feedback?from=${encodeURIComponent(pathname)}`}>send feedback</Link> · © 2026 · <a href={REPO_URL}>source</a> (MIT) · glyphs from{' '}
+          <Link to={`/feedback?from=${encodeURIComponent(pathname)}`}>send feedback</Link> · © 2026 · <a href={SITE.repo}>source</a> (MIT) · glyphs from{' '}
           <a href={NOTICES_URL}>Tabler Icons</a>
         </p>
       </footer>

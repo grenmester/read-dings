@@ -1,11 +1,12 @@
 import { COURSE } from '../course/course'
 import { readJson, writeJson } from './storage'
+import { storageKey } from './site'
 
 export interface Progress {
   completed: number[]
 }
 
-const KEY = 'read-dings:progress'
+const KEY = storageKey('progress')
 const lessonIds = new Set(COURSE.map((l) => l.id))
 
 export function loadProgress(): Progress {

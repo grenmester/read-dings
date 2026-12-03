@@ -1,7 +1,7 @@
 import DingsText from '../components/DingsText'
 import { LETTERS } from '../glyphs/glyphs'
 import { toSegments } from '../lib/dings'
-import { SITE_HOST } from '../lib/site'
+import { SITE } from '../lib/site'
 
 // Dev-only pages, screenshotted into public/ as the link preview image and app icons.
 // Colors are the dark theme's, fixed so the images don't depend on the viewer's theme.
@@ -33,8 +33,8 @@ export function OgImage() {
       }}
     >
       <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 34 }}>
-        <strong>read-dings</strong>
-        <span style={{ color: MUTED, fontSize: 28 }}>{SITE_HOST}</span>
+        <strong>{SITE.name}</strong>
+        <span style={{ color: MUTED, fontSize: 28 }}>{SITE.host}</span>
       </div>
       <div>
         <div style={{ fontSize: 76, color: ACCENT, lineHeight: 1.1, whiteSpace: 'nowrap' }}>

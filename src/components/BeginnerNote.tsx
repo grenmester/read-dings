@@ -2,8 +2,9 @@ import { useState } from 'react'
 import { Link } from 'react-router'
 import { loadProgress } from '../lib/progress'
 import { readJson, writeJson } from '../lib/storage'
+import { storageKey } from '../lib/site'
 
-const KEY = 'read-dings:beginner-note'
+const KEY = storageKey('beginner-note')
 
 /** Points brand-new visitors at the lessons; gone after a lesson or a dismissal. */
 export default function BeginnerNote() {

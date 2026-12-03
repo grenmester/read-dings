@@ -2,6 +2,7 @@ import { getLesson } from '../course/course'
 import { LETTERS, type Letter } from '../glyphs/glyphs'
 import { loadProgress } from './progress'
 import { readJson, writeJson } from './storage'
+import { storageKey } from './site'
 
 export type LetterSet = 'learned' | 'all' | 'custom'
 
@@ -21,7 +22,7 @@ export function lettersFor(set: LetterSet, custom: readonly Letter[] = []): { le
   return chosen.length ? { letters: chosen, fellBack: false } : { letters: [...LETTERS], fellBack: true }
 }
 
-const key = (mode: string) => `read-dings:letters:${mode}`
+const key = (mode: string) => storageKey(`letters:${mode}`)
 
 export function loadLetterSet(mode: string): LetterSet {
   const saved = readJson(key(mode))
@@ -33,7 +34,7 @@ export function saveLetterSet(mode: string, set: LetterSet): void {
   writeJson(key(mode), set)
 }
 
-const customKey = (mode: string) => `read-dings:letters:${mode}:custom`
+const customKey = (mode: string) => storageKey(`letters:${mode}:custom`)
 
 export function loadCustomLetters(mode: string): Letter[] {
   const saved = readJson(customKey(mode))

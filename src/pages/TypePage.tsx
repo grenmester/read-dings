@@ -14,16 +14,17 @@ import { coarsePointer } from '../lib/browser'
 import { useLetterSet } from '../lib/useLetterSet'
 import { flag, oneOf, useStored } from '../lib/useStored'
 import { usePageTitle } from '../lib/usePageTitle'
+import { storageKey } from '../lib/site'
 
 const MODE = 'type'
 /** Lines of the test shown at once; the current line stays on top. */
 const VISIBLE_LINES = 8
-const TEST_MODE_KEY = 'read-dings:type:mode'
-const LENGTH_KEY = 'read-dings:type:length'
-const SECONDS_KEY = 'read-dings:type:seconds'
-const REVEAL_KEY = 'read-dings:type:reveal'
-const TIMER_KEY = 'read-dings:type:timer'
-const LIVE_WPM_KEY = 'read-dings:type:live-wpm'
+const TEST_MODE_KEY = storageKey('type:mode')
+const LENGTH_KEY = storageKey('type:length')
+const SECONDS_KEY = storageKey('type:seconds')
+const REVEAL_KEY = storageKey('type:reveal')
+const TIMER_KEY = storageKey('type:timer')
+const LIVE_WPM_KEY = storageKey('type:live-wpm')
 
 // Straight back to typing after flipping a setting (not on touch screens, where it would pop
 // the keyboard over the settings).

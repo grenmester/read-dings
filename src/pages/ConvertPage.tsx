@@ -10,10 +10,11 @@ import { toSegments } from '../lib/dings'
 import { imageSize, renderPng, type PngOptions } from '../lib/png'
 import { oneOf, useStored } from '../lib/useStored'
 import { usePageTitle } from '../lib/usePageTitle'
+import { storageKey } from '../lib/site'
 
 const MAX_CHARS = 280
 const ALL = new Set(LETTERS)
-const SETTINGS_KEY = 'read-dings:convert:settings'
+const SETTINGS_KEY = storageKey('convert:settings')
 
 const BACKGROUNDS = ['site theme', 'transparent'] as const
 const INKS = ['auto', 'dark', 'light'] as const

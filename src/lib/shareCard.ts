@@ -1,7 +1,7 @@
 import { isLetter, LETTERS, type Letter } from '../glyphs/glyphs'
 import type { TestConfig } from './challenge'
 import { glyphImage } from './png'
-import { SITE_HOST } from './site'
+import { SITE } from './site'
 
 /** The opening words of the test, up to `max` characters (cut mid-word only if the first word is longer). */
 export function cardSample(text: string, max = 22): string {
@@ -56,7 +56,7 @@ export async function renderShareCard({ config, text, wpm, accuracy, learned, co
     return ctx.measureText(s).width
   }
 
-  textAt('read-dings', 72, 100, 36, colors.fg, 700)
+  textAt(SITE.name, 72, 100, 36, colors.fg, 700)
   textAt(testLabel(config), W - 72, 100, 28, colors.muted, 400, 'right')
 
   const wpmWidth = textAt(String(wpm), 72, 300, 168, colors.accent, 700)
@@ -84,7 +84,7 @@ export async function renderShareCard({ config, text, wpm, accuracy, learned, co
   })
 
   if (learned > 0) textAt(`knows ${learned} of ${LETTERS.length} glyphs`, 72, 560, 28, colors.muted)
-  textAt(`can you beat it? ${SITE_HOST}`, W - 72, 560, 28, colors.accent, 400, 'right')
+  textAt(`can you beat it? ${SITE.host}`, W - 72, 560, 28, colors.accent, 400, 'right')
 
   return new Promise((resolve, reject) =>
     canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error('could not encode PNG'))), 'image/png'),

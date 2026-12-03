@@ -1,6 +1,6 @@
 import { LETTERS, type Letter } from '../glyphs/glyphs'
 import { seededRng } from './rng'
-import { SITE_URL } from './site'
+import { SITE } from './site'
 import { pickWords } from './words'
 
 export type TestMode = 'words' | 'time'
@@ -75,5 +75,5 @@ export function decodeChallenge(code: string): Challenge | null {
 }
 
 export function challengeUrl(c: Challenge): string {
-  return `${SITE_URL}/type?c=${encodeChallenge(c)}`
+  return `${SITE.url}/type?c=${encodeChallenge(c)}`
 }

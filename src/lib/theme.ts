@@ -1,4 +1,5 @@
 import { readJson, writeJson } from './storage'
+import { storageKey } from './site'
 
 export interface ThemeDef {
   id: string
@@ -27,7 +28,7 @@ export const THEMES: ThemeDef[] = [
 
 export type Theme = string
 
-const KEY = 'read-dings:theme'
+const KEY = storageKey('theme')
 
 export function getTheme(id: Theme): ThemeDef {
   return THEMES.find((t) => t.id === id) ?? THEMES[0]

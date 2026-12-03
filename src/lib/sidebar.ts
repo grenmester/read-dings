@@ -1,6 +1,7 @@
 import { readJson, writeJson } from './storage'
+import { storageKey } from './site'
 
-const KEY = 'read-dings:sidebar'
+const KEY = storageKey('sidebar')
 export const WIDE_QUERY = '(min-width: 1200px)'
 
 export function isWide(): boolean {
