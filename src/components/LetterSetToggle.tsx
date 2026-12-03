@@ -1,6 +1,7 @@
 import Glyph from '../glyphs/Glyph'
 import { LETTERS, type Letter } from '../glyphs/glyphs'
 import type { LetterSet } from '../lib/letterSets'
+import { blurAfterClick } from '../lib/browser'
 
 interface Props {
   value: LetterSet
@@ -26,7 +27,7 @@ export default function LetterSetToggle({ value, onChange, fellBack, custom, onT
             type="button"
             aria-pressed={value === set}
             onClick={(e) => {
-              if (e.detail > 0) e.currentTarget.blur()
+              blurAfterClick(e)
               onChange(set)
             }}
           >
@@ -43,7 +44,7 @@ export default function LetterSetToggle({ value, onChange, fellBack, custom, onT
               type="button"
               aria-pressed={custom.includes(l)}
               onClick={(e) => {
-                if (e.detail > 0) e.currentTarget.blur()
+                blurAfterClick(e)
                 onToggleLetter(l)
               }}
             >

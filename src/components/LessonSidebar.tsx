@@ -3,6 +3,7 @@ import { Link } from 'react-router'
 import { COURSE } from '../course/course'
 import { loadProgress } from '../lib/progress'
 import { isWide, loadSidebarOpen, saveSidebarOpen } from '../lib/sidebar'
+import { blurAfterClick } from '../lib/browser'
 
 const SECTIONS = [...new Set(COURSE.map((l) => l.section))]
 
@@ -29,8 +30,7 @@ export default function LessonSidebar({ currentId }: { currentId: number }) {
         aria-label="lessons"
         aria-expanded={open}
         onClick={(e) => {
-          // After a mouse click, drop focus so a later Enter means "continue".
-          if (e.detail > 0) e.currentTarget.blur()
+          blurAfterClick(e)
           set(!open)
         }}
       >

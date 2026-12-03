@@ -17,7 +17,3 @@ export function saveSidebarOpen(open: boolean): void {
   writeJson(KEY, open)
 }
 
-/** True on touch-first devices, where focusing a hidden input pops up the on-screen keyboard. */
-export function coarsePointer(): boolean {
-  return typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches
-}

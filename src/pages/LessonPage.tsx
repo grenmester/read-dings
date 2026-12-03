@@ -3,6 +3,7 @@ import { Navigate, useNavigate, useParams } from 'react-router'
 import { hasDrill, lessonFromParam } from '../course/course'
 import type { Lesson } from '../course/types'
 import { mergeTallies, type GlyphTally } from '../lib/typing'
+import { blurAfterClick } from '../lib/browser'
 import LessonSidebar from '../components/LessonSidebar'
 import { useKey } from '../lib/useKey'
 import { usePageTitle } from '../lib/usePageTitle'
@@ -60,8 +61,7 @@ function LessonFlow({ lesson, initialStep }: { lesson: Lesson; initialStep: Step
                 className={s === step ? 'current' : undefined}
                 aria-current={s === step ? 'step' : undefined}
                 onClick={(e) => {
-                  // After a mouse click, drop focus so a later Enter means "continue".
-                  if (e.detail > 0) e.currentTarget.blur()
+                  blurAfterClick(e)
                   goTo(s)
                 }}
               >

@@ -1,10 +1,11 @@
-import { useState, type MouseEvent } from 'react'
+import { useState } from 'react'
 import BeginnerNote from '../components/BeginnerNote'
 import DrawCanvas from '../components/DrawCanvas'
 import LetterSetToggle from '../components/LetterSetToggle'
 import Glyph from '../glyphs/Glyph'
 import { GLYPHS, type Letter } from '../glyphs/glyphs'
 import { createDeck, currentCard, markCard } from '../lib/deck'
+import { blurAfterClick } from '../lib/browser'
 import { useKeydown } from '../lib/useKey'
 import { useLetterSet } from '../lib/useLetterSet'
 import { usePageTitle } from '../lib/usePageTitle'
@@ -57,7 +58,6 @@ export default function DrawPage() {
   })
 
   const { answered, right, streak, best } = deck.stats
-  const noBlur = (e: MouseEvent<HTMLButtonElement>) => e.detail > 0 && e.currentTarget.blur()
 
   return (
     <div className="mode">
@@ -86,19 +86,19 @@ export default function DrawPage() {
       <div className="done-actions">
         {revealed ? (
           <>
-            <button type="button" className="secondary-button" onClick={(e) => (noBlur(e), mark(false))}>
+            <button type="button" className="secondary-button" onClick={(e) => (blurAfterClick(e), mark(false))}>
               missed it (n)
             </button>
-            <button type="button" className="primary-button" onClick={(e) => (noBlur(e), mark(true))}>
+            <button type="button" className="primary-button" onClick={(e) => (blurAfterClick(e), mark(true))}>
               got it (y)
             </button>
           </>
         ) : (
           <>
-            <button type="button" className="secondary-button" onClick={(e) => (noBlur(e), clear())}>
+            <button type="button" className="secondary-button" onClick={(e) => (blurAfterClick(e), clear())}>
               clear (⌫)
             </button>
-            <button type="button" className="primary-button" disabled={!drawn} onClick={(e) => (noBlur(e), reveal())}>
+            <button type="button" className="primary-button" disabled={!drawn} onClick={(e) => (blurAfterClick(e), reveal())}>
               reveal (space)
             </button>
           </>

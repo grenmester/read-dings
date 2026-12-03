@@ -4,7 +4,7 @@ import LetterSetToggle from '../components/LetterSetToggle'
 import Glyph from '../glyphs/Glyph'
 import { GLYPHS, type Letter } from '../glyphs/glyphs'
 import { answerCard, createDeck, currentCard, type Deck } from '../lib/deck'
-import { coarsePointer } from '../lib/sidebar'
+import { coarsePointer } from '../lib/browser'
 import { useLetterSet } from '../lib/useLetterSet'
 import { usePageTitle } from '../lib/usePageTitle'
 

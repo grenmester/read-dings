@@ -1,4 +1,4 @@
-import { useMemo, useState, type MouseEvent } from 'react'
+import { useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import BeginnerNote from '../components/BeginnerNote'
 import LetterSetToggle from '../components/LetterSetToggle'
@@ -9,8 +9,8 @@ import type { Letter } from '../glyphs/glyphs'
 import { decodeChallenge, randomSeed, SECONDS, testWords, WORD_COUNTS, type TestConfig, type TestMode } from '../lib/challenge'
 import { toSegments } from '../lib/dings'
 import { testLabel } from '../lib/shareCard'
-import { coarsePointer } from '../lib/sidebar'
 import { readJson, writeJson } from '../lib/storage'
+import { blurAfterClick, coarsePointer } from '../lib/browser'
 import { useLetterSet } from '../lib/useLetterSet'
 import { usePageTitle } from '../lib/usePageTitle'
 
@@ -43,7 +43,6 @@ function useFlag(key: string, fallback: boolean) {
   return [on, toggle] as const
 }
 
-const noBlur = (e: MouseEvent<HTMLButtonElement>) => e.detail > 0 && e.currentTarget.blur()
 // Straight back to typing after flipping a setting (not on touch screens, where it would pop
 // the keyboard over the settings).
 const refocus = () => {
@@ -105,7 +104,7 @@ export default function TypePage() {
           type="button"
           aria-pressed={current === v}
           onClick={(e) => {
-            noBlur(e)
+            blurAfterClick(e)
             onPick(v)
             refocus()
           }}
@@ -160,7 +159,7 @@ export default function TypePage() {
                 type="button"
                 aria-pressed={on}
                 onClick={(e) => {
-                  noBlur(e)
+                  blurAfterClick(e)
                   toggle()
                   refocus()
                 }}

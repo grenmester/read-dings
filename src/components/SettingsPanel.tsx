@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from 'react'
+import { blurAfterClick } from '../lib/browser'
 
 /** A "settings" toggle that shows a mode's options only when asked for. */
 interface Props {
@@ -17,7 +18,7 @@ export default function SettingsPanel({ onToggle, children }: Props) {
         className="settings-toggle"
         aria-expanded={open}
         onClick={(e) => {
-          if (e.detail > 0) e.currentTarget.blur()
+          blurAfterClick(e)
           setOpen(!open)
           onToggle?.()
         }}

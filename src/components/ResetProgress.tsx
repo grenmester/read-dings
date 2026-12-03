@@ -1,8 +1,7 @@
-import { useState, type MouseEvent } from 'react'
+import { useState } from 'react'
 import { resetProgress } from '../lib/progress'
+import { blurAfterClick } from '../lib/browser'
 
-// After a mouse click, drop focus so a later Enter doesn't click it again.
-const noBlur = (e: MouseEvent<HTMLButtonElement>) => e.detail > 0 && e.currentTarget.blur()
 
 /** "reset all progress", with an inline confirm. */
 export default function ResetProgress({ onReset }: { onReset: () => void }) {
@@ -17,7 +16,7 @@ export default function ResetProgress({ onReset }: { onReset: () => void }) {
             type="button"
             className="text-button danger"
             onClick={(e) => {
-              noBlur(e)
+              blurAfterClick(e)
               resetProgress()
               setConfirming(false)
               onReset()
@@ -25,12 +24,12 @@ export default function ResetProgress({ onReset }: { onReset: () => void }) {
           >
             yes, reset
           </button>
-          <button type="button" className="text-button" onClick={(e) => (noBlur(e), setConfirming(false))}>
+          <button type="button" className="text-button" onClick={(e) => (blurAfterClick(e), setConfirming(false))}>
             cancel
           </button>
         </span>
       ) : (
-        <button type="button" className="text-button" onClick={(e) => (noBlur(e), setConfirming(true))}>
+        <button type="button" className="text-button" onClick={(e) => (blurAfterClick(e), setConfirming(true))}>
           reset all progress
         </button>
       )}

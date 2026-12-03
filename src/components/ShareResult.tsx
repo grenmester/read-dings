@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { canCopyImages, themeColors } from '../lib/browser'
 import { challengeUrl, type Challenge, type TestConfig } from '../lib/challenge'
 import { learnedLetters } from '../lib/letterSets'
 import { renderShareCard, testLabel } from '../lib/shareCard'
@@ -11,15 +12,6 @@ interface Props {
   /** The challenge this run answered, if any. */
   against: Challenge | null
 }
-
-function themeColors() {
-  const style = getComputedStyle(document.documentElement)
-  const get = (name: string, fallback: string) => style.getPropertyValue(name).trim() || fallback
-  return { bg: get('--bg', '#16181d'), fg: get('--fg', '#d9d6cf'), muted: get('--muted', '#6b6f78'), accent: get('--accent', '#e2b86b') }
-}
-
-const canCopyImages = () =>
-  typeof window !== 'undefined' && typeof window.ClipboardItem === 'function' && !!navigator.clipboard?.write
 
 /** Under the type results: how you did against a challenge, plus copy link and copy image. */
 export default function ShareResult({ config, text, result, against }: Props) {

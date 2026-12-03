@@ -1,4 +1,5 @@
 import { useEffect, useRef, type PointerEvent } from 'react'
+import { themeColors } from '../lib/browser'
 
 /**
  * Freehand drawing surface for mouse, touch and stylus. Remount it (via `key`) to clear.
@@ -24,7 +25,7 @@ export default function DrawCanvas({ onStroke }: { onStroke?: () => void }) {
   }, [])
 
   // Read the ink per stroke so a theme change mid-drawing is picked up.
-  const ink = () => getComputedStyle(document.documentElement).getPropertyValue('--fg').trim() || '#888'
+  const ink = () => themeColors().fg
 
   const point = (e: PointerEvent<HTMLCanvasElement>) => {
     const rect = e.currentTarget.getBoundingClientRect()

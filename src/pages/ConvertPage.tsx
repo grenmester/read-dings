@@ -1,9 +1,10 @@
-import { useState, type CSSProperties, type MouseEvent } from 'react'
+import { useState, type CSSProperties } from 'react'
 import BeginnerNote from '../components/BeginnerNote'
 import DingsText from '../components/DingsText'
 import SettingsPanel, { SettingRow } from '../components/SettingsPanel'
 import { LETTERS } from '../glyphs/glyphs'
 import { layoutLines } from '../lib/convert'
+import { blurAfterClick, canCopyImages, downloadBlob, themeColors } from '../lib/browser'
 import { toSegments } from '../lib/dings'
 import { imageSize, renderPng, type PngOptions } from '../lib/png'
 import { readJson, writeJson } from '../lib/storage'
@@ -43,29 +44,17 @@ function loadSettings(): Settings {
   }
 }
 
-function siteColors() {
-  const style = getComputedStyle(document.documentElement)
-  return {
-    bg: style.getPropertyValue('--bg').trim() || '#16181d',
-    fg: style.getPropertyValue('--fg').trim() || '#d9d6cf',
-  }
-}
-
 /**
  * Colors for the image. Pick a theme (e.g. paper or ink) for a white or black background.
  * "auto" ink is the theme's text color, or dark on a transparent background.
  */
-function colorsFor({ background, ink }: Settings, site = siteColors()): { bg: string; fg: string } {
+function colorsFor({ background, ink }: Settings, site: { bg: string; fg: string } = themeColors()): { bg: string; fg: string } {
   const bg = background === 'transparent' ? 'transparent' : site.bg
   if (ink === 'dark') return { bg, fg: DARK }
   if (ink === 'light') return { bg, fg: LIGHT }
   return { bg, fg: background === 'transparent' ? DARK : site.fg }
 }
 
-const canCopyImages = () =>
-  typeof window !== 'undefined' && typeof window.ClipboardItem === 'function' && !!navigator.clipboard?.write
-
-const noBlur = (e: MouseEvent<HTMLButtonElement>) => e.detail > 0 && e.currentTarget.blur()
 
 export default function ConvertPage() {
   usePageTitle('convert text to dings')
@@ -88,13 +77,7 @@ export default function ConvertPage() {
   const download = async () => {
     try {
       const blob = await renderPng(lines, options())
-      const url = URL.createObjectURL(blob)
-      const a = document.createElement('a')
-      a.href = url
-      a.download = 'dings.png'
-      a.click()
-      // Some browsers cancel the download if the URL is revoked in the same tick.
-      setTimeout(() => URL.revokeObjectURL(url), 1000)
+      downloadBlob(blob, 'dings.png')
       setStatus('downloaded')
     } catch {
       setStatus("couldn't make the image; try a shorter message")
@@ -120,7 +103,7 @@ export default function ConvertPage() {
             type="button"
             aria-pressed={current === v}
             onClick={(e) => {
-              noBlur(e)
+              blurAfterClick(e)
               onPick(v)
             }}
           >

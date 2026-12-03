@@ -1,10 +1,11 @@
-import { useState, type MouseEvent } from 'react'
+import { useState } from 'react'
 import DingsText from '../../components/DingsText'
 import type { Lesson } from '../../course/types'
 import { TRICKS } from '../../course/tricks'
 import Glyph from '../../glyphs/Glyph'
 import { GLYPHS, type Letter } from '../../glyphs/glyphs'
 import { toSegments } from '../../lib/dings'
+import { blurAfterClick } from '../../lib/browser'
 import { loadProgress, markComplete, markIncomplete } from '../../lib/progress'
 import { useKey } from '../../lib/useKey'
 
@@ -85,17 +86,15 @@ function ProgressControls({ lessonId, onProgress }: { lessonId: number; onProgre
     setDone(next.includes(lessonId))
     onProgress()
   }
-  // After a mouse click, drop focus so a later Enter means "continue", not "click this again".
-  const noBlur = (e: MouseEvent<HTMLButtonElement>) => e.detail > 0 && e.currentTarget.blur()
 
   return (
     <div className="progress-controls">
       {done ? (
-        <button type="button" className="text-button" onClick={(e) => (noBlur(e), update(markIncomplete(lessonId).completed))}>
+        <button type="button" className="text-button" onClick={(e) => (blurAfterClick(e), update(markIncomplete(lessonId).completed))}>
           mark not complete
         </button>
       ) : (
-        <button type="button" className="text-button" onClick={(e) => (noBlur(e), update(markComplete(lessonId).completed))}>
+        <button type="button" className="text-button" onClick={(e) => (blurAfterClick(e), update(markComplete(lessonId).completed))}>
           mark lesson complete
         </button>
       )}
