@@ -1,11 +1,9 @@
 import { useState } from 'react'
 import DingsText from '../../components/DingsText'
+import { GlyphCard, GlyphGrid } from '../../components/GlyphCard'
 import type { Lesson } from '../../course/types'
-import { TRICKS } from '../../course/tricks'
-import Glyph from '../../glyphs/Glyph'
-import { GLYPHS, type Letter } from '../../glyphs/glyphs'
-import { toSegments } from '../../lib/dings'
 import { blurAfterClick } from '../../lib/browser'
+import { toSegments } from '../../lib/dings'
 import { loadProgress, markComplete, markIncomplete } from '../../lib/progress'
 import { useKey } from '../../lib/useKey'
 
@@ -24,14 +22,7 @@ export default function MeetStep({ lesson, onDone, onProgress }: Props) {
       {lesson.review ? (
         <>
           <p className="step-intro">a quick look at everything in this review</p>
-          <div className="recap-grid">
-            {lesson.targets.map((l) => (
-              <div key={l} className="recap-cell">
-                <Glyph letter={l} size={40} />
-                <span>{l}</span>
-              </div>
-            ))}
-          </div>
+          <GlyphGrid letters={lesson.targets} />
         </>
       ) : (
         <>
@@ -63,19 +54,6 @@ export default function MeetStep({ lesson, onDone, onProgress }: Props) {
       </button>
       <ProgressControls lessonId={lesson.id} onProgress={onProgress} />
     </section>
-  )
-}
-
-function GlyphCard({ letter }: { letter: Letter }) {
-  return (
-    <figure className="glyph-card">
-      <Glyph letter={letter} size={96} label={GLYPHS[letter].name} />
-      <figcaption>
-        <strong>{letter}</strong>
-        <span>{GLYPHS[letter].name}</span>
-        <em>{TRICKS[letter]}</em>
-      </figcaption>
-    </figure>
   )
 }
 

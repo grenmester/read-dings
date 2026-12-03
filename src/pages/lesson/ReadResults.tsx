@@ -1,10 +1,10 @@
 import { useEffect } from 'react'
 import { Link, useNavigate } from 'react-router'
+import { GlyphCard, GlyphGrid } from '../../components/GlyphCard'
 import { COURSE, getLesson } from '../../course/course'
 import type { Lesson } from '../../course/types'
-import { TRICKS } from '../../course/tricks'
 import Glyph from '../../glyphs/Glyph'
-import { GLYPHS, LETTERS, type Letter } from '../../glyphs/glyphs'
+import { LETTERS, type Letter } from '../../glyphs/glyphs'
 import { loadProgress, markComplete } from '../../lib/progress'
 import type { GlyphTally } from '../../lib/typing'
 import { useKey } from '../../lib/useKey'
@@ -67,24 +67,11 @@ export default function ReadResults({ lesson, readTally, tally, onPractice, onPr
       <p className="results-line">{Math.round(score * 100)}% of glyphs right first try</p>
       {suggestPractice && <p className="step-intro">worth a practice round before moving on</p>}
       {lesson.review ? (
-        <div className="recap-grid">
-          {lesson.targets.map((l) => (
-            <div key={l} className="recap-cell">
-              <Glyph letter={l} size={40} />
-              <span>{l}</span>
-            </div>
-          ))}
-        </div>
+        <GlyphGrid letters={lesson.targets} />
       ) : (
         <div className="meet-cards">
           {lesson.targets.map((l) => (
-            <figure key={l} className="glyph-card">
-              <Glyph letter={l} size={72} label={GLYPHS[l].name} />
-              <figcaption>
-                <strong>{l}</strong>
-                <em>{TRICKS[l]}</em>
-              </figcaption>
-            </figure>
+            <GlyphCard key={l} letter={l} size={72} showName={false} />
           ))}
         </div>
       )}
