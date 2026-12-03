@@ -8,7 +8,7 @@ Guidance for Claude (and other contributors) working in this repo.
 the classic letter-to-picture symbol alphabet. Public repo, portfolio piece, deployed
 to Vercel. The full design is in
 `docs/superpowers/specs/2026-11-30-read-dings-design.md`; the feature tracker is
-the checklist in `README.md`. Keep both current when scope changes.
+the checklist in `docs/ROADMAP.md`. Keep both current when scope changes.
 
 ## Stack
 
