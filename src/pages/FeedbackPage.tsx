@@ -1,7 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { useSearchParams } from 'react-router'
 import { loadProgress } from '../lib/progress'
-import { usePageTitle } from '../lib/usePageTitle'
 
 const TYPES = [
   ['bug', 'something is broken or confusing'],
@@ -13,7 +12,6 @@ type Status = 'idle' | 'sending' | 'sent' | 'failed'
 
 /** A short form that files feedback through /api/feedback (see api/feedback.ts). */
 export default function FeedbackPage() {
-  usePageTitle('feedback')
   const [params] = useSearchParams()
   const from = params.get('from') ?? ''
   const [type, setType] = useState<(typeof TYPES)[number][0]>('feature')

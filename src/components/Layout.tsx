@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router'
+import { usePageMeta } from '../lib/usePageMeta'
 import SocialLinks from './SocialLinks'
 import ThemeMenu from './ThemeMenu'
 import UiIcon from './UiIcon'
@@ -16,6 +17,7 @@ const NAV = [
 const NOTICES_URL = `${SITE.repo}/blob/main/THIRD_PARTY_NOTICES.md`
 
 export default function Layout() {
+  usePageMeta()
   const { pathname } = useLocation()
   // Phones show the nav behind a menu button.
   const [menuOpen, setMenuOpen] = useState(false)

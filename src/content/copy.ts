@@ -33,8 +33,4 @@ export const COPY = {
   shareBrag: 'I read dings at',
   /** File name for converted images. */
   imageFile: 'dings.png',
-  /** Browser tab titles for pages whose name mentions the alphabet. */
-  pageTitles: {
-    convert: 'convert text to dings',
-  },
 } as const

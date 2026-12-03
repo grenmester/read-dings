@@ -13,7 +13,6 @@ import { testLabel } from '../lib/shareCard'
 import { coarsePointer } from '../lib/browser'
 import { useLetterSet } from '../lib/useLetterSet'
 import { flag, oneOf, useStored } from '../lib/useStored'
-import { usePageTitle } from '../lib/usePageTitle'
 import { storageKey } from '../content/site'
 import { COPY } from '../content/copy'
 
@@ -34,7 +33,6 @@ const refocus = () => {
 }
 
 export default function TypePage() {
-  usePageTitle('typing test')
   const [params] = useSearchParams()
   const code = params.get('c') ?? ''
   const challenge = useMemo(() => decodeChallenge(code), [code])

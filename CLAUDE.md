@@ -26,8 +26,10 @@ the checklist in `docs/ROADMAP.md`. Keep both current when scope changes.
   Tabler's style (24×24 grid, 2px stroke, round caps and joins).
 - Glyphs are keyed by ASCII letter, each with a short name. No Unicode mapping.
 - Credit third-party assets (Tabler, word list) in `THIRD_PARTY_NOTICES.md`.
-- Never name the original font or its owner anywhere: code, comments, docs, commit
-  messages, or site copy. The writing system is called "dings"; the site is "read-dings".
+- Never name the original font or its owner in code, comments, docs, commit messages, or
+  visible site copy. The writing system is called "dings"; the site is "read-dings". The one
+  exception is page metadata (`src/content/pages.ts`), where the font's name may appear in
+  titles and descriptions so people can find the site by searching.
 
 ## Content
 

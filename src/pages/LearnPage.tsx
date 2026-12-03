@@ -4,13 +4,11 @@ import ResetProgress from '../components/ResetProgress'
 import { COURSE } from '../content/course'
 import Glyph from '../components/Glyph'
 import { loadProgress, nextLessonId } from '../lib/progress'
-import { usePageTitle } from '../lib/usePageTitle'
 import { COPY } from '../content/copy'
 
 const SECTIONS = [...new Set(COURSE.map((l) => l.section))]
 
 export default function LearnPage() {
-  usePageTitle('lessons')
   // Bumped after a reset so the lesson list re-reads progress.
   const [, setVersion] = useState(0)
   const progress = loadProgress()

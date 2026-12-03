@@ -6,7 +6,6 @@ import { GLYPHS, type Letter } from '../content/glyphs/glyphs'
 import { answerCard, createDeck, currentCard, type Deck } from '../lib/deck'
 import { coarsePointer } from '../lib/browser'
 import { useLetterSet } from '../lib/useLetterSet'
-import { usePageTitle } from '../lib/usePageTitle'
 import { COPY } from '../content/copy'
 
 const MODE = 'flashcards'
@@ -15,7 +14,6 @@ const MODE = 'flashcards'
 const redeal = (deck: Deck, letters: Letter[]): Deck => ({ ...createDeck(letters, Math.random), stats: deck.stats })
 
 export default function FlashcardsPage() {
-  usePageTitle('flashcards')
   const input = useRef<HTMLInputElement>(null)
   const letterSet = useLetterSet(MODE)
   const [deck, setDeck] = useState(() => createDeck(letterSet.letters, Math.random))

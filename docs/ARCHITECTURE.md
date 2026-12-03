@@ -16,6 +16,7 @@ src/
     words.ts        the word list practice and typing tests draw from
     copy.ts         page wording that names the alphabet (landing, intros, share text)
     site.ts         site name, address, author links, localStorage prefix
+    pages.ts        each page's title and description, for tabs, search and link previews
   lib/              logic with no UI, unit tested
   components/       reusable UI pieces
   pages/            one per route; lesson/ holds the four lesson steps
@@ -43,6 +44,9 @@ scripts/            one-off tools (copying Tabler icons into the glyph set)
 - **Settings and progress.** Every saved value goes through `lib/storage.ts` (which never
   throws) and is keyed with `storageKey()` from `content/site.ts`. Settings use
   `lib/useStored.ts`; lesson progress is `lib/progress.ts`.
+- **Page metadata.** `scripts/page-html.mjs` runs after the build and writes one HTML file per
+  page from `content/pages.ts`, so search engines and link previews see the right title,
+  description and address without running any scripts.
 - **Themes.** `lib/theme.ts` holds the palettes; a test checks each meets WCAG AA contrast.
 - **Images.** `lib/png.ts` (convert) and `lib/shareCard.ts` (result cards) draw glyphs onto a
   canvas from the same SVG markup.
@@ -58,7 +62,7 @@ scripts/            one-off tools (copying Tabler icons into the glyph set)
    hard phrases. `content/course.test.ts` checks the rules (phrase length, enough target
    letters, enough phrases for each lesson's reading).
 3. **Tricks, words and wording.** Replace `content/tricks.ts`, `content/words.ts` (if the
-   language changes) and `content/copy.ts`.
+   language changes), `content/copy.ts` and `content/pages.ts`.
 4. **Identity.** Update `content/site.ts`, then the things that can't import it:
    - `index.html` (title, description, link preview tags)
    - `public/` (run the dev server and screenshot `/dev/og` and `/dev/icon` for the preview

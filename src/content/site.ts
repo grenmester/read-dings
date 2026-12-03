@@ -5,8 +5,6 @@
  */
 export const SITE = {
   name: 'read-dings',
-  /** Shown after the name in the home page's tab title. */
-  tagline: 'learn to read dings',
   url: 'https://read-dings.vercel.app',
   host: 'read-dings.vercel.app',
   repo: 'https://github.com/grenmester/read-dings',

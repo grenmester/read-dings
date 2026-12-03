@@ -5,14 +5,12 @@ import Glyph from '../components/Glyph'
 import { GLYPHS, LETTERS } from '../content/glyphs/glyphs'
 import { toSegments } from '../lib/segments'
 import { loadProgress, nextLessonId } from '../lib/progress'
-import { usePageTitle } from '../lib/usePageTitle'
 import { COPY } from '../content/copy'
 
 const { title: TITLE, lede, alphabetLabel, modes } = COPY.landing
 
 /** What the site is, for someone who was just sent the link. */
 export default function Landing() {
-  usePageTitle(null)
   const [hovered, setHovered] = useState(false)
   const [pinned, setPinned] = useState(false)
   const progress = loadProgress()

@@ -9,7 +9,6 @@ import { canCopyImages, downloadBlob, themeColors } from '../lib/browser'
 import { toSegments } from '../lib/segments'
 import { imageSize, renderPng, type PngOptions } from '../lib/png'
 import { oneOf, useStored } from '../lib/useStored'
-import { usePageTitle } from '../lib/usePageTitle'
 import { storageKey } from '../content/site'
 import { COPY } from '../content/copy'
 
@@ -61,7 +60,6 @@ function colorsFor({ background, ink }: Settings, site: { bg: string; fg: string
 
 
 export default function ConvertPage() {
-  usePageTitle(COPY.pageTitles.convert)
   const [message, setMessage] = useState('')
   const [status, setStatus] = useState('')
   const [settings, setSettings] = useStored(SETTINGS_KEY, parseSettings)
