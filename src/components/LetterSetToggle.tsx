@@ -1,6 +1,7 @@
 import Glyph from '../glyphs/Glyph'
 import { LETTERS, type Letter } from '../glyphs/glyphs'
 import type { LetterSet } from '../lib/letterSets'
+import { OptionGroup } from './OptionGroup'
 import { blurAfterClick } from '../lib/browser'
 
 interface Props {
@@ -20,21 +21,13 @@ const LABELS: Record<LetterSet, string> = { learned: 'learned', all: 'all A–Z'
 export default function LetterSetToggle({ value, onChange, fellBack, custom, onToggleLetter, hasLearned }: Props) {
   return (
     <div className="letter-set-wrap">
-      <div className="letter-set" role="group" aria-label="letters">
-        {(hasLearned ? (['learned', 'all', 'custom'] as const) : (['all', 'custom'] as const)).map((set) => (
-          <button
-            key={set}
-            type="button"
-            aria-pressed={value === set}
-            onClick={(e) => {
-              blurAfterClick(e)
-              onChange(set)
-            }}
-          >
-            {LABELS[set]}
-          </button>
-        ))}
-      </div>
+      <OptionGroup
+        label="letters"
+        options={hasLearned ? (['learned', 'all', 'custom'] as const) : (['all', 'custom'] as const)}
+        value={value}
+        onPick={onChange}
+        format={(set) => LABELS[set]}
+      />
       {value === 'custom' && fellBack && <p className="letter-set-note">pick letters below (using all for now)</p>}
       {value === 'custom' && (
         <div className="letter-picker" role="group" aria-label="custom letters">

@@ -1,13 +1,14 @@
 import { useState, type CSSProperties } from 'react'
 import BeginnerNote from '../components/BeginnerNote'
 import DingsText from '../components/DingsText'
+import { OptionGroup } from '../components/OptionGroup'
 import SettingsPanel, { SettingRow } from '../components/SettingsPanel'
 import { LETTERS } from '../glyphs/glyphs'
 import { layoutLines } from '../lib/convert'
-import { blurAfterClick, canCopyImages, downloadBlob, themeColors } from '../lib/browser'
+import { canCopyImages, downloadBlob, themeColors } from '../lib/browser'
 import { toSegments } from '../lib/dings'
 import { imageSize, renderPng, type PngOptions } from '../lib/png'
-import { readJson, writeJson } from '../lib/storage'
+import { oneOf, useStored } from '../lib/useStored'
 import { usePageTitle } from '../lib/usePageTitle'
 
 const MAX_CHARS = 280
@@ -32,15 +33,16 @@ interface Settings {
 
 const DEFAULTS: Settings = { background: 'site theme', ink: 'auto', size: 'medium', width: 24 }
 
-function loadSettings(): Settings {
-  const saved = (readJson(SETTINGS_KEY) ?? {}) as Partial<Record<keyof Settings, unknown>>
-  const pick = <T,>(options: readonly T[], value: unknown, fallback: T) =>
-    options.includes(value as T) ? (value as T) : fallback
+const SIZE_NAMES = Object.keys(SIZES) as Settings['size'][]
+
+/** Saved settings, with anything missing or out of date replaced by its default. */
+function parseSettings(saved: unknown): Settings {
+  const s = (saved ?? {}) as Partial<Record<keyof Settings, unknown>>
   return {
-    background: pick(BACKGROUNDS, saved.background, DEFAULTS.background),
-    ink: pick(INKS, saved.ink, DEFAULTS.ink),
-    size: pick(Object.keys(SIZES) as Settings['size'][], saved.size, DEFAULTS.size),
-    width: pick(WIDTHS, saved.width, DEFAULTS.width),
+    background: oneOf(BACKGROUNDS, DEFAULTS.background)(s.background),
+    ink: oneOf(INKS, DEFAULTS.ink)(s.ink),
+    size: oneOf(SIZE_NAMES, DEFAULTS.size)(s.size),
+    width: oneOf(WIDTHS, DEFAULTS.width)(s.width),
   }
 }
 
@@ -60,7 +62,7 @@ export default function ConvertPage() {
   usePageTitle('convert text to dings')
   const [message, setMessage] = useState('')
   const [status, setStatus] = useState('')
-  const [settings, setSettings] = useState(loadSettings)
+  const [settings, setSettings] = useStored(SETTINGS_KEY, parseSettings)
   const lines = layoutLines(message, settings.width)
   const empty = lines.length === 0
   // The preview uses the theme's CSS variables so it follows a theme change right away.
@@ -68,9 +70,7 @@ export default function ConvertPage() {
   const options = (): PngOptions => ({ ...colorsFor(settings), scale: SIZES[settings.size] })
 
   const change = (patch: Partial<Settings>) => {
-    const next = { ...settings, ...patch }
-    writeJson(SETTINGS_KEY, next)
-    setSettings(next)
+    setSettings({ ...settings, ...patch })
     setStatus('')
   }
 
@@ -94,23 +94,9 @@ export default function ConvertPage() {
     }
   }
 
-  const choices = <T extends string | number>(label: string, values: readonly T[], current: T, onPick: (v: T) => void) => (
+  const choice = <K extends keyof Settings>(key: K, label: string, options: readonly Settings[K][]) => (
     <SettingRow label={label}>
-      <div className="letter-set" role="group" aria-label={label}>
-        {values.map((v) => (
-          <button
-            key={v}
-            type="button"
-            aria-pressed={current === v}
-            onClick={(e) => {
-              blurAfterClick(e)
-              onPick(v)
-            }}
-          >
-            {v}
-          </button>
-        ))}
-      </div>
+      <OptionGroup label={label} options={options} value={settings[key]} onPick={(v) => change({ [key]: v } as Partial<Settings>)} />
     </SettingRow>
   )
 
@@ -132,10 +118,10 @@ export default function ConvertPage() {
         rows={3}
       />
       <SettingsPanel>
-        {choices('background', BACKGROUNDS, settings.background, (background) => change({ background }))}
-        {choices('ink', INKS, settings.ink, (ink) => change({ ink }))}
-        {choices('size', Object.keys(SIZES) as Settings['size'][], settings.size, (size) => change({ size }))}
-        {choices('line width', WIDTHS, settings.width, (width) => change({ width }))}
+        {choice('background', 'background', BACKGROUNDS)}
+        {choice('ink', 'ink', INKS)}
+        {choice('size', 'size', SIZE_NAMES)}
+        {choice('width', 'line width', WIDTHS)}
       </SettingsPanel>
       <div
         className={settings.background === 'transparent' ? 'convert-preview transparent' : 'convert-preview'}

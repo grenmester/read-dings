@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import BeginnerNote from '../components/BeginnerNote'
 import LetterSetToggle from '../components/LetterSetToggle'
+import { OptionGroup, ToggleGroup } from '../components/OptionGroup'
 import SettingsPanel, { SettingRow } from '../components/SettingsPanel'
 import ShareResult from '../components/ShareResult'
 import TypingTest from '../components/TypingTest'
@@ -9,9 +10,9 @@ import type { Letter } from '../glyphs/glyphs'
 import { decodeChallenge, randomSeed, SECONDS, testWords, WORD_COUNTS, type TestConfig, type TestMode } from '../lib/challenge'
 import { toSegments } from '../lib/dings'
 import { testLabel } from '../lib/shareCard'
-import { readJson, writeJson } from '../lib/storage'
-import { blurAfterClick, coarsePointer } from '../lib/browser'
+import { coarsePointer } from '../lib/browser'
 import { useLetterSet } from '../lib/useLetterSet'
+import { flag, oneOf, useStored } from '../lib/useStored'
 import { usePageTitle } from '../lib/usePageTitle'
 
 const MODE = 'type'
@@ -24,25 +25,6 @@ const REVEAL_KEY = 'read-dings:type:reveal'
 const TIMER_KEY = 'read-dings:type:timer'
 const LIVE_WPM_KEY = 'read-dings:type:live-wpm'
 
-/** A remembered choice from a fixed list. */
-function loadChoice<T>(key: string, options: readonly T[], fallback: T): T {
-  const saved = readJson(key)
-  return options.includes(saved as T) ? (saved as T) : fallback
-}
-
-/** A remembered on/off setting. */
-function useFlag(key: string, fallback: boolean) {
-  const [on, setOn] = useState(() => {
-    const saved = readJson(key)
-    return typeof saved === 'boolean' ? saved : fallback
-  })
-  const toggle = () => {
-    writeJson(key, !on)
-    setOn(!on)
-  }
-  return [on, toggle] as const
-}
-
 // Straight back to typing after flipping a setting (not on touch screens, where it would pop
 // the keyboard over the settings).
 const refocus = () => {
@@ -54,12 +36,12 @@ export default function TypePage() {
   const [params] = useSearchParams()
   const code = params.get('c') ?? ''
   const challenge = useMemo(() => decodeChallenge(code), [code])
-  const [mode, setMode] = useState<TestMode>(() => loadChoice(TEST_MODE_KEY, ['time', 'words'] as const, 'time'))
-  const [length, setLength] = useState<number>(() => loadChoice(LENGTH_KEY, WORD_COUNTS, 25))
-  const [seconds, setSeconds] = useState<number>(() => loadChoice(SECONDS_KEY, SECONDS, 30))
-  const [reveal, toggleReveal] = useFlag(REVEAL_KEY, false)
-  const [timer, toggleTimer] = useFlag(TIMER_KEY, true)
-  const [liveWpm, toggleLiveWpm] = useFlag(LIVE_WPM_KEY, false)
+  const [mode, setMode] = useStored<TestMode>(TEST_MODE_KEY, oneOf(['time', 'words'] as const, 'time'))
+  const [length, setLength] = useStored<number>(LENGTH_KEY, oneOf(WORD_COUNTS, 25))
+  const [seconds, setSeconds] = useStored<number>(SECONDS_KEY, oneOf(SECONDS, 30))
+  const [reveal, setReveal] = useStored(REVEAL_KEY, flag(false))
+  const [timer, setTimer] = useStored(TIMER_KEY, flag(true))
+  const [liveWpm, setLiveWpm] = useStored(LIVE_WPM_KEY, flag(false))
   const letterSet = useLetterSet(MODE)
   const [seed, setSeed] = useState(randomSeed)
   const [run, setRun] = useState(0)
@@ -85,36 +67,18 @@ export default function TypePage() {
     setRun((r) => r + 1)
   }
   const switchLetters = (next: Letter[] | null) => next && restart()
-  const pick = <T,>(key: string, set: (v: T) => void) => (value: T) => {
-    writeJson(key, value)
-    set(value)
-    restart()
+  /** A new length or mode starts a new test and puts focus back on the text. */
+  const pick =
+    <T,>(set: (v: T) => void) =>
+    (value: T) => {
+      set(value)
+      restart()
+      refocus()
+    }
+  const display = (set: (on: boolean) => void, on: boolean) => () => {
+    set(!on)
+    refocus()
   }
-
-  const displayToggles = [
-    { label: 'reveal as you type', on: reveal, toggle: toggleReveal },
-    { label: 'timer', on: timer, toggle: toggleTimer },
-    { label: 'live wpm', on: liveWpm, toggle: toggleLiveWpm },
-  ]
-  const choices = <T extends string | number>(label: string, values: readonly T[], current: T, onPick: (v: T) => void) => (
-    <div className="letter-set" role="group" aria-label={label}>
-      {values.map((v) => (
-        <button
-          key={v}
-          type="button"
-          aria-pressed={current === v}
-          onClick={(e) => {
-            blurAfterClick(e)
-            onPick(v)
-            refocus()
-          }}
-        >
-          {v}
-        </button>
-      ))}
-    </div>
-  )
-
   return (
     <div className="mode">
       <BeginnerNote />
@@ -129,11 +93,13 @@ export default function TypePage() {
       {!challenge && (
         // Like typings.gg: the test's length sits right above the text.
         <div className="test-picker">
-          {choices('test', ['time', 'words'] as const, mode, pick(TEST_MODE_KEY, setMode))}
+          <OptionGroup label="test" options={['time', 'words'] as const} value={mode} onPick={pick(setMode)} />
           <span className="test-picker-rule" aria-hidden="true" />
-          {mode === 'time'
-            ? choices('seconds', SECONDS, seconds as (typeof SECONDS)[number], pick(SECONDS_KEY, setSeconds))
-            : choices('words', WORD_COUNTS, length as (typeof WORD_COUNTS)[number], pick(LENGTH_KEY, setLength))}
+          {mode === 'time' ? (
+            <OptionGroup label="seconds" options={SECONDS} value={seconds} onPick={pick(setSeconds)} />
+          ) : (
+            <OptionGroup label="words" options={WORD_COUNTS} value={length} onPick={pick(setLength)} />
+          )}
         </div>
       )}
       <SettingsPanel onToggle={refocus}>
@@ -152,22 +118,14 @@ export default function TypePage() {
           </>
         )}
         <SettingRow label="show">
-          <div className="letter-set" role="group" aria-label="show">
-            {displayToggles.map(({ label, on, toggle }) => (
-              <button
-                key={label}
-                type="button"
-                aria-pressed={on}
-                onClick={(e) => {
-                  blurAfterClick(e)
-                  toggle()
-                  refocus()
-                }}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
+          <ToggleGroup
+            label="show"
+            toggles={[
+              { label: 'reveal as you type', on: reveal, onToggle: display(setReveal, reveal) },
+              { label: 'timer', on: timer, onToggle: display(setTimer, timer) },
+              { label: 'live wpm', on: liveWpm, onToggle: display(setLiveWpm, liveWpm) },
+            ]}
+          />
         </SettingRow>
       </SettingsPanel>
       <TypingTest
