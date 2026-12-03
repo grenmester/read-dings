@@ -1,10 +1,11 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
 import ResetProgress from '../components/ResetProgress'
-import { COURSE } from '../course/course'
-import Glyph from '../glyphs/Glyph'
+import { COURSE } from '../content/course'
+import Glyph from '../components/Glyph'
 import { loadProgress, nextLessonId } from '../lib/progress'
 import { usePageTitle } from '../lib/usePageTitle'
+import { COPY } from '../content/copy'
 
 const SECTIONS = [...new Set(COURSE.map((l) => l.section))]
 
@@ -19,7 +20,7 @@ export default function LearnPage() {
   return (
     <div className="home">
       <h1 className="mode-title">lessons</h1>
-      <p className="tagline">17 short lessons, a few glyphs at a time</p>
+      <p className="tagline">{COPY.intros.learn}</p>
 
       <Link to={`/learn/${next}`} className="primary-button">
         {done.size === 0 ? 'start lesson 1' : `continue lesson ${next}`} →

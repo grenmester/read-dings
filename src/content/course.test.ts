@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { LETTERS, isLetter } from '../glyphs/glyphs'
+import { LETTERS, isLetter } from './glyphs/glyphs'
 import { COURSE, drillLength, getLesson, glyphsInPlay, mixByRecency, priorLetters, targetsByRecency } from './course'
 import { TRICKS } from './tricks'
 

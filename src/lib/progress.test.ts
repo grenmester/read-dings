@@ -1,5 +1,5 @@
 import { afterEach, expect, test, vi } from 'vitest'
-import { COURSE } from '../course/course'
+import { COURSE } from '../content/course'
 import { loadProgress, markComplete, nextLessonId } from './progress'
 
 afterEach(() => vi.restoreAllMocks())

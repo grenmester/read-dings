@@ -1,6 +1,6 @@
-import { LETTERS, type Letter } from '../glyphs/glyphs'
+import { LETTERS, type Letter } from '../content/glyphs/glyphs'
 import { seededRng } from './rng'
-import { SITE } from './site'
+import { SITE } from '../content/site'
 import { pickWords } from './words'
 
 export type TestMode = 'words' | 'time'

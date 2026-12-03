@@ -4,6 +4,7 @@ import { challengeUrl, type Challenge, type TestConfig } from '../lib/challenge'
 import { learnedLetters } from '../lib/letterSets'
 import { renderShareCard, testLabel } from '../lib/shareCard'
 import type { TestResult } from './TypingTest'
+import { COPY } from '../content/copy'
 
 interface Props {
   config: TestConfig
@@ -18,7 +19,7 @@ export default function ShareResult({ config, text, result, against }: Props) {
   const [status, setStatus] = useState('')
   const accuracy = Math.round(result.accuracy * 100)
   const url = challengeUrl({ ...config, wpm: result.wpm, accuracy })
-  const message = `I read dings at ${result.wpm} wpm with ${accuracy}% accuracy (${testLabel(config)}). Can you beat it?\n${url}`
+  const message = `${COPY.shareBrag} ${result.wpm} wpm with ${accuracy}% accuracy (${testLabel(config)}). Can you beat it?\n${url}`
   // Draw the card as soon as the results show: the clipboard write must start right away on the
   // tap, or Safari drops the tap's permission.
   const [card] = useState(() => {

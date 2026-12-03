@@ -1,5 +1,5 @@
 // Brand icons from Tabler Icons (MIT), inlined so the footer needs no extra requests.
-import { SITE } from '../lib/site'
+import { SITE } from '../content/site'
 
 const LINKS = [
   {

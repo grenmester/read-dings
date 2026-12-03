@@ -1,4 +1,4 @@
-import { isLetter, type Letter } from '../glyphs/glyphs'
+import { isLetter, type Letter } from '../content/glyphs/glyphs'
 
 export type CharState = 'pending' | 'correct' | 'wrong'
 

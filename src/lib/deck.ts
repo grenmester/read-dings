@@ -1,4 +1,4 @@
-import type { Letter } from '../glyphs/glyphs'
+import type { Letter } from '../content/glyphs/glyphs'
 import { shuffle, type Rng } from './rng'
 
 export interface DeckStats {

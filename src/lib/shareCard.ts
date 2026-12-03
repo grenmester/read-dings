@@ -1,7 +1,7 @@
-import { isLetter, LETTERS, type Letter } from '../glyphs/glyphs'
+import { isLetter, LETTERS, type Letter } from '../content/glyphs/glyphs'
 import type { TestConfig } from './challenge'
 import { glyphImage } from './png'
-import { SITE } from './site'
+import { SITE } from '../content/site'
 
 /** The opening words of the test, up to `max` characters (cut mid-word only if the first word is longer). */
 export function cardSample(text: string, max = 22): string {

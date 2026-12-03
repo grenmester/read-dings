@@ -1,4 +1,4 @@
-import { GLYPHS, type Letter } from './glyphs'
+import { GLYPHS, type Letter } from '../content/glyphs/glyphs'
 
 interface Props {
   letter: Letter

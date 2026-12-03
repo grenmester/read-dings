@@ -6,15 +6,16 @@ import { OptionGroup, ToggleGroup } from '../components/OptionGroup'
 import SettingsPanel, { SettingRow } from '../components/SettingsPanel'
 import ShareResult from '../components/ShareResult'
 import TypingTest from '../components/TypingTest'
-import type { Letter } from '../glyphs/glyphs'
+import type { Letter } from '../content/glyphs/glyphs'
 import { decodeChallenge, randomSeed, SECONDS, testWords, WORD_COUNTS, type TestConfig, type TestMode } from '../lib/challenge'
-import { toSegments } from '../lib/dings'
+import { toSegments } from '../lib/segments'
 import { testLabel } from '../lib/shareCard'
 import { coarsePointer } from '../lib/browser'
 import { useLetterSet } from '../lib/useLetterSet'
 import { flag, oneOf, useStored } from '../lib/useStored'
 import { usePageTitle } from '../lib/usePageTitle'
-import { storageKey } from '../lib/site'
+import { storageKey } from '../content/site'
+import { COPY } from '../content/copy'
 
 const MODE = 'type'
 /** Lines of the test shown at once; the current line stays on top. */
@@ -84,7 +85,7 @@ export default function TypePage() {
     <div className="mode">
       <BeginnerNote />
       <h1 className="mode-title">type</h1>
-      <p className="tagline">a typing test written in dings</p>
+      <p className="tagline">{COPY.intros.type}</p>
       {challenge && (
         <p className="challenge-banner">
           challenge · {testLabel(challenge)} · beat {challenge.wpm} wpm at {challenge.accuracy}% ·{' '}

@@ -1,7 +1,7 @@
 import { screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { expect, test } from 'vitest'
-import { GLYPHS, type Letter } from './glyphs/glyphs'
+import { GLYPHS, type Letter } from './content/glyphs/glyphs'
 import { renderAt } from './test/render'
 
 test('a skip link jumps past the header to the main content', () => {

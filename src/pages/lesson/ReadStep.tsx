@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import TypingArea from '../../components/TypingArea'
-import { mixByRecency } from '../../course/course'
-import type { Lesson } from '../../course/types'
-import { rampGlyphs } from '../../lib/dings'
+import { mixByRecency } from '../../content/course'
+import type { Lesson } from '../../content/types'
+import { rampGlyphs } from '../../lib/segments'
 import { shuffle } from '../../lib/rng'
 import { mergeTallies, tallyMisses, type GlyphTally } from '../../lib/typing'
 

@@ -1,5 +1,5 @@
 import { readJson, writeJson } from './storage'
-import { storageKey } from './site'
+import { storageKey } from '../content/site'
 
 const KEY = storageKey('sidebar')
 export const WIDE_QUERY = '(min-width: 1200px)'

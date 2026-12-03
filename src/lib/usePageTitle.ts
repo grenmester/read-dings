@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router'
-import { SITE } from './site'
+import { SITE } from '../content/site'
 
 /**
  * Sets the browser tab title ("<page> · <site>", or "<site> · <tagline>" for home) and points

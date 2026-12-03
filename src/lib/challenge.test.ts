@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { LETTERS, type Letter } from '../glyphs/glyphs'
+import { LETTERS, type Letter } from '../content/glyphs/glyphs'
 import { challengeUrl, decodeChallenge, encodeChallenge, testWords, type Challenge } from './challenge'
 
 const sample: Challenge = { mode: 'time', amount: 30, letters: ['A', 'E', 'K', 'Z'], seed: 123456789, wpm: 42, accuracy: 97 }

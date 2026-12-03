@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
-import { COURSE, drillPlan, getLesson, hasDrill } from '../course/course'
-import type { Letter } from '../glyphs/glyphs'
+import { COURSE, drillPlan, getLesson, hasDrill } from '../content/course'
+import type { Letter } from '../content/glyphs/glyphs'
 import { answerDrill, createDrill, drillLeft, isDrillDone } from './drill'
 import { seededRng } from './rng'
 

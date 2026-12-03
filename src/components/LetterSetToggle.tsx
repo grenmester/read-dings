@@ -1,5 +1,5 @@
-import Glyph from '../glyphs/Glyph'
-import { LETTERS, type Letter } from '../glyphs/glyphs'
+import Glyph from './Glyph'
+import { LETTERS, type Letter } from '../content/glyphs/glyphs'
 import type { LetterSet } from '../lib/letterSets'
 import { OptionGroup } from './OptionGroup'
 import { blurAfterClick } from '../lib/browser'

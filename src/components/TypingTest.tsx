@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import type { Segment } from '../lib/dings'
+import type { Segment } from '../lib/segments'
 import { accuracy, charStates, wpm } from '../lib/typing'
 import { useKey } from '../lib/useKey'
 import TypingArea from './TypingArea'

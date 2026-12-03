@@ -1,12 +1,13 @@
 import { useRef, useState, type ChangeEvent } from 'react'
 import BeginnerNote from '../components/BeginnerNote'
 import LetterSetToggle from '../components/LetterSetToggle'
-import Glyph from '../glyphs/Glyph'
-import { GLYPHS, type Letter } from '../glyphs/glyphs'
+import Glyph from '../components/Glyph'
+import { GLYPHS, type Letter } from '../content/glyphs/glyphs'
 import { answerCard, createDeck, currentCard, type Deck } from '../lib/deck'
 import { coarsePointer } from '../lib/browser'
 import { useLetterSet } from '../lib/useLetterSet'
 import { usePageTitle } from '../lib/usePageTitle'
+import { COPY } from '../content/copy'
 
 const MODE = 'flashcards'
 
@@ -40,7 +41,7 @@ export default function FlashcardsPage() {
     <div className="mode">
       <BeginnerNote />
       <h1 className="mode-title">flashcards</h1>
-      <p className="tagline">see a glyph, type its letter</p>
+      <p className="tagline">{COPY.intros.flashcards}</p>
       <LetterSetToggle
         value={letterSet.set}
         onChange={(set) => switchLetters(letterSet.changeSet(set))}

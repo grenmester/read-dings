@@ -1,4 +1,4 @@
-import { LETTERS, type Letter } from '../glyphs/glyphs'
+import { LETTERS, type Letter } from './glyphs/glyphs'
 import type { DrillPlan } from '../lib/drill'
 import type { Lesson } from './types'
 

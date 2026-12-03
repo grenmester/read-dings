@@ -1,5 +1,5 @@
-import { WORDS } from '../data/words'
-import type { Letter } from '../glyphs/glyphs'
+import { WORDS } from '../content/words'
+import type { Letter } from '../content/glyphs/glyphs'
 import type { Rng } from './rng'
 
 /**

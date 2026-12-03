@@ -1,4 +1,4 @@
-import type { Letter } from '../glyphs/glyphs'
+import type { Letter } from './glyphs/glyphs'
 
 export interface Lesson {
   id: number

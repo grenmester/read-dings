@@ -1,16 +1,17 @@
 import { useState, type CSSProperties } from 'react'
 import BeginnerNote from '../components/BeginnerNote'
-import DingsText from '../components/DingsText'
+import GlyphText from '../components/GlyphText'
 import { OptionGroup } from '../components/OptionGroup'
 import SettingsPanel, { SettingRow } from '../components/SettingsPanel'
-import { LETTERS } from '../glyphs/glyphs'
+import { LETTERS } from '../content/glyphs/glyphs'
 import { layoutLines } from '../lib/convert'
 import { canCopyImages, downloadBlob, themeColors } from '../lib/browser'
-import { toSegments } from '../lib/dings'
+import { toSegments } from '../lib/segments'
 import { imageSize, renderPng, type PngOptions } from '../lib/png'
 import { oneOf, useStored } from '../lib/useStored'
 import { usePageTitle } from '../lib/usePageTitle'
-import { storageKey } from '../lib/site'
+import { storageKey } from '../content/site'
+import { COPY } from '../content/copy'
 
 const MAX_CHARS = 280
 const ALL = new Set(LETTERS)
@@ -60,7 +61,7 @@ function colorsFor({ background, ink }: Settings, site: { bg: string; fg: string
 
 
 export default function ConvertPage() {
-  usePageTitle('convert text to dings')
+  usePageTitle(COPY.pageTitles.convert)
   const [message, setMessage] = useState('')
   const [status, setStatus] = useState('')
   const [settings, setSettings] = useStored(SETTINGS_KEY, parseSettings)
@@ -78,7 +79,7 @@ export default function ConvertPage() {
   const download = async () => {
     try {
       const blob = await renderPng(lines, options())
-      downloadBlob(blob, 'dings.png')
+      downloadBlob(blob, COPY.imageFile)
       setStatus('downloaded')
     } catch {
       setStatus("couldn't make the image; try a shorter message")
@@ -105,7 +106,7 @@ export default function ConvertPage() {
     <div className="mode">
       <BeginnerNote />
       <h1 className="mode-title">convert</h1>
-      <p className="tagline">turn a message into dings</p>
+      <p className="tagline">{COPY.intros.convert}</p>
       <textarea
         className="convert-input"
         aria-label="your message"
@@ -133,7 +134,7 @@ export default function ConvertPage() {
       >
         {lines.map((line, i) => (
           <div key={i} className="convert-line">
-            <DingsText segments={toSegments(line, ALL)} />
+            <GlyphText segments={toSegments(line, ALL)} />
           </div>
         ))}
       </div>

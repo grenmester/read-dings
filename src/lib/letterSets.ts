@@ -1,8 +1,8 @@
-import { getLesson } from '../course/course'
-import { LETTERS, type Letter } from '../glyphs/glyphs'
+import { getLesson } from '../content/course'
+import { LETTERS, type Letter } from '../content/glyphs/glyphs'
 import { loadProgress } from './progress'
 import { readJson, writeJson } from './storage'
-import { storageKey } from './site'
+import { storageKey } from '../content/site'
 
 export type LetterSet = 'learned' | 'all' | 'custom'
 

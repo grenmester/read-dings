@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState, type ChangeEvent, type CSSProperties, type KeyboardEvent } from 'react'
-import type { Letter } from '../glyphs/glyphs'
-import { toSegments, type Segment } from '../lib/dings'
+import type { Letter } from '../content/glyphs/glyphs'
+import { toSegments, type Segment } from '../lib/segments'
 import { charStates } from '../lib/typing'
-import DingsText from './DingsText'
+import GlyphText from './GlyphText'
 
 interface Props {
   text: string
@@ -123,8 +123,8 @@ export default function TypingArea({ text, targets, onComplete, onFirstKey, onTy
     ? segments.map((seg, i) => seg.kind === 'glyph' && i >= typed.length && misses[i] >= HINT_AFTER)
     : undefined
 
-  const dings = (
-    <DingsText
+  const glyphText = (
+    <GlyphText
       segments={segments}
       states={states}
       caret={focused ? Math.min(typed.length, text.length) : undefined}
@@ -142,10 +142,10 @@ export default function TypingArea({ text, targets, onComplete, onFirstKey, onTy
     >
       {lines ? (
         <div className="typing-window" ref={frame} style={{ '--lines': lines } as CSSProperties}>
-          {dings}
+          {glyphText}
         </div>
       ) : (
-        dings
+        glyphText
       )}
       <input
         ref={input}

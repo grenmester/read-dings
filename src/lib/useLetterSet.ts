@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import type { Letter } from '../glyphs/glyphs'
+import type { Letter } from '../content/glyphs/glyphs'
 import {
   learnedLetters,
   lettersFor,

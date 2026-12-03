@@ -1,4 +1,4 @@
-import type { Letter } from '../glyphs/glyphs'
+import type { Letter } from './glyphs/glyphs'
 
 /** One memory trick per glyph. First drafts: tune freely after testing. */
 export const TRICKS: Record<Letter, string> = {

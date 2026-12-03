@@ -2,13 +2,14 @@ import { useState } from 'react'
 import BeginnerNote from '../components/BeginnerNote'
 import DrawCanvas from '../components/DrawCanvas'
 import LetterSetToggle from '../components/LetterSetToggle'
-import Glyph from '../glyphs/Glyph'
-import { GLYPHS, type Letter } from '../glyphs/glyphs'
+import Glyph from '../components/Glyph'
+import { GLYPHS, type Letter } from '../content/glyphs/glyphs'
 import { createDeck, currentCard, markCard } from '../lib/deck'
 import { blurAfterClick } from '../lib/browser'
 import { useKeydown } from '../lib/useKey'
 import { useLetterSet } from '../lib/useLetterSet'
 import { usePageTitle } from '../lib/usePageTitle'
+import { COPY } from '../content/copy'
 
 const MODE = 'draw'
 
@@ -63,7 +64,7 @@ export default function DrawPage() {
     <div className="mode">
       <BeginnerNote />
       <h1 className="mode-title">draw</h1>
-      <p className="tagline">draw the glyph for each letter from memory</p>
+      <p className="tagline">{COPY.intros.draw}</p>
       <LetterSetToggle
         value={letterSet.set}
         onChange={(set) => switchLetters(letterSet.changeSet(set))}

@@ -1,4 +1,4 @@
-// Copies the inner markup of the Tabler icons we use into src/glyphs/tabler.generated.ts.
+// Copies the inner markup of the Tabler icons we use into src/content/glyphs/tabler.generated.ts.
 // Run with `npm run glyphs` after upgrading @tabler/icons.
 import { readFileSync, writeFileSync } from 'node:fs'
 
@@ -41,7 +41,7 @@ const lines = Object.entries(ICONS).map(
 )
 
 writeFileSync(
-  'src/glyphs/tabler.generated.ts',
+  'src/content/glyphs/tabler.generated.ts',
   `// Generated from Tabler Icons (MIT). Do not edit; run npm run glyphs.\n` +
     `export const TABLER_SVG = {\n${lines.join('\n')}\n} as const\n`,
 )

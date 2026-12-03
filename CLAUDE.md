@@ -31,9 +31,10 @@ the checklist in `docs/ROADMAP.md`. Keep both current when scope changes.
 
 ## Content
 
-- The course order, memory tricks, anchor words and phrase banks live in data files so
-  they're easy to edit. The owner tunes them after testing, so don't hardcode lesson
-  content in components.
+- Everything specific to this alphabet lives in `src/content/`: glyphs, course (order,
+  anchor words, phrase banks), memory tricks, word list, site identity (`site.ts`) and
+  alphabet-specific wording (`copy.ts`). The owner tunes it after testing, so don't hardcode
+  content in components; the rest of `src/` should stay generic.
 
 ## Feedback
 

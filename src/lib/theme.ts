@@ -1,5 +1,5 @@
 import { readJson, writeJson } from './storage'
-import { storageKey } from './site'
+import { storageKey } from '../content/site'
 
 export interface ThemeDef {
   id: string

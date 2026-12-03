@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
-import { COURSE } from '../course/course'
+import { COURSE } from '../content/course'
 import { loadProgress } from '../lib/progress'
 import { isWide, loadSidebarOpen, saveSidebarOpen } from '../lib/sidebar'
 import { blurAfterClick } from '../lib/browser'

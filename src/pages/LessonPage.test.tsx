@@ -1,8 +1,8 @@
 import { screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { expect, test } from 'vitest'
-import { getLesson } from '../course/course'
-import { TRICKS } from '../course/tricks'
+import { getLesson } from '../content/course'
+import { TRICKS } from '../content/tricks'
 import { loadProgress } from '../lib/progress'
 import { readAll, renderAt } from '../test/render'
 

@@ -1,6 +1,6 @@
-import { TRICKS } from '../course/tricks'
-import Glyph from '../glyphs/Glyph'
-import { GLYPHS, type Letter } from '../glyphs/glyphs'
+import { TRICKS } from '../content/tricks'
+import Glyph from './Glyph'
+import { GLYPHS, type Letter } from '../content/glyphs/glyphs'
 
 /** A glyph with its letter and memory trick (and, optionally, the picture's name). */
 export function GlyphCard({ letter, size = 96, showName = true }: { letter: Letter; size?: number; showName?: boolean }) {

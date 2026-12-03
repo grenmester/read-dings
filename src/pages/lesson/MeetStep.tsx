@@ -1,9 +1,9 @@
 import { useState } from 'react'
-import DingsText from '../../components/DingsText'
+import GlyphText from '../../components/GlyphText'
 import { GlyphCard, GlyphGrid } from '../../components/GlyphCard'
-import type { Lesson } from '../../course/types'
+import type { Lesson } from '../../content/types'
 import { blurAfterClick } from '../../lib/browser'
-import { toSegments } from '../../lib/dings'
+import { toSegments } from '../../lib/segments'
 import { loadProgress, markComplete, markIncomplete } from '../../lib/progress'
 import { useKey } from '../../lib/useKey'
 
@@ -46,7 +46,7 @@ export default function MeetStep({ lesson, onDone, onProgress }: Props) {
       )}
       <div className="anchors">
         {lesson.anchorWords.map((w) => (
-          <DingsText key={w} segments={toSegments(w, targets)} />
+          <GlyphText key={w} segments={toSegments(w, targets)} />
         ))}
       </div>
       <button type="button" className="primary-button" onClick={onDone}>

@@ -1,7 +1,7 @@
 import { act, fireEvent, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { expect, test, vi } from 'vitest'
-import { toSegments } from '../lib/dings'
+import { toSegments } from '../lib/segments'
 import TypingTest from './TypingTest'
 
 const TEXT = 'CAB DAB FAB GAB HAB JAB'

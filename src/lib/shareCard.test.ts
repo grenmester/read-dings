@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { LETTERS } from '../glyphs/glyphs'
+import { LETTERS } from '../content/glyphs/glyphs'
 import { cardSample, testLabel } from './shareCard'
 
 test('the card sample is the start of the test, cut at a word', () => {

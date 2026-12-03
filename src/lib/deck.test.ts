@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import type { Letter } from '../glyphs/glyphs'
+import type { Letter } from '../content/glyphs/glyphs'
 import { answerCard, createDeck, currentCard, markCard } from './deck'
 import { seededRng } from './rng'
 

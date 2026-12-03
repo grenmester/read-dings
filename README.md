@@ -56,9 +56,9 @@ pnpm test       # unit, component and accessibility tests
 pnpm build      # type check + production build
 ```
 
-Lesson content (order, memory tricks, anchor words, phrases) lives in `src/course/` and
-is easy to edit; `pnpm test` checks that edits still follow the content rules. Glyphs are
-SVG data in `src/glyphs/`.
+Everything specific to this alphabet (the glyphs, lessons, memory tricks, word list, site
+name and wording) lives in `src/content/`; `pnpm test` checks that edits still follow the
+content rules.
 
 What's been built so far and what's next is in [`docs/ROADMAP.md`](docs/ROADMAP.md).
 

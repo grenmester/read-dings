@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import TypingTest from '../../components/TypingTest'
-import { mixByRecency } from '../../course/course'
-import type { Lesson } from '../../course/types'
-import { rampSegments } from '../../lib/dings'
+import { mixByRecency } from '../../content/course'
+import type { Lesson } from '../../content/types'
+import { rampSegments } from '../../lib/segments'
 import { pickWords } from '../../lib/words'
 
 const WORD_COUNT = 25

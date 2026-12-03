@@ -1,4 +1,4 @@
-import { GLYPHS, isLetter, type Letter } from '../glyphs/glyphs'
+import { GLYPHS, isLetter, type Letter } from '../content/glyphs/glyphs'
 
 export interface PngOptions {
   /** A CSS color, or 'transparent' for no background. */

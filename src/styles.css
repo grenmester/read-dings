@@ -301,19 +301,19 @@ button {
   text-underline-offset: 3px;
 }
 
-/* dings text */
+/* glyph text: letters and glyphs in equal-width cells */
 
-.dings {
+.glyph-text {
   display: inline;
   line-height: 1.8;
 }
 
-.dings .word {
+.glyph-text .word {
   display: inline-block;
   white-space: nowrap;
 }
 
-.dings .cell {
+.glyph-text .cell {
   display: inline-block;
   min-width: 0.62em;
   text-align: center;
@@ -321,29 +321,29 @@ button {
   transition: color 80ms;
 }
 
-.dings .cell .glyph {
+.glyph-text .cell .glyph {
   width: 1.1em;
   height: 1.1em;
   vertical-align: -0.2em;
 }
 
-.dings .cell.pending {
+.glyph-text .cell.pending {
   color: var(--muted);
 }
 
-.dings .cell.correct {
+.glyph-text .cell.correct {
   color: var(--correct);
 }
 
-.dings .cell.wrong {
+.glyph-text .cell.wrong {
   color: var(--error);
 }
 
-.dings .cell.wrong:not(:has(.glyph)) {
+.glyph-text .cell.wrong:not(:has(.glyph)) {
   text-decoration: underline;
 }
 
-.dings .cell.caret::before {
+.glyph-text .cell.caret::before {
   content: '';
   position: absolute;
   left: -1px;
@@ -486,7 +486,7 @@ button {
   caret-color: transparent;
 }
 
-.typing-area:not(.focused) .dings {
+.typing-area:not(.focused) .glyph-text {
   filter: blur(1.5px);
   opacity: 0.6;
 }
@@ -784,7 +784,7 @@ button {
   font-size: 0.9rem;
 }
 
-.dings .cell.flash {
+.glyph-text .cell.flash {
   color: var(--error);
   animation: shake 200ms ease-out;
 }
@@ -798,7 +798,7 @@ button {
   }
 }
 
-.dings .cell .hint {
+.glyph-text .cell .hint {
   position: absolute;
   left: 0;
   right: 0;
@@ -1583,7 +1583,7 @@ button:disabled {
   cursor: default;
 }
 
-.typing-area.locked .dings {
+.typing-area.locked .glyph-text {
   filter: none;
   opacity: 1;
 }
@@ -1594,7 +1594,7 @@ button:disabled {
 
 .typing-window {
   position: relative;
-  /* .dings lines are 1.8em tall */
+  /* .glyph-text lines are 1.8em tall */
   height: calc(var(--lines) * 1.8em);
   overflow: hidden;
 }

@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import { expect, test } from 'vitest'
-import Glyph from './Glyph'
+import Glyph from '../../components/Glyph'
 import { GLYPHS, LETTERS, isLetter } from './glyphs'
 
 test('every letter A-Z has a named glyph with markup', () => {

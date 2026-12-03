@@ -1,6 +1,6 @@
-import { COURSE } from '../course/course'
+import { COURSE } from '../content/course'
 import { readJson, writeJson } from './storage'
-import { storageKey } from './site'
+import { storageKey } from '../content/site'
 
 export interface Progress {
   completed: number[]

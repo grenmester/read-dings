@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { rampGlyphs, rampSegments, toSegments } from './dings'
+import { rampGlyphs, rampSegments, toSegments } from './segments'
 import { seededRng, shuffle } from './rng'
 
 test('only target letters become glyphs; text is uppercased', () => {

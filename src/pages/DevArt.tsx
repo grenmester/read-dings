@@ -1,7 +1,8 @@
-import DingsText from '../components/DingsText'
-import { LETTERS } from '../glyphs/glyphs'
-import { toSegments } from '../lib/dings'
-import { SITE } from '../lib/site'
+import GlyphText from '../components/GlyphText'
+import { LETTERS } from '../content/glyphs/glyphs'
+import { toSegments } from '../lib/segments'
+import { SITE } from '../content/site'
+import { COPY } from '../content/copy'
 
 // Dev-only pages, screenshotted into public/ as the link preview image and app icons.
 // Colors are the dark theme's, fixed so the images don't depend on the viewer's theme.
@@ -38,9 +39,9 @@ export function OgImage() {
       </div>
       <div>
         <div style={{ fontSize: 76, color: ACCENT, lineHeight: 1.1, whiteSpace: 'nowrap' }}>
-          <DingsText segments={toSegments('LEARN TO READ', new Set(LETTERS))} />
+          <GlyphText segments={toSegments('LEARN TO READ', new Set(LETTERS))} />
         </div>
-        <div style={{ fontSize: 44, fontWeight: 700, marginTop: 20 }}>learn to read dings</div>
+        <div style={{ fontSize: 44, fontWeight: 700, marginTop: 20 }}>{COPY.landing.title}</div>
         <div style={{ fontSize: 28, color: MUTED, marginTop: 10 }}>the letter-to-picture symbol alphabet, one glyph at a time</div>
       </div>
       <div style={{ fontSize: 26, color: MUTED }}>lessons · flashcards · draw · typing test · secret messages</div>

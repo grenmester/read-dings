@@ -1,7 +1,7 @@
 import { screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { expect, test, vi } from 'vitest'
-import { LETTERS } from '../glyphs/glyphs'
+import { LETTERS } from '../content/glyphs/glyphs'
 import { challengeUrl, encodeChallenge, testWords, type Challenge } from '../lib/challenge'
 import { renderAt } from '../test/render'
 

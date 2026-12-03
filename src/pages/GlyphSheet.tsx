@@ -1,5 +1,5 @@
-import Glyph from '../glyphs/Glyph'
-import { GLYPHS, LETTERS } from '../glyphs/glyphs'
+import Glyph from '../components/Glyph'
+import { GLYPHS, LETTERS } from '../content/glyphs/glyphs'
 
 /** Dev-only reference sheet for checking glyph drawings side by side. */
 export default function GlyphSheet() {

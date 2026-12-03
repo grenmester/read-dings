@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { WORDS } from '../data/words'
+import { WORDS } from '../content/words'
 import { seededRng } from './rng'
 import { pickWords } from './words'
 

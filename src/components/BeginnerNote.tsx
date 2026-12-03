@@ -2,7 +2,8 @@ import { useState } from 'react'
 import { Link } from 'react-router'
 import { loadProgress } from '../lib/progress'
 import { readJson, writeJson } from '../lib/storage'
-import { storageKey } from '../lib/site'
+import { storageKey } from '../content/site'
+import { COPY } from '../content/copy'
 
 const KEY = storageKey('beginner-note')
 
@@ -12,7 +13,7 @@ export default function BeginnerNote() {
   if (hidden) return null
   return (
     <p className="beginner-note">
-      New to dings? <Link to="/learn">Start with the lessons →</Link>
+      {COPY.newcomer} <Link to="/learn">Start with the lessons →</Link>
       <button
         type="button"
         aria-label="dismiss"

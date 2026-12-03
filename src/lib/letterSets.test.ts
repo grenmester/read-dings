@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { LETTERS } from '../glyphs/glyphs'
+import { LETTERS } from '../content/glyphs/glyphs'
 import { learnedLetters, lettersFor, loadLetterSet, saveLetterSet } from './letterSets'
 import { markComplete } from './progress'
 

@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
-import Glyph from '../glyphs/Glyph'
-import type { Segment } from '../lib/dings'
+import Glyph from './Glyph'
+import type { Segment } from '../lib/segments'
 import type { CharState } from '../lib/typing'
 
 interface Props {
@@ -19,7 +19,7 @@ interface Props {
 /**
  * Renders glyphs and letters in equal-width cells so they line up, wrapping only between words.
  */
-export default function DingsText({ segments, states, caret, hints, flash, className }: Props) {
+export default function GlyphText({ segments, states, caret, hints, flash, className }: Props) {
   const words: ReactNode[][] = [[]]
   segments.forEach((seg, i) => {
     const classes = ['cell', states?.[i], caret === i && 'caret', flash === i && 'flash'].filter(Boolean).join(' ')
@@ -37,7 +37,7 @@ export default function DingsText({ segments, states, caret, hints, flash, class
   })
   const end = caret === segments.length ? <span className="cell caret" key="end" /> : null
   return (
-    <span className={className ? `dings ${className}` : 'dings'}>
+    <span className={className ? `glyph-text ${className}` : 'glyph-text'}>
       {words.map((cells, i) => (
         <span key={i} className="word">
           {cells}

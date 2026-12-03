@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest'
 import html from '../index.html?raw'
 import sitemap from '../public/sitemap.xml?raw'
-import { COURSE } from './course/course'
+import { COURSE } from './content/course'
 
 test('index.html has the tags link previews and search engines need', () => {
   for (const tag of ['og:title', 'og:description', 'og:image', 'og:url', 'twitter:card', 'description', 'canonical', 'manifest']) {

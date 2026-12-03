@@ -3,7 +3,7 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router'
 import SocialLinks from './SocialLinks'
 import ThemeMenu from './ThemeMenu'
 import UiIcon from './UiIcon'
-import { SITE } from '../lib/site'
+import { SITE } from '../content/site'
 
 const NAV = [
   ['/learn', 'learn'],
