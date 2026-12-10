@@ -14,6 +14,7 @@ export const SITE = {
     github: 'https://github.com/grenmester',
     x: 'https://x.com/grenmester',
     linkedin: 'https://www.linkedin.com/in/grenmester',
+    kofi: 'https://ko-fi.com/grenmester',
   },
   /** Prefix for every localStorage key, so sites sharing a domain don't collide. */
   storagePrefix: 'read-dings',

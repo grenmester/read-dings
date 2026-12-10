@@ -48,6 +48,7 @@ test('the footer credits the author with icon links', () => {
   expect(screen.getByRole('link', { name: 'X (Twitter)' })).toHaveAttribute('href', 'https://x.com/grenmester')
   expect(screen.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute('href', 'https://www.linkedin.com/in/grenmester')
   for (const name of ['GitHub', 'X (Twitter)', 'LinkedIn']) expect(screen.getByRole('link', { name }).querySelector('svg')).not.toBeNull()
+  expect(screen.getByRole('link', { name: 'buy me a coffee' })).toHaveAttribute('href', 'https://ko-fi.com/grenmester')
 })
 
 test('the learn link points at /learn and stays highlighted inside a lesson', () => {

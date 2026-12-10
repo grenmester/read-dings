@@ -100,7 +100,7 @@ export default function Layout() {
           made by {SITE.author.name} ({SITE.author.handle}) · <SocialLinks />
         </p>
         <p>
-          <Link to={`/feedback?from=${encodeURIComponent(pathname)}`}>send feedback</Link> · © 2026 · <a href={SITE.repo}>source</a> (MIT) · glyphs from{' '}
+          <Link to={`/feedback?from=${encodeURIComponent(pathname)}`}>send feedback</Link> · <a href={SITE.author.kofi}>buy me a coffee</a> · © 2026 · <a href={SITE.repo}>source</a> (MIT) · glyphs from{' '}
           <a href={NOTICES_URL}>Tabler Icons</a>
         </p>
       </footer>
